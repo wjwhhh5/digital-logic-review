@@ -36,7 +36,20 @@
         --warning: #f59e0b;
       }
     }
-  </style>
+
+    .basics{font-size:15px;line-height:1.8;overflow-wrap:anywhere}
+    .basics p{margin:.35rem 0 .8rem}
+    .basics select,.basics input{width:100%;min-width:0;padding:.6rem;border:1px solid var(--border);border-radius:8px;background:var(--card);font-size:16px}
+    .basics>details{border-bottom:1px solid var(--border);scroll-margin-top:5rem}
+    .basics summary{cursor:pointer;padding:.8rem 0;font-weight:600}
+    .basics summary span,.basics b,.basics output,.basics button{color:var(--primary)}
+    .basics article{padding:.3rem 0 1rem}
+    .basics .worked{background:var(--background);padding:.8rem;border-left:3px solid var(--primary);border-radius:6px;margin:.8rem 0}
+    .basics .worked p{margin-bottom:0}
+    .basics form div{margin:.6rem 0}
+    .basics button{cursor:pointer;font-weight:600;text-align:left;padding:.4rem 0}
+    .basics form button{background:var(--primary);color:var(--primary-foreground);padding:.5rem 1rem;white-space:nowrap;border-radius:8px}
+    </style>
   <style>
     .tint-primary {
       background-color: color-mix(in srgb, var(--primary) 12%, transparent);
@@ -92,7 +105,7 @@
           <span class="text-[var(--muted-foreground)] font-normal text-sm">| 图文零基础互动教程</span>
         </h1>
         <p class="text-xs text-[var(--muted-foreground)] mt-0.5 flex flex-wrap items-center gap-2">
-          <span>学习通 Ch.1–9 &amp; 12 · 每章配 SVG 图解 + 大白话讲解 + 68 题实战</span>
+          <span>学习通 Ch.1–9 &amp; 12 · 58 节基础自测 · 69 题实战</span>
           <span id="saveStatusBadge" class="px-1.5 py-0.5 rounded border border-[var(--border)] bg-[var(--card)] text-[var(--muted-foreground)]">进度自动保存</span>
         </p>
       </div>
@@ -113,12 +126,12 @@
       <button id="modeTutorialBtn" type="button" data-mode="tutorial"
         class="p-3 rounded-lg border text-left transition cursor-pointer">
         <div class="text-sm font-semibold">🎨 1. 图文零基础教程</div>
-        <div class="text-xs opacity-80 mt-0.5" id="tutorialTabSub">9 章 SVG 图解 · 已学 0/9</div>
+        <div class="text-xs opacity-80 mt-0.5" id="tutorialTabSub">10 章理论课 · 已学 0/10</div>
       </button>
       <button id="modeAtomicBtn" type="button" data-mode="atomic"
         class="p-3 rounded-lg border text-left transition cursor-pointer">
-        <div class="text-sm font-semibold">🧩 2. 最小单元 (48题)</div>
-        <div class="text-xs opacity-80 mt-0.5" id="atomicTabSub">单点与芯片速记 · 已做 0/48</div>
+        <div class="text-sm font-semibold">🧩 2. 最小单元 (49题)</div>
+        <div class="text-xs opacity-80 mt-0.5" id="atomicTabSub">单点与芯片速记 · 已做 0/49</div>
       </button>
       <button id="modeCompBtn" type="button" data-mode="comprehensive"
         class="p-3 rounded-lg border text-left transition cursor-pointer">
@@ -148,7 +161,7 @@
         <div class="flex flex-wrap items-center justify-between gap-2 text-xs">
           <div class="flex items-center gap-2">
             <span id="progressText" class="font-semibold text-[var(--foreground)]">Question 1 / 48</span>
-            <span id="totalDoneBadge" class="px-1.5 py-0.5 rounded bg-[var(--background)] border border-[var(--border)] text-[var(--muted-foreground)]">总已做 0/68</span>
+            <span id="totalDoneBadge" class="px-1.5 py-0.5 rounded bg-[var(--background)] border border-[var(--border)] text-[var(--muted-foreground)]">总已做 0/69</span>
           </div>
           <div class="flex items-center gap-3">
             <span class="text-[var(--success)] font-medium">✓ <span id="correctStat">0</span></span>
@@ -870,7 +883,7 @@
         </svg>`
     };
 
-    // 9 Chapters aligned 1-to-1 with Xuexitong directory (Ch.1–9 + Ch.12), WITH diagrams + plain-language stories!
+    // 10 theory chapters (Ch.1–9 + Ch.12), WITH diagrams + plain-language stories!
     const TUTORIAL_MODULES = [
       {
         id: 'ch1',
@@ -896,7 +909,7 @@
         id: 'ch2',
         shortTitle: 'Ch.2 数制与码制',
         shortEn: 'Ch.2 Numbers & Codes',
-        title: 'Chapter 2: Number Systems, Operations, and Codes / 数制与码制 (2.1–2.8)',
+        title: 'Chapter 2: Number Systems, Operations, and Codes / 数制与码制 (2.1–2.9)',
         sections: [
           {
             heading: '2.1–2.2 & 2.5–2.6 进制转换：为什么 Hex↔Octal 要用二进制当桥？',
@@ -999,10 +1012,20 @@
         ]
       },
       {
+        id: 'ch5', shortTitle: 'Ch.5 组合分析', shortEn: 'Ch.5 Analysis',
+        title: 'Chapter 5: Combinational Logic Analysis / 组合逻辑分析 (5.1)',
+        sections:[{
+          heading:'5.1 从需求反推电路 · 三人多数表决',
+          story:'A、B、C 各代表一票，1 表示赞成。至少两票就通过，包括三人全赞成。先把“至少”翻译成行，再选门。',
+          steps:['按 000 到 111 排列。011、101、110、111 有至少两个 1，所以输出列是 00010111。','把满足条件的行两两合并。011 与 111 留下 BC，101 与 111 留下 AC，110 与 111 留下 AB。','三只与门分别算三对是否同意，再用或门合并。111 被用了三次也没关系，或运算中 1＋1 仍是 1。'],
+          example:'F＝AB＋AC＋BC。反查边界：输入 100 只有一票，输出 0。输入 101，AC＝1，输出 1。若题目改成“恰好两票”，还要排除 111。'
+        }]
+      },
+      {
         id: 'ch6',
-        shortTitle: 'Ch.5-6 组合逻辑',
-        shortEn: 'Ch.5-6 Combinational Logic',
-        title: 'Chapter 5–6: Functions of Combinational Logic / 组合逻辑电路 (6.1–6.10)',
+        shortTitle: 'Ch.6 组合逻辑',
+        shortEn: 'Ch.6 Combinational Logic',
+        title: 'Chapter 6: Functions of Combinational Logic / 组合逻辑电路 (6.1–6.10)',
         sections: [
           {
             heading: '6.1–6.3 教电路做加法：半加器(HA) → 全加器(FA) → 超前进位(CLA)',
@@ -1171,8 +1194,12 @@
       }
     ];
 
-    // 32 Atomic Micro-Unit Questions across all 9 Xuexitong Chapters + 11 Core ICs (Balanced A/B/C/D)
+    // 49 Atomic Micro-Unit Questions across 10 Xuexitong Chapters + 11 Core ICs (Balanced A/B/C/D)
     const ATOMIC_QUESTIONS = [
+      {id:'majority5',modId:'ch5',secIdx:0,module:'Ch.5 组合逻辑分析',moduleEn:'Ch.5 Analysis',
+       en:'Which input distinguishes a majority gate from an exactly-two detector?',zh:'哪组输入能区分三人多数表决和恰好两票通过？',
+       options:['000','001','110','111'].map(v=>({en:v,zh:v})),answer:3,
+       explain:'111 有三票，多数表决通过，恰好两票不通过。110 会让两种电路都通过。',trick:'改变条件后只需要找一行输出不同的反例。'},
       // Ch.1 (2)
       {
         id: 'a25', modId: 'ch1', secIdx: 0, module: 'Ch.1 绪论/波形', moduleEn: 'Ch.1 Intro & Waveforms',
@@ -1363,9 +1390,9 @@
         trick: 'Don\'t-Care = 百搭牌，能拉大圈就用，帮不上忙就扔掉。'
       },
 
-      // Ch.5-6 (5)
+      // Ch.6 (5)
       {
-        id: 'a10', modId: 'ch6', secIdx: 0, module: 'Ch.5-6 组合逻辑', moduleEn: 'Ch.5-6 Combinational Logic',
+        id: 'a10', modId: 'ch6', secIdx: 0, module: 'Ch.6 组合逻辑', moduleEn: 'Ch.6 Combinational Logic',
         en: 'How do you build a 1-bit Full-Adder (FA) from Half-Adders (HA)?',
         zh: '如何用半加器（HA）搭出一个 1 位全加器（FA）？（试卷 A III.3 原题）',
         options: [
@@ -1379,7 +1406,7 @@
         trick: '1 FA = 2 HA + 1 OR gate；串联加法器最低位 Cin 接 GND (0)。'
       },
       {
-        id: 'a11', modId: 'ch6', secIdx: 0, module: 'Ch.5-6 组合逻辑', moduleEn: 'Ch.5-6 Combinational Logic',
+        id: 'a11', modId: 'ch6', secIdx: 0, module: 'Ch.6 组合逻辑', moduleEn: 'Ch.6 Combinational Logic',
         en: 'In Floyd\'s Look-Ahead Carry Adder, what are Carry Generation (Cg) and Carry Propagation (Cp)?',
         zh: '在 Floyd 教材超前进位加法器中，Cg 和 Cp 分别是什么？',
         options: [
@@ -1393,7 +1420,7 @@
         trick: 'Cg = AB（自己生），Cp = A+B（帮着传），Cout = Cg + Cp·Cin。'
       },
       {
-        id: 'a13', modId: 'ch6', secIdx: 1, module: 'Ch.5-6 组合逻辑', moduleEn: 'Ch.5-6 Combinational Logic',
+        id: 'a13', modId: 'ch6', secIdx: 1, module: 'Ch.6 组合逻辑', moduleEn: 'Ch.6 Combinational Logic',
         en: 'For a 74HC47 BCD-to-7-Segment Decoder, if input is 1000 (8) but the display shows "0", which segment is faulty?',
         zh: '74HC47 输入 1000（8）但数码管显示“0”，哪一段坏了？（试卷 A Q9 原题）',
         options: [
@@ -1407,7 +1434,7 @@
         trick: '外圈顺时针 a→b→c→d→e→f，正中一横是 g！'
       },
       {
-        id: 'a12', modId: 'ch6', secIdx: 2, module: 'Ch.5-6 组合逻辑', moduleEn: 'Ch.5-6 Combinational Logic',
+        id: 'a12', modId: 'ch6', secIdx: 2, module: 'Ch.6 组合逻辑', moduleEn: 'Ch.6 Combinational Logic',
         en: 'When using an 8-to-1 MUX (74HC151) as a logic function generator for Y(A,B,C), how do you wire D0–D7?',
         zh: '用 74HC151（8 选 1 MUX）实现 Y(A,B,C) 时，D0–D7 怎么接？（试卷 B III.2 原题）',
         options: [
@@ -1421,7 +1448,7 @@
         trick: 'A,B,C 接 S2,S1,S0；有的最小项接 HIGH，没有的接 LOW，别忘 EN\'=0！'
       },
       {
-        id: 'a29', modId: 'ch6', secIdx: 2, module: 'Ch.5-6 组合逻辑', moduleEn: 'Ch.5-6 Combinational Logic',
+        id: 'a29', modId: 'ch6', secIdx: 2, module: 'Ch.6 组合逻辑', moduleEn: 'Ch.6 Combinational Logic',
         en: 'How does a Demultiplexer (DEMUX, Ch.6.9) differ from a Multiplexer (MUX)?',
         zh: 'Ch.6.9 数据分配器（DEMUX）和数据选择器（MUX）的区别是什么？',
         options: [
@@ -2060,7 +2087,7 @@
     function updateTabSubtitles() {
       const atomicDone = ATOMIC_QUESTIONS.filter(q => answers[q.id] !== undefined).length;
       const compDone = COMPREHENSIVE_QUESTIONS.filter(q => answers[q.id] !== undefined).length;
-      document.getElementById('tutorialTabSub').textContent = `9 章 SVG 图解 · 已学 ${readModules.size}/${TUTORIAL_MODULES.length}`;
+      document.getElementById('tutorialTabSub').textContent = `10 章理论课 · 已学 ${readModules.size}/${TUTORIAL_MODULES.length}`;
       document.getElementById('atomicTabSub').textContent = `单点与芯片速记 · 已做 ${atomicDone}/${ATOMIC_QUESTIONS.length}`;
       document.getElementById('compTabSub').textContent = `试卷 A/B 大题 · 已做 ${compDone}/${COMPREHENSIVE_QUESTIONS.length}`;
     }
@@ -2096,6 +2123,142 @@
         </div>`;
     }
 
+    // Numbered syllabus entries, followed by the two exam supplement units.
+    const basics = `
+1.1 模拟量与数字量|先想温度计。温度可以在 20 和 21 之间连续变化，数字屏只能显示有限位数。采样决定何时看，量化决定能分多细，编码决定用哪些符号记录。|两盏独立的灯各有亮、灭两种可能。第一盏灭时第二盏有两种，第一盏亮时还有两种，所以 2 位能表示 00、01、10、11 四种状态。|3 位最多表示几种状态？|8|每多一位就把原有状态复制两份。2×2×2＝8，最大无符号数才是 7。
+1.2 电平、边沿和波形|横轴是时间，纵轴是电压。正逻辑用低电压区表示 0，高电压区表示 1，中间区不保证读数。低到高叫上升沿。相邻两个上升沿之间是周期 T，其中高电平持续时间叫脉宽。|上升沿在 1、6 ms，下降沿在 3 ms。T＝6−1＝5 ms＝0.005 s。每秒重复 1÷0.005＝200 次，即 200 Hz。高电平占 (3−1)÷5＝40%。|周期 8 ms，高电平 2 ms，占空比是多少？填百分数的数值。|25|分母是完整周期。2÷8＝0.25，乘 100 得 25。毫秒换秒要除以 1000。
+2.1 位权与小数点|十进制满十进一，二进制满二进一。1＋1 写成 10。个位权为 1，向左每步乘 2，向右每步除 2。下标 ₂ 提醒你按二进制读。|把 101.01₂ 对齐到 4、2、1、0.5、0.25。只加写着 1 的位置，得 4＋1＋0.25＝5.25。|11.1₂ 等于十进制多少？|3.5|小数点右边第一位值 1/2。2＋1＋0.5＝3.5。
+2.2 十进制转二进制|整数除 2 的余数是最低位，因为更高位都是 2 的倍数。小数乘 2 会把第一位移到个位，每轮取走整数部分再继续。|6÷2 得 3 余 0，3÷2 得 1 余 1，1÷2 得 0 余 1，倒读 110。0.625 依次乘 2 取整得 1、0、1，顺读 .101。合并为 110.101。|把 5.25 写成二进制，含小数点。|101.01|5＝4＋1，0.25＝1/4。整数余数倒读，小数取整顺读。
+2.3 反码与求补|先固定宽度。按位取反就是每个 0 换成 1，每个 1 换成 0。n 位数与取反结果相加全为 1，再加一就到 2ⁿ，低 n 位全零，因此取反加一能得到加法逆元。|4 位的 3 是 0011，反码 1100，加一得 1101。验算 0011＋1101＝10000，保留低四位是 0000。|求 0100 的四位补码，写满四位。|1100|取反得 1011，加一时两个尾部的 1 连续进位，得 1100。
+2.4 有符号数、减法和溢出|先认表示法。原码最高位表示符号，反码的负数由正数逐位翻转，补码再加一。四位补码的权是 −8、4、2、1，范围 −8 到 7。|1101 若无符号是 13，若补码是 −8＋4＋1＝−3。算 2−3 就加 1101，0010＋1101＝1111，即 −1。同号相加变异号才是有符号加法溢出。|1001 按四位补码读是多少？|−7|最高位贡献 −8，最低位加 1。若错读成 −1，你用的是原码。
+2.5 十六进制|十六进制用 A 到 F 表示 10 到 15。因为 2⁴＝16，一位十六进制刚好占四位二进制。|2F₁₆＝0010 1111₂＝2×16＋15＝47。分组从小数点向两边，整数左端补零，小数右端补零。|1010 1100₂ 写成两位十六进制？|AC|1010＝10 对应 A，1100＝12 对应 C。
+2.6 八进制|八进制每位只允许 0 到 7。2³＝8，所以每三位二进制换一个八进制数字。|F5₁₆ 先拆为 1111 0101，再从右分为 011 110 101，分别读作 3、6、5，即 365₈。|11011₂ 转八进制？|33|左补一个零，011 011。若从左硬切三位就改变了位权。
+2.7 BCD 与加六校正|8421 BCD 把每个十进制数字单独写成四位。1010 到 1111 是六个空码。某位相加超过 9 或有四位进位时，必须补 6 跨过空码。|8＋7＝1111₂，补 0110 得 1 0101。向十位送 1，个位留 0101，结果 0001 0101 表示十五。|写出十进制 23 的八位 BCD。|00100011|2 写 0010，3 写 0011，拼起来。直接把 23 转二进制会得到另一种编码。
+2.8 格雷码与字符码|码是约定的对应表。ASCII 给字符编号，例如字符 0 的编号是 48。格雷码让相邻数只变一位。异或 ⊕ 的规则是不同得 1，相同得 0。|二进制 1011 转格雷码，最高位照抄，其余比较原数相邻位，1、1⊕0、0⊕1、1⊕1 得 1110。反推时用刚解出的上一位异或当前格雷位。|把 1100 转成四位格雷码。|1010|最高位 1。相邻比较 11、10、00 分别给 0、1、0。
+2.9 二维码如何被读出|黑白小格叫模块。三个角的大定位图案让相机识别朝向，时序图案帮助估计格距，格式信息指示纠错等级与掩码。|扫码先校正透视、定位网格，再跳过功能区、解除掩码、按规定顺序读码字并纠错。最后按编码模式还原文字。遮挡能否恢复取决于损坏位置和纠错余量。|标准 QR 码主要的大定位图案有几个？|3|三个角确定方向，剩下的角没有同样的大定位图案。定位格不直接存正文。
+3.1 非门 NOT|变量 A 代表一条线的逻辑值。A′ 表示取反，电路符号上的小圆圈表示反相。沿时间轴逐段翻转输入就能画理想输出。|输入四段为 0010，第一段 0 变 1，第二段也变 1，第三段变 0，最后变 1，得到 1101。实际电路要考虑传播延迟。|输入 101 的三段输出依次是什么？|010|逐段取反，顺序不变。连过两个非门就恢复原值。
+3.2 与门 AND|AB 或 A·B 表示两个条件同时满足。想象两只串联的开关，任何一只断开，灯就灭。|按输入 00、01、10、11 排四行，只有最后一行两只都闭合，输出列 0001。|三输入与门接 110，输出？|0|最后一个 0 就能确定结果。1 是与运算的恒等元，A·1＝A。
+3.3 或门 OR|A＋B 表示至少一个条件成立。两只并联开关中有一条路通，灯就能亮。这里的加号不产生进位。|输入按 00、01、10、11 排列，输出 0111。最后一行即使两条路都通也只记 1。|A＝1，B＝1，A＋B 等于？|1|或门允许两者都为 1。要求恰好一个为 1 才用二输入异或。
+3.4 与非 NAND|先算与，再把整个结果翻转。写成 (AB)′，括号决定反相范围。|00、01、10、11 先经与门得 0001，反相得 1110。把两个输入接同一根线，(AA)′＝A′，所以与非门能做非门。|按 00、01、10、11 写与非输出列。|1110|只有同时为 1 时输出 0。要还原与门，把与非结果再反相一次。
+3.5 或非 NOR|先做或再取反。把它当作“所有报警信号都没来”的检测器。|00 时或为 0，翻转成 1。01、10、11 都至少有一路报警，翻转后都为 0。|按 00、01、10、11 写或非输出列。|1000|只有全零才输出 1。两输入短接也能得到非门。
+3.6 异或和同或|两输入异或检测不同，同或检测相同。异或可写 A′B＋AB′，两项分别对应 01 和 10。|00、01、10、11 的异或输出 0110，同或输出 1001。多位连续异或时，每遇一个 1 就翻转一次，所以检测奇偶。|1⊕1⊕1 的值？|1|先算 1⊕1＝0，再算 0⊕1＝1。三个 1 仍是奇数个。
+4.1 式子怎么读|先算括号，再取反，再与，最后或。相邻字母表示与。真值表把每种输入列一次，n 个独立变量有 2ⁿ 行。|F＝A′B＋C，输入 010。先算 A′＝1，再算 1·1＝1，最后 1＋0＝1。|A、B、C 为 110 时 F 是多少？|0|A′＝0，第一项消失，C 又是 0。不要把 A′B 看成 (AB)′。
+4.2 恒等、互补与吸收|A＋0＝A，A·1＝A，A＋A′＝1，AA′＝0。交换律允许换顺序，结合律允许重新分组，分配律允许提取公共因子。|A＋AB＝A(1＋B)＝A。直观上，AB 能成立时 A 早已成立，第二项不增加新情况。|B＋AB 化成一个字母。|B|提 B 得 B(1＋A)，括号恒为 1。
+4.3 德摩根定律|“没有同时成立”等价于“至少一个不成立”。所以 (AB)′＝A′＋B′，(A＋B)′＝A′B′。每跨一层括号才换一次运算。|(A＋BC)′ 先变 A′(BC)′，再变 A′(B′＋C′)。用 000 代回两式都为 1。|(A＋B′)′ 化简成乘积，按 AB 顺序，用英文单引号。|A'B|外层或变与，A 取反，B 的两次反相互相抵消。
+4.4 从门图到表达式|从输入到输出给每条中间线命名。分叉只是复制信号。看清小圆圈属于哪一个门，最后再代回。|A、B 进与非门得到 X＝(AB)′。X、C 进或门得 F＝X＋C。输入 110 时 X＝0，所以 F＝0。|同一电路输入 010，输出？|1|AB＝0，与非给 1，最后 1＋0＝1。分步算能定位反相错误。
+4.5 代数化简|目标是用更少的门保持全部输入的结果。优先找只差一个反相符号的两项。|AB＋AB′＋A′C＝A(B＋B′)＋A′C＝A＋A′C。用 X＋YZ＝(X＋Y)(X＋Z) 得 (A＋A′)(A＋C)＝A＋C。|AB＋A′B 化为一个字母。|B|公共部分是 B，剩下的 A＋A′ 恒为 1。
+4.6 最小项与标准 SOP|积项是若干变量相与，SOP 把积项相或。最小项每个变量恰好出现一次，只让一行等于 1。按 ABC 顺序，A 是最高位。|行 5 写成 101。要让乘积在这一行等于 1，0 对应的 B 要取反，得 AB′C。若行 1 也输出 1，就再加 A′B′C。|A′BC 对应第几行？从 0 编号。|3|A＝0、B＝1、C＝1 才能让乘积为 1。011₂＝3。
+4.7 最大项与标准 POS|POS 把若干或项相与。最大项只在一行等于 0，因此每个文字都要在目标行取 0，符号和最小项相反。|行 5 是 101，让三项都为 0 得 (A′＋B＋C′)。函数在 0、5 行为零就把 M₀ 和 M₅ 相乘。|最大项 (A＋B′＋C) 在第几行为 0？|2|令 A＝0、B′＝0、C＝0，得到 010。不要按最小项读成 101。
+4.8 卡诺图坐标|每格是真值表的一行。把 AB 放行、CD 放列，行列都按 00、01、11、10 排，使相邻格只差一位。首尾也只差一位，对角线通常差两位。|行 AB＝10，列 CD＝11，拼成 1011，即 m₁₁。四个角能成组，因为第一行与末行、第一列与末列都相邻。|行 11 列 01 是第几号格？|13|拼为 1101，8＋4＋1＝13。格号由变量值决定，不按视觉位置顺数。
+4.9 圈 1 化简 SOP|圈 1、2、4、8 等个格组成矩形，只保留不变的位。圈可重叠，不可含确定的 0。无关项 X 只在有助扩大圈时使用。|ABC 的 Σm(1,3,5,7) 对应 001、011、101、111。A、B 都变化，C 恒为 1，故只剩 C。每消去一位，组内格数翻倍。|Σm(4,5,6,7) 化为一个字母。|A|100 到 111 只有 A 恒为 1。检查全部 1 都已覆盖。
+4.10 圈 0 化简 POS|圈零时每组写成一个或项。恒 0 写原变量，恒 1 写反变量，让整个或项在圈内恰好为零。各组最后相与。|ΠM(2,3,6,7) 的四行是 010、011、110、111，B 恒为 1，故 F＝B′。代入 B＝1 验证输出为 0。|ΠM(0,1,2,3) 化为一个字母。|A|这四格 A 恒为 0。要让式子等于 0 就写 A，圈 1 的极性在这里会出错。
+5.1 组合电路完整分析|组合逻辑在信号稳定后只取决于当前输入。先数独立输入，再从左到右列中间值，最后观察哪些行输出为 1，反推用途。|门图有两路 A′B 和 AB′，末端接或门。按 00、01、10、11 排，第一路 0100，第二路 0010，合并 0110。它检测两输入是否不同。|若末端改为或非门，四行输出依次是什么？|1001|整列 0110 取反得到 1001，即相等检测。重新代入 00，前两路全 0，或非给 1。
+6.1 半加器与全加器|同一列相加，结果低位叫和 S，往高一列送的位叫进位 C。半加器只加 A、B，S＝A⊕B，C＝AB。全加器还要接收低位进位。|1＋1＋1＝3＝11₂，和、进位各为 1。一般先算 P＝A⊕B，再算 S＝P⊕Cin，Cout＝AB＋P·Cin。|1＋0＋1 的结果按 Cout、S 排列写两位。|10|总数为 2，向上进 1，本位留 0。别把位序写反。
+6.2 并行加法器|每个位置配一个全加器，各位输入一起送入，但低位进位要接到下一位。最右边是最低位。|011＋101，个位 1＋1 得 0 进 1，第二列 1＋0＋1 得 0 进 1，第三列 0＋1＋1 得 0 进 1，连最高进位得 1000。|101＋110，保留进位写四位。|1011|从右往左各列总数为 1、1、2，结果从高到低为 1011。
+6.3 串行进位与超前进位|串行进位要等待前一级。定义产生 G＝AB，传递 P＝A⊕B。只要本位产生，或本位传递且下级送来进位，就向上进位。|C₁＝G₀＋P₀C₀。代到 C₂ 得 G₁＋P₁G₀＋P₁P₀C₀，可直接由原输入求出，减少逐级等待。|G₁＝0、P₁＝1、G₀＝1、C₀＝0 时 C₂？|1|低位产生的进位经过第 1 位传递，P₁G₀＝1。
+6.4 比较器|无符号数从最高位开始比，第一处不同就决定大小。所有对应位同或再相与可检测相等。|1000 和 0111 在最高位就分出大小。8 大于 7，后面三位全是 1 也追不上最高位的权 8。|A＝0101，B＝0110，输出 A大于B、相等、A小于B 三位。|001|高两位相同，下一位 A 为 0，B 为 1。只有小于线有效。
+6.5 译码器|n 条地址线可选择 2ⁿ 路。先看使能端有没有打开，再看输出是高有效还是低有效。低有效的选中线为 0。|3 线到 8 线译码器使能后，A₂A₁A₀＝101 选择 Y₅。若低有效，按 Y₇ 到 Y₀ 写为 11011111。|低有效 2 线到 4 线译码器已使能，地址 10，按 Y₃ 到 Y₀ 写输出。|1011|二进制 10 等于 2，所以只有 Y₂ 拉低。
+6.6 编码器与优先级|编码器把有效输入线的编号写成二进制。普通编码器假设只有一路有效，优先编码器规定冲突时谁胜出。有效标志可区分没有输入和编号零。|8 路高编号优先，I₂、I₆ 同时有效，先取 6，输出正逻辑 110。若输出脚低有效，逐位翻成 001。|I₃、I₅ 有效，高编号优先，三位正逻辑输出？|101|先选 5，再转二进制。不能把 3 和 5 相加。
+6.7 码制转换与七段显示|同一信息可换不同的编码。数码管的 a 到 g 各控制一段。共阳极接正电源，段线拉低可点亮，实际接线要限流。|数字 1 只亮右侧 b、c。按 abcdefg 顺序，高有效为 0110000，低有效则是 1001111。先画亮段再决定极性。|低有效显示 8，七段全亮，写七位。|0000000|每一段都要拉低。小数点是独立的第八段，不在题目内。
+6.8 数据选择器 MUX|多路输入共用一路输出。选择端读作地址，地址为几就取第几路的值。2 选 1 的输出是 S′D₀＋SD₁。|用 4 选 1 实现 Σm(1,2,6,7)。AB 作地址，每两行一组看 C 从 0 到 1 的输出对。01、10、00、11 分别接 C、C′、0、1。|上例 AB＝01，C＝0 时输出？|1|地址 01 取 D₁＝C′，所以是 1。地址选择哪条线，数据决定输出值。
+6.9 数据分配器 DEMUX|一路数据按地址送到多路中的一路。高有效时每路相当于地址译码结果再与数据 D 相与。|1 分 4，地址 11，D＝1 时 Y₃＝1；若 D 改为 0，虽仍选 Y₃，全部输出都是 0。|地址 01、D＝1，高有效，按 Y₃ 到 Y₀ 写输出。|0010|01 选中编号 1，只有倒数第二位复制输入 1。
+6.10 奇偶校验|偶校验让数据和校验位中 1 的总数为偶数。所有数据位异或得到偶校验位，接收时连校验位一起异或。|1011 有三个 1，补 1 变四个。传输中翻转一位会改变奇偶，翻转两位可能通过检查，因此通过不保证无错。|数据 1100 的偶校验位？|0|已有两个 1，补 0 保持偶数。奇校验才补 1。
+7.1 锁存器与反馈|输出绕回输入叫反馈，能让电路保留一位历史。Q 是当前存的位。高有效 NOR 型 SR 锁存器中，S 置 1，R 清 0，00 保持，11 禁用。NAND 型低有效时规则相反。|D 锁存器用使能 E 控制通路。E＝1 时 Q 跟随 D，E 变 0 后锁住最后的值。D 在关闭期间变化也不会影响 Q。|初始 Q＝0，依次输入 (E,D)＝11、00、01。写每步稳定后的 Q。|111|第一步打开并存入 1，后两步 E 都为 0，继续保持。
+7.2 边沿触发与异步端|三角标记表示边沿触发，时钟脚再带小圆圈表示下降沿。D 触发器只在有效沿采 D。JK 输入 00 保持、01 清零、10 置位、11 翻转。T 为 1 时翻转。|初始 Q＝0，三个有效沿的 JK 依次为 10、00、11，得到 1、1、0。若异步清零有效，立刻清零，无需等下一个沿。|Q 初值 1，JK 连续三个有效沿都为 11，写三次沿后的 Q。|010|每次取旧 Q 的反值，一次有效沿只翻一次。初值不计入答案。
+7.3 建立、保持与传播延迟|时钟沿前数据必须稳定的时间叫建立时间，沿后还要稳定的时间叫保持时间。违反要求可能出现亚稳态。沿到输出稳定另有传播延迟。|沿在 10 ns，建立 3 ns，保持 2 ns，则 7 到 12 ns 要保持数据。若时钟到 Q 延迟 4 ns，预期新值到 14 ns 才稳定。|有效沿在 25 ns，建立时间 4 ns，最迟应在多少 ns 时准备好数据？|21|从沿往前减 4。保持时间看沿后，不能加到建立时间里。
+7.4 分频器与存储|把 D 接 Q′，下一次沿总能采到当前状态的反值。一次翻转只完成半个周期，需要两个沿才恢复原状。|输入 800 Hz，第一级每两拍重复，输出 400 Hz；第二级由第一级驱动，再减半到 200 Hz。并排的 D 触发器共用时钟还可以一次保存多个位。|1 kHz 通过三级连续二分频，输出多少 Hz？|125|1 kHz＝1000 Hz，三级除以 2³＝8，得到 125。
+7.5 单稳态与重复触发|单稳态平时停在一个稳定状态，触发后输出一个暂时脉冲，再自动返回。宽度通常由外部电阻 R 和电容 C 决定，系数要查具体器件。|可重复触发器每次有效触发重新计时。脉宽 5 ms，在 0、3 ms 触发，原本 5 ms 的截止点推迟到 8 ms。不可重复型会忽略忙时触发。|可重复型宽 4 ms，在 1、3、6 ms 触发，最后在多少 ms 结束？|10|前两次分别延长到 5 和 7 ms，6 ms 仍在脉冲内，重新加 4。
+7.6 555 自激振荡|电容电压不会瞬间跳变。标准 555 无稳态接法在电源的 1/3 和 2/3 之间反复充放电。充电流过 RA 和 RB，放电只经过 RB。|高电平时间约 0.693(RA＋RB)C，低电平约 0.693RB·C。RA＝RB 时高低时间比为 2 比 1，占空比 2/3。用 kΩ 乘 μF 得 ms。|RA＝2RB 时高电平占空比为百分之几？|75|高低之比为 3 比 1，高电平占 3÷4。标准接法下高电平超过半周期。
+8.1 一拍移动一位|四位寄存器按 Q₃Q₂Q₁Q₀ 排列。右移时新位从左进，旧 Q₀ 从右出。所有级同时读取旧值，避免一拍穿透多级。|初态 1010，右移送入 1，留下旧高三位 101，前面拼 1 得 1101。下一拍送 0，得 0110。|初态 0111，连续右移，先送 1 再送 0，最终四位？|0101|第一拍 1011，第二拍 0101。离开的两位都为 1。
+8.2 串入、并入、串出、并出|串行每拍只传一位，并行一次传多位。SISO、SIPO、PISO、PIPO 前半表示输入，后半表示输出。|要用单根数据线驱动八个并列指示灯，输入按位送，输出一起看，选 SIPO。PISO 则先一起装入，再逐位读出。|串入并出四位寄存器把旧数据全部换掉，至少几个移位沿？|4|每个沿带进一位，四个沿后四位都是新数据。若另有输出锁存时钟需单独计。
+8.3 双向移位与并行装载|每个触发器前加选择器，可以选自己保持、左邻、右邻或并行输入。先查模式表再算下一个沿，控制码随型号而定。|初态 0011，左移时丢左端，右端补 0，得 0110。若下一拍选择并行装载 1001，整组直接变 1001。|1010 左移一位，右端补 1，结果？|0101|保留原来的低三位 010，再在最右拼 1。不要把补位加到左端。
+8.4 环形与扭环形|把移出的位送回输入形成环形，取反后送回形成 Johnson 计数器。普通单 1 环形要先置入一个 1，Johnson 可从全零启动。|三位右移环形 100→010→001→100。Johnson 从 000→100→110→111→011→001→000。数回到起点前的不同状态。|五位 Johnson 从全零启动，正常循环有多少个状态？|10|五拍填满 1，再五拍移成 0。2⁵ 是全部可能编码数量，正常循环只用 2×5 个。
+9.1 现态、次态与输出|状态是对过去的必要记忆。每个有效沿按现态和输入选下一状态。Moore 的输出由状态决定，Mealy 还看当前输入。|检测连续两个 1。状态 A 表示前位非 1，B 表示前位为 1。在 B 又读到 1 就输出 1 并留在 B，允许重叠。遇 0 回 A。|从 A 开始，依次读 1110，写每次读入时的检测输出。|0110|首个 1 只记住，第二和第三个各组成一对，最后 0 打断。输出由状态和输入共同决定。
+9.2 异步计数与瞬态|第一级接外部时钟，后面由前级输出触发，变化像波一样逐级到达。计数方向同时受有效边沿和接 Q 还是 Q′ 影响。|下降沿触发、各级用前级 Q 的三位加计数器，从 011 加一可能短暂经过 010、000 才到 100。直接译码 000 可能误触发。|四级串接，每级最坏传播延迟 8 ns，最长链约多少 ns？|32|最坏情况翻转传过所有级，4×8＝32。只算一级会低估稳定时间。
+9.3 同步计数与使能|同步计数器各位共享时钟。二进制加一时，最低位总翻转，更高位仅在所有低位都是 1 时翻转。计数允许端必须有效。|0111 加一，低三位都要从 1 翻到 0，最高位也满足翻转条件，变成 1000。同步清零必须等有效时钟沿。|四位同步加计数器从 1011 再走一步？|1100|最低两位全 1 所以第三位翻转，最高位下方并非全 1，保持。
+9.4 可逆计数与借位|减一时低位全 0 才向上借位。模 N 意味着只沿 N 个状态循环，越过端点回到另一端。|模 10 减计数从 1→0→9→8。若换四位自然二进制，0 再减一变 1111，即 15。要先认清计数范围。|模 10 从 2 开始向下计 5 拍，终值十进制？|7|逐拍写 1、0、9、8、7。不要把初始值算作第一拍。
+9.5 设计同步计数器|先画循环，再选位数，使 2ⁿ 不小于状态数。列出现态和次态，包括未用状态。D 输入直接等于次态，T 输入等于现态异或次态。|设计模 3，令 00→01→10→00，并让 11→00。按 00、01、10、11 读次态，D₁ 列 0100，D₀ 列 1000。故 D₁＝Q₁′Q₀，D₀＝Q₁′Q₀′。代回 11 可自启动。|模 6 至少要几位触发器？|3|两位只有四种，三位有八种。还需为两个未用状态指定去向或验证能回到循环。
+9.6 级联与分频|低位计满一轮，高位才走一步。同步级联常用终端计数信号去控制高位使能，所有级共享时钟。|个位模 10，十位模 6。00 起经过 10 拍到 10，经过 59 拍到 59，第 60 拍回 00，整体模数为 60。|输入 1200 Hz，经模 10 和模 6 级联，每秒完整循环几次？|20|模数相乘，1200÷60＝20。终端脉冲不一定是占空比 50% 的方波。
+9.7 译码与截断|检测某个状态时，目标位为 1 接原线，为 0 接反相，再相与。区分异步立即清零和同步下一沿清零。|要稳定数 0 到 5。异步清零通常检测刚出现的 6 即 110；同步清零应在 5 即 101 时提出请求，下一沿直接回 0。|从 0 开始做模 10，同步清零应在十进制几时发出请求？|9|9 是最后一个有效状态。若等到 10 再同步清零，10 也会占用一拍。
+9.8 计数器测频与计时|测频可在已知时间窗内数输入脉冲。测周期则在一个待测周期内数基准脉冲。先找谁在计数、谁控制开关。|0.1 秒内数到 250 个上升沿，频率约为 250÷0.1＝2500 Hz。差一个脉冲就差 10 Hz，延长时间窗能改善分辨率。|闸门打开 0.25 秒，计到 60 个脉冲，频率约多少 Hz？|240|一秒包含四个这样的时间窗，60×4＝240。
+12.1 采样、保持与量化|先用低通滤波限制最高频率，防止高频混叠成低频。采样固定时间点，保持让电压在转换期间稳定，量化把电压分到有限格中，最后编码。|最高 3 kHz 的基带信号，理论奈奎斯特速率为 6 kHz，实际要留余量。0 到 4 V 的三位 ADC 有八格，每格 0.5 V。按向下取整，1.3 V 在第 2 格，编码 010。|0 到 8 V 分成四位 ADC 的等宽区间，每格多少 V？|0.5|四位有 16 格，8÷16＝0.5。最大码为 15，不能当作格数。
+12.2 三种模数转换器|比较器判断输入是否越过阈值。并行型同时比较所有分界线，逐次逼近型从最高位试到最低位，双积分型先定时积分再测回零时间。|三位逐次逼近，量程 0 到 8 V，输入 5.2 V。试 100 即 4 V 保留，试 110 即 6 V 太高撤销，试 101 即 5 V 保留，结果 101。|四位并行型 ADC 需要几个阈值比较器？|15|16 个区间之间有 15 条分界线。逐次逼近可复用比较器，双积分则用时间换取抗干扰能力。
+`.trim().split('\n').map(line => {
+      const [title, concept, example, prompt, answer, why] = line.split('|');
+      const id = title.split(' ')[0];
+      return {id, chapter:'ch'+id.split('.')[0], title, concept, example, prompt, answer, why};
+    });
+    const basicsKey = 'dl-foundations-v1';
+    const mastered = new Set();
+    try {
+      const saved = JSON.parse(localStorage.getItem(basicsKey) || '[]');
+      basics.forEach(u => { if (saved.includes(u.id)) mastered.add(u.id); });
+    } catch {}
+    function saveBasics() {
+      try { localStorage.setItem(basicsKey, JSON.stringify([...mastered])); } catch {}
+    }
+    function foundationHTML(mod) {
+      const units = basics.filter(u => u.chapter === mod.id);
+      const first = units.find(u => !mastered.has(u.id)) || units[0];
+      return `<section class="basics">
+        <div class="flex justify-between flex-wrap gap-2"><strong>从零学 · ${mod.id==='ch12'?'期末补充':'学习通分节'}</strong>
+          <span id="basicScore">全课自测通过 ${mastered.size} / ${basics.length}</span></div>
+        <p>先读原理，遮住例题试着推一遍，再独立作答。答错可以看提示重试。</p>
+        <select aria-label="按知识点跳转" id="basicJump">
+          <option value="">查找知识点 · 56 节理论课 + 2 节期末补充</option>
+          ${basics.map(u=>`<option value="${u.id}">${mastered.has(u.id)?'✓ ':''}${esc(u.title)}</option>`).join('')}
+        </select>
+        ${units.map(u=>`<details data-basic="${u.id}" ${u===first?'open':''}>
+          <summary>${esc(u.title)} <span>${mastered.has(u.id)?'✓ 已通过':''}</span></summary>
+          <article>
+            <b>先弄懂</b><p>${esc(u.concept)}</p>
+            <div class="worked"><b>跟着推一遍</b><p>${esc(u.example)}</p></div>
+            <form><label for="ans-${u.id}"><b>换一道试试</b>　${esc(u.prompt)}</label>
+              <div class="flex gap-2"><input id="ans-${u.id}" placeholder="输入答案" required autocomplete="off" maxlength="60"><button type="submit">核对</button></div>
+              <output aria-live="polite"></output>
+            </form>
+            <details><summary>查看答案与推导</summary><p>${esc(u.answer)}　${esc(u.why)}</p></details>
+            <button type="button" data-forward="${u.id}">${u===basics.at(-1)?'进入综合练习':'下一节 · '+esc(basics[basics.indexOf(u)+1].title)} →</button>
+          </article></details>`).join('')}
+        <p>下方继续看本章考点与例题 ↓</p>
+      </section>`;
+    }
+    function visitBasic(u) {
+      if (!u) return switchMode('comprehensive');
+      if (activeTutorialId !== u.chapter) openTutorialModule(u.chapter);
+      document.querySelectorAll('[data-basic]').forEach(el=>{
+        el.open = el.dataset.basic === u.id;
+        if (el.open) el.querySelector('summary').focus({preventScroll:true});
+      });
+      document.querySelector('[data-basic][open]').scrollIntoView({block:'start'});
+      document.getElementById('basicJump').value = '';
+    }
+    document.addEventListener('change', e=>{
+      if (e.target.id === 'basicJump' && e.target.value) visitBasic(basics.find(u=>u.id===e.target.value));
+    });
+    document.addEventListener('click', e=>{
+      const next=e.target.closest('[data-forward]');
+      if (next) visitBasic(basics[basics.findIndex(u=>u.id===next.dataset.forward)+1]);
+    });
+    document.addEventListener('submit', e=>{
+      const box=e.target.closest('[data-basic]');
+      if (!box) return;
+      e.preventDefault();
+      const unit=basics.find(u=>u.id===box.dataset.basic);
+      const normalize=s=>s.normalize('NFKC').toUpperCase().replace(/[′’]/g,"'").replace(/−/g,'-').replace(/\s/g,'');
+      let typed=normalize(box.querySelector('input').value);
+      if (['1.2','7.6'].includes(unit.id)) typed=typed.replace(/%$/, '');
+      const key=normalize(unit.answer);
+      const ok=typed===key || (unit.id==='4.3' && typed==="BA'") || (/^-?[1-9]\d*$|^\d+\.\d+$/.test(key) && /^-?\d+(\.\d+)?$/.test(typed) && Number(typed)===Number(key));
+      box.querySelector('output').textContent=ok?'✓ 正确。'+unit.why:'再试一次。'+unit.why.split('。')[0]+'。请按题目要求填写位数和格式。';
+      if (!ok) return;
+      mastered.add(unit.id);
+      saveBasics();
+      box.querySelector('summary span').textContent='✓ 已通过';
+      document.getElementById('basicScore').textContent='全课自测通过 '+mastered.size+' / '+basics.length;
+      document.getElementById('basicJump').options[basics.indexOf(unit)+1].textContent='✓ '+unit.title;
+    });
+
     function renderTutorial() {
       const nav = document.getElementById('tutorialNavBar');
       nav.innerHTML = TUTORIAL_MODULES.map(m => {
@@ -2129,6 +2292,7 @@
             </div>
           </div>
           <div class="space-y-4">
+            ${foundationHTML(mod)}
             ${mod.sections.map((s, sIdx) => `<div id="tut-sec-${sIdx}">${renderSectionBlock(s, highlightSecIdx === sIdx)}</div>`).join('')}
           </div>
           <div class="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-[var(--border)]">
@@ -2471,6 +2635,7 @@
       retryAnswers = {};
       wrongSet = new Set();
       readModules = new Set();
+      mastered.clear(); saveBasics();
       isRetryMode = false;
       currentIndex = 0;
       try { localStorage.removeItem(STORAGE_KEY); } catch (e) {}
@@ -2509,7 +2674,7 @@
         (wrongSet.size > 0 ? `错题本还有 ${wrongSet.size} 题，点“只重练错题”立刻清零！` : '错题本已全部清零，考场稳了！');
       document.getElementById('summaryRetryWrongBtn').classList.toggle('hidden', wrongSet.size === 0);
       document.getElementById('summarySwitchBtn').textContent =
-        currentMode === 'comprehensive' ? '去刷最小单元 (48题)' : '去刷真题综合 (20题)';
+        currentMode === 'comprehensive' ? '去刷最小单元 (49题)' : '去刷真题综合 (20题)';
     }
 
     document.addEventListener('click', (e) => {
