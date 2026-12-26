@@ -3,8 +3,32 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>2026 Digital Logic Visual Interactive Tutorial | 图文零基础互动教程</title>
-  <script src="https://www.gstatic.com/antigravity/web/dev/tailwindcss.min.js"></script>
+  <title>数电讲义 · 从第一位开始</title>
+  <!-- Bundled utility styles for the question cards (Tailwind CSS 3.4.17). -->
+  <style>/*!
+MIT License
+
+Copyright (c) Tailwind Labs, Inc.
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+*/
+*,:after,:before{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgba(59,130,246,.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }::backdrop{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgba(59,130,246,.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }/*! tailwindcss v3.4.17 | MIT License | https://tailwindcss.com*/*,:after,:before{box-sizing:border-box;border:0 solid #e5e7eb}:after,:before{--tw-content:""}:host,html{line-height:1.5;-webkit-text-size-adjust:100%;-moz-tab-size:4;-o-tab-size:4;tab-size:4;font-family:ui-sans-serif,system-ui,sans-serif,Apple Color Emoji,Segoe UI Emoji,Segoe UI Symbol,Noto Color Emoji;font-feature-settings:normal;font-variation-settings:normal;-webkit-tap-highlight-color:transparent}body{margin:0;line-height:inherit}hr{height:0;color:inherit;border-top-width:1px}abbr:where([title]){-webkit-text-decoration:underline dotted;text-decoration:underline dotted}h1,h2,h3,h4,h5,h6{font-size:inherit;font-weight:inherit}a{color:inherit;text-decoration:inherit}b,strong{font-weight:bolder}code,kbd,pre,samp{font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,Liberation Mono,Courier New,monospace;font-feature-settings:normal;font-variation-settings:normal;font-size:1em}small{font-size:80%}sub,sup{font-size:75%;line-height:0;position:relative;vertical-align:baseline}sub{bottom:-.25em}sup{top:-.5em}table{text-indent:0;border-color:inherit;border-collapse:collapse}button,input,optgroup,select,textarea{font-family:inherit;font-feature-settings:inherit;font-variation-settings:inherit;font-size:100%;font-weight:inherit;line-height:inherit;letter-spacing:inherit;color:inherit;margin:0;padding:0}button,select{text-transform:none}button,input:where([type=button]),input:where([type=reset]),input:where([type=submit]){-webkit-appearance:button;background-color:transparent;background-image:none}:-moz-focusring{outline:auto}:-moz-ui-invalid{box-shadow:none}progress{vertical-align:baseline}::-webkit-inner-spin-button,::-webkit-outer-spin-button{height:auto}[type=search]{-webkit-appearance:textfield;outline-offset:-2px}::-webkit-search-decoration{-webkit-appearance:none}::-webkit-file-upload-button{-webkit-appearance:button;font:inherit}summary{display:list-item}blockquote,dd,dl,figure,h1,h2,h3,h4,h5,h6,hr,p,pre{margin:0}fieldset{margin:0}fieldset,legend{padding:0}menu,ol,ul{list-style:none;margin:0;padding:0}dialog{padding:0}textarea{resize:vertical}input::-moz-placeholder,textarea::-moz-placeholder{opacity:1;color:#9ca3af}input::placeholder,textarea::placeholder{opacity:1;color:#9ca3af}[role=button],button{cursor:pointer}:disabled{cursor:default}audio,canvas,embed,iframe,img,object,svg,video{display:block;vertical-align:middle}img,video{max-width:100%;height:auto}[hidden]:where(:not([hidden=until-found])){display:none}.fixed{position:fixed}.my-2{margin-top:.5rem;margin-bottom:.5rem}.mt-0\.5{margin-top:.125rem}.mt-2{margin-top:.5rem}.block{display:block}.flex{display:flex}.inline-flex{display:inline-flex}.hidden{display:none}.h-1\.5{height:.375rem}.h-7{height:1.75rem}.h-full{height:100%}.w-7{width:1.75rem}.w-full{width:100%}.shrink-0{flex-shrink:0}.transform{transform:translate(var(--tw-translate-x),var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}.cursor-default{cursor:default}.cursor-pointer{cursor:pointer}.flex-wrap{flex-wrap:wrap}.items-start{align-items:flex-start}.items-center{align-items:center}.justify-center{justify-content:center}.justify-between{justify-content:space-between}.gap-1{gap:.25rem}.gap-1\.5{gap:.375rem}.gap-2{gap:.5rem}.gap-2\.5{gap:.625rem}.gap-3{gap:.75rem}.space-y-1\.5>:not([hidden])~:not([hidden]){--tw-space-y-reverse:0;margin-top:calc(.375rem*(1 - var(--tw-space-y-reverse)));margin-bottom:calc(.375rem*var(--tw-space-y-reverse))}.space-y-2>:not([hidden])~:not([hidden]){--tw-space-y-reverse:0;margin-top:calc(.5rem*(1 - var(--tw-space-y-reverse)));margin-bottom:calc(.5rem*var(--tw-space-y-reverse))}.space-y-2\.5>:not([hidden])~:not([hidden]){--tw-space-y-reverse:0;margin-top:calc(.625rem*(1 - var(--tw-space-y-reverse)));margin-bottom:calc(.625rem*var(--tw-space-y-reverse))}.space-y-3>:not([hidden])~:not([hidden]){--tw-space-y-reverse:0;margin-top:calc(.75rem*(1 - var(--tw-space-y-reverse)));margin-bottom:calc(.75rem*var(--tw-space-y-reverse))}.space-y-4>:not([hidden])~:not([hidden]){--tw-space-y-reverse:0;margin-top:calc(1rem*(1 - var(--tw-space-y-reverse)));margin-bottom:calc(1rem*var(--tw-space-y-reverse))}.overflow-hidden{overflow:hidden}.overflow-x-auto{overflow-x:auto}.truncate{overflow:hidden;text-overflow:ellipsis}.truncate,.whitespace-nowrap{white-space:nowrap}.whitespace-pre-line{white-space:pre-line}.rounded{border-radius:.25rem}.rounded-full{border-radius:9999px}.rounded-lg{border-radius:.5rem}.rounded-md{border-radius:.375rem}.rounded-xl{border-radius:.75rem}.border{border-width:1px}.border-t{border-top-width:1px}.border-\[var\(--border\)\]{border-color:var(--border)}.border-\[var\(--primary\)\]{border-color:var(--primary)}.bg-\[var\(--background\)\]{background-color:var(--background)}.bg-\[var\(--border\)\]{background-color:var(--border)}.bg-\[var\(--card\)\]{background-color:var(--card)}.bg-\[var\(--error\)\]{background-color:var(--error)}.bg-\[var\(--primary\)\]{background-color:var(--primary)}.bg-\[var\(--secondary\)\]{background-color:var(--secondary)}.p-2\.5{padding:.625rem}.p-3{padding:.75rem}.p-4{padding:1rem}.p-5{padding:1.25rem}.p-6{padding:1.5rem}.px-1\.5{padding-left:.375rem;padding-right:.375rem}.px-2{padding-left:.5rem;padding-right:.5rem}.px-2\.5{padding-left:.625rem;padding-right:.625rem}.px-3{padding-left:.75rem;padding-right:.75rem}.px-4{padding-left:1rem;padding-right:1rem}.py-0\.5{padding-top:.125rem;padding-bottom:.125rem}.py-1{padding-top:.25rem;padding-bottom:.25rem}.py-1\.5{padding-top:.375rem;padding-bottom:.375rem}.py-2{padding-top:.5rem;padding-bottom:.5rem}.pb-1{padding-bottom:.25rem}.pt-0\.5{padding-top:.125rem}.pt-1{padding-top:.25rem}.pt-2{padding-top:.5rem}.text-left{text-align:left}.text-center{text-align:center}.font-mono{font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,Liberation Mono,Courier New,monospace}.text-2xl{font-size:1.5rem;line-height:2rem}.text-base{font-size:1rem;line-height:1.5rem}.text-sm{font-size:.875rem;line-height:1.25rem}.text-xl{font-size:1.25rem;line-height:1.75rem}.text-xs{font-size:.75rem;line-height:1rem}.font-bold{font-weight:700}.font-medium{font-weight:500}.font-semibold{font-weight:600}.uppercase{text-transform:uppercase}.leading-relaxed{line-height:1.625}.leading-snug{line-height:1.375}.tracking-wide{letter-spacing:.025em}.text-\[var\(--error\)\]{color:var(--error)}.text-\[var\(--foreground\)\]{color:var(--foreground)}.text-\[var\(--muted-foreground\)\]{color:var(--muted-foreground)}.text-\[var\(--primary\)\]{color:var(--primary)}.text-\[var\(--primary-foreground\)\]{color:var(--primary-foreground)}.text-\[var\(--secondary-foreground\)\]{color:var(--secondary-foreground)}.text-\[var\(--success\)\]{color:var(--success)}.text-white{--tw-text-opacity:1;color:rgb(255 255 255/var(--tw-text-opacity,1))}.underline{text-decoration-line:underline}.opacity-60{opacity:.6}.outline{outline-style:solid}.filter{filter:var(--tw-blur) var(--tw-brightness) var(--tw-contrast) var(--tw-grayscale) var(--tw-hue-rotate) var(--tw-invert) var(--tw-saturate) var(--tw-sepia) var(--tw-drop-shadow)}.transition{transition-property:color,background-color,border-color,text-decoration-color,fill,stroke,opacity,box-shadow,transform,filter,-webkit-backdrop-filter;transition-property:color,background-color,border-color,text-decoration-color,fill,stroke,opacity,box-shadow,transform,filter,backdrop-filter;transition-property:color,background-color,border-color,text-decoration-color,fill,stroke,opacity,box-shadow,transform,filter,backdrop-filter,-webkit-backdrop-filter;transition-timing-function:cubic-bezier(.4,0,.2,1);transition-duration:.15s}.transition-all{transition-property:all;transition-timing-function:cubic-bezier(.4,0,.2,1);transition-duration:.15s}.duration-300{transition-duration:.3s}.hover\:border-\[var\(--primary\)\]:hover{border-color:var(--primary)}.hover\:text-\[var\(--error\)\]:hover{color:var(--error)}.hover\:text-\[var\(--foreground\)\]:hover{color:var(--foreground)}.hover\:underline:hover{text-decoration-line:underline}.hover\:opacity-80:hover{opacity:.8}.hover\:opacity-90:hover{opacity:.9}.disabled\:opacity-40:disabled{opacity:.4}@media (min-width:640px){.sm\:ml-1{margin-left:.25rem}.sm\:inline{display:inline}.sm\:text-sm{font-size:.875rem;line-height:1.25rem}}</style>
   <style>
     :root {
       --background: #f8fafc;
@@ -37,19 +61,7 @@
       }
     }
 
-    .basics{font-size:15px;line-height:1.8;overflow-wrap:anywhere}
-    .basics p{margin:.35rem 0 .8rem}
-    .basics select,.basics input{width:100%;min-width:0;padding:.6rem;border:1px solid var(--border);border-radius:8px;background:var(--card);font-size:16px}
-    .basics>details{border-bottom:1px solid var(--border);scroll-margin-top:5rem}
-    .basics summary{cursor:pointer;padding:.8rem 0;font-weight:600}
-    .basics summary span,.basics b,.basics output,.basics button{color:var(--primary)}
-    .basics article{padding:.3rem 0 1rem}
-    .basics .worked{background:var(--background);padding:.8rem;border-left:3px solid var(--primary);border-radius:6px;margin:.8rem 0}
-    .basics .worked p{margin-bottom:0}
-    .basics form div{margin:.6rem 0}
-    .basics button{cursor:pointer;font-weight:600;text-align:left;padding:.4rem 0}
-    .basics form button{background:var(--primary);color:var(--primary-foreground);padding:.5rem 1rem;white-space:nowrap;border-radius:8px}
-    </style>
+  </style>
   <style>
     .tint-primary {
       background-color: color-mix(in srgb, var(--primary) 12%, transparent);
@@ -94,73 +106,166 @@
       display: block;
     }
   </style>
+  <style>
+    :root{--primary:#086452;--foreground:#192e2a;--primary-foreground:#fff;--background:#f5f6f2;--card:#fff;--border:#dce4de;--muted-foreground:#516861;--secondary:#edf2ed;--secondary-foreground:#20382f;--pop:#b5481b;--mint:#e3f2e9;--error:#ae381d;--success:#087345}
+    *{box-sizing:border-box}
+    body{margin:0;font:16px/1.8 system-ui,"PingFang SC","Microsoft YaHei",sans-serif;color:var(--foreground);background:var(--background)}
+    button,summary,select{cursor:pointer}button:focus-visible,summary:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #ee9860;outline-offset:2px}
+    button{font:inherit;color:inherit}button:disabled{cursor:default}
+    .hidden,[hidden]{display:none!important}
+    .frame{width:min(1176px,94%);margin:auto}
+    #mast{background:white;border-bottom:1px solid var(--border)}
+    #mast .frame,.tools,.row,.brand,#mast nav,.tools button,#courseActions,.feed,.switches,.bits,.titles,#categories{display:flex;align-items:center;gap:12px}
+    .row,#mast .frame,#courseActions{justify-content:space-between}
+    #mast .frame{min-height:76px}#mast nav{gap:28px}
+    .brand{font-size:21px;font-weight:800;letter-spacing:1px;gap:10px}
+    #mast nav button{background:none;border:none;border-bottom:3px solid transparent;border-radius:0;padding:24px 3px 21px;color:var(--muted-foreground);font-size:15px;font-weight:600}
+    #mast nav [aria-current=true]{color:var(--primary);border-color:var(--primary)}
+    .tools button,#backToQuizBtn,#courseActions button,.mild,.switches button,#categories button{font-size:14px;line-height:1.4;padding:10px 14px;border:1px solid var(--border);border-radius:9px;background:white;gap:6px;color:var(--primary);font-weight:600}
+    .tools button:last-child,#courseActions button:last-child,.check button{background:var(--primary);color:white;border-color:var(--primary)}
+    #workspace{padding:28px 0 64px}
+    #tutorialView{display:grid;grid-template-columns:258px minmax(0,1fr);gap:32px;align-items:start}
+    #rail{position:sticky;top:16px;max-height:calc(100vh - 32px);overflow:auto;padding:14px 16px 22px 0;scrollbar-width:thin}
+    #rail .row{padding:0 10px}#basicScore,#saveStatusBadge,#tutorialTabSub{font-size:13px;color:var(--muted-foreground)}
+    #tutorialTabSub,#saveStatusBadge{padding-left:11px}
+    #courseBar{display:block;width:calc(100% - 20px);height:6px;margin:15px 10px 22px;accent-color:var(--primary);border:0;background:#dfe7df;border-radius:4px;overflow:hidden}
+    progress::-webkit-progress-bar{background:#dfe7df}progress::-webkit-progress-value{background:var(--primary)}
+    #tutorialNavBar{padding:0 0 15px}
+    .chapter,.subunit{display:flex;width:100%;text-align:left;align-items:center;border-radius:9px;gap:11px;padding:10px;font-size:15px;font-weight:600;margin-bottom:3px}
+    .chapter small,.lessonId,.eyebrow,.bits b{font:600 13px/1.5 ui-monospace,monospace;letter-spacing:.03em}
+    .chapter small{color:var(--muted-foreground)}.chapter i{margin-left:auto;font:normal 16px system-ui}
+    .chapter.on,.chapter:hover,.subunit:hover,.mild:hover{background:var(--mint);color:var(--primary)}
+    .subunit{font-size:13px;font-weight:400;color:var(--muted-foreground);padding:6px 5px 6px 19px;line-height:1.6}
+    .subunit:before{content:'';width:7px;height:7px;flex:none;border-radius:50%;box-shadow:0 0 0 1px #a7b7af}
+    .subunit.done:before{background:var(--primary)}.subunit.active{color:var(--primary);font-weight:700}.subunit.active:before{box-shadow:none;background:#da642a}
+    .reading{min-width:0}
+    #tutorialContent,.quizTop~div:not(#topicFilterBar),#quizCard,#summaryCard,#emptyStateCard{background:white;border:1px solid var(--border);border-radius:18px;box-shadow:0 4px 14px #152e2610}
+    #tutorialContent{padding:30px clamp(22px,3.6vw,54px);overflow-wrap:anywhere}
+    .lessonId,.eyebrow{color:var(--pop)}.lessonId{display:inline-block;background:#fff0df;border-radius:6px;padding:4px 9px}
+    .titles{font-size:14px;color:var(--muted-foreground)}
+    #basicJump{font:inherit;color:var(--primary);font-size:14px;max-width:155px;background:white;border:1px solid var(--border);padding:6px;border-radius:8px}
+    .lesson h1,.quizTop h2{font-size:clamp(25px,2.5vw,34px);font-weight:780;line-height:1.38;letter-spacing:-.02em;margin:19px 0 14px}
+    .lesson p{margin:10px 0;line-height:1.98}.lead{font-size:17px}
+    .lesson h2,.extra>summary{font-size:20px;font-weight:700;line-height:1.5}
+    .lesson h2{margin:29px 0 10px;display:flex;align-items:center;gap:10px}
+    .lesson h2:before{content:"";display:block;width:4px;height:20px;border-radius:3px;background:var(--primary)}
+    .theory{padding-top:4px}.theory .row{border-top:1px solid var(--border);margin-top:22px;padding-top:19px}
+    .theory .row h2{margin:0}.textLink{font-size:14px;color:var(--primary);font-weight:650}
+    .figure{border:1px solid #cfe2d8;border-radius:15px;overflow:hidden;margin:22px 0;background:#f2faf6}
+    .sheet{background-image:radial-gradient(#a0c5b477 1px,transparent 1px);background-size:17px 17px;padding:20px 22px}
+    .sheet .row{font-size:14px;font-weight:600;color:var(--primary)}
+    .sheet svg{width:100%;max-height:172px;display:block;margin:12px auto}
+    .bits,.switches{justify-content:center;flex-wrap:wrap}
+    .bits{padding:20px 0 12px;gap:10px}
+    .bits button,.bits span{padding:12px 19px;min-width:60px;text-align:center;background:white;border:1px solid #b9d2c7;border-radius:10px;color:var(--primary);box-shadow:0 3px 0 #c9dbd4;font-size:26px;font-weight:650;line-height:1.4}
+    .bits b{display:block;font-size:12px}.bits [aria-pressed=true],.bits .high,.switches [aria-pressed=true],#categories [aria-pressed=true]{background:#106652;color:white;border-color:#106652}
+    .figure output{background:white;display:block;padding:14px 22px;font-size:15px;border-top:1px solid #cfe2d8}
+    .figure output strong{color:var(--primary)}.figure .switches{gap:7px;margin-top:12px}
+    .worked,.check{border-radius:12px;padding:18px 22px;margin:22px 0}.worked{background:#fff6e9}.worked b{color:#994619}
+    .worked p{margin:5px 0}.check{border:1px solid var(--border);background:#f8faf8}
+    .check h2{margin-top:0}.check label{display:block;margin:10px 0 15px}
+    .check input,#look{flex:1;min-width:0;background:#fff;padding:10px 13px;border:1px solid #b7c9c1;border-radius:9px;font-size:16px}
+    .check button{border-radius:9px;padding:11px 17px}.check output:not(:empty){display:block;margin:12px 0;color:var(--primary);font-weight:600}
+    .check summary{color:var(--primary);margin-top:13px;font-size:14px}
+    .extra{margin-top:24px;border-top:1px solid var(--border);padding:18px 0}
+    .extra>summary{font-size:16px}.extra>div{margin:14px 0;line-height:1.9}
+    #courseActions,.feed{flex-wrap:wrap}.feed{padding-top:18px}.feed button{font-size:14px;color:var(--primary)}
+    #lexicon{width:min(610px,96vw);height:min(740px,90dvh);margin:auto;border:none;background:#fff;color:var(--foreground);border-radius:20px;padding:0;overscroll-behavior:contain}
+    #lexicon::backdrop{background:#0c292580}body:has(dialog[open]){overflow:hidden}
+    .dictTop{padding:17px 24px;background:white;border-bottom:1px solid var(--border);position:sticky;top:0}
+    .dictTop strong{font-size:20px}.dictTop .row button{font-size:26px;width:40px}#look{width:100%;margin:12px 0}
+    #categories{gap:7px}#categories button{padding:7px 12px}#entries{padding:0 24px 24px}
+    #entries div,.readingNote{padding:14px 0;border-bottom:1px solid var(--border);font-size:15px}
+    #entries b,.readingNote b{color:var(--primary);display:block}#backToQuizBtn{margin-bottom:14px}
+    #quizSection{max-width:925px;margin:auto}#quizSection>*{margin-bottom:16px}.quizTop h2{font-size:26px;margin:0}.quizTop span{font-size:13px}
+    #quizCard{padding:clamp(16px,3vw,32px)}#qZh{font-size:18px;font-weight:650;color:var(--foreground);line-height:1.75}
+    #qEn{font-size:15px;font-weight:400;color:var(--muted-foreground);margin-top:6px}#qVisual{white-space:pre-wrap;overflow-wrap:anywhere}
+    #optionsList button{padding:16px;border-radius:12px;font-size:16px;text-align:left}#optionsList button:not(:disabled):hover{border-color:var(--primary)}
+    #quizCard>div,#quizCard>div>div{min-width:0;flex-wrap:wrap}#questionNavPills{max-height:94px;overflow:auto}
+    .readingNote{padding:12px 16px;border:1px solid #cfe2d8;border-radius:10px;background:#f2faf6;margin:12px 0}
+    .readingNote p{margin:6px 0}.readingNote summary{font-weight:600;color:var(--primary)}
+    .svg-box{overflow:auto!important}.svg-box svg{min-width:510px}
+    @media(max-width:850px){
+      #tutorialView{display:block}#rail{display:none}
+      #mast .frame{flex-wrap:wrap;gap:0;padding-top:12px}#mast nav{order:3;width:100%;gap:0;margin-top:5px}
+      #mast nav button{flex:1;padding:10px 0 9px}
+      .brand{font-size:18px;gap:7px}.brand svg{width:29px}
+      .tools{gap:6px}.tools button{padding:8px 9px;font-size:13px}
+      #workspace{padding-top:13px}.frame{width:94%}
+      #tutorialContent{padding:18px 16px;border-radius:14px}.lesson h1{font-size:24px;margin:13px 0}
+      .titles{font-size:13px;gap:6px}.lead{font-size:16px}.lesson p{line-height:1.85}
+      #basicJump{max-width:115px;font-size:13px}.sheet,.check,.worked,.figure output{padding:13px}
+      .bits button,.bits span{min-width:45px;padding:9px 12px}.bits{gap:6px}
+      .lesson h2{font-size:18px}.lesson .row{flex-wrap:wrap;gap:5px}
+      .quizTop{flex-wrap:wrap}.quizTop h2{font-size:21px}
+      .dictTop,#entries{padding-left:15px;padding-right:15px}
+      .check button{padding:10px}.feed{gap:10px}#courseActions button{padding:10px}
+    }
+  </style>
+  <style>
+    .kmap{display:grid;grid-template-columns:repeat(5,1fr);gap:4px;max-width:480px;margin:12px auto 0;align-items:center;text-align:center}
+    .kmap span{font:600 14px monospace;color:#315347}
+    .kmap button{padding:8px 0;border:1px solid #bfd4ca;border-radius:7px;background:white;line-height:1.3}
+    .kmap button b{font-size:20px;display:block}
+    .kmap button small{font:12px monospace}
+    .kmap button.mark{color:#075a46;background:#cce9db}
+    .kmap button[aria-pressed=true]{outline:2px solid #b64313;outline-offset:-2px}
+    .scale{display:flex;padding:24px 0 12px}.scale span{flex:1;border:1px solid var(--border);padding:10px 0;text-align:center;background:white}.scale .hit{background:var(--primary);color:white}
+    .switches button:disabled{opacity:.45}
+    #lessonStat{font-size:12px;color:var(--primary)}
+    #topicFilterBar{max-width:100%;overflow:auto}
+    #quizSection .tools button{background:white;color:var(--primary);border:1px solid var(--border)}
+    #response{width:0}
+    .readingNote{overflow-wrap:anywhere}
+    .lesson p{white-space:pre-line}
+    .check .row{flex-wrap:nowrap}
+  </style>
 </head>
-<body class="bg-[var(--background)] text-[var(--foreground)] antialiased m-0 p-0">
-  <div class="max-w-3xl mx-auto px-4 py-5 space-y-4">
-    <!-- Header -->
-    <header class="flex flex-wrap items-center justify-between gap-3 pb-3 border-b border-[var(--border)]">
-      <div>
-        <h1 class="text-lg font-bold tracking-tight text-[var(--foreground)]">
-          Digital Logic Visual Tutorial
-          <span class="text-[var(--muted-foreground)] font-normal text-sm">| 图文零基础互动教程</span>
-        </h1>
-        <p class="text-xs text-[var(--muted-foreground)] mt-0.5 flex flex-wrap items-center gap-2">
-          <span>学习通 Ch.1–9 &amp; 12 · 58 节基础自测 · 69 题实战</span>
-          <span id="saveStatusBadge" class="px-1.5 py-0.5 rounded border border-[var(--border)] bg-[var(--card)] text-[var(--muted-foreground)]">进度自动保存</span>
-        </p>
+<body>
+  <header id="mast">
+    <div class="frame">
+      <button class="brand" data-mode="tutorial" aria-label="数电讲义，返回课程"><svg width="34" height="34" viewBox="0 0 34 34" aria-hidden="true"><rect width="34" height="34" rx="10" fill="#106652"/><path d="M4 22h8V11h10v11h8" fill="none" stroke="white" stroke-width="3"/><circle cx="22" cy="11" r="3.8" fill="#ffad6f"/></svg>数电讲义</button>
+      <nav aria-label="学习方式">
+        <button id="modeTutorialBtn" data-mode="tutorial">学理论</button>
+        <button id="modeAtomicBtn" data-mode="atomic">分章练习</button>
+        <button id="modeCompBtn" data-mode="comprehensive">真题训练</button>
+      </nav>
+      <div class="tools">
+        <button data-dict="芯片">芯片速查</button>
+        <button data-dict="全部"><svg width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 20 20"><circle cx="8" cy="8" r="6"/><path d="M13 13l5 5"/></svg>查术语</button>
       </div>
-      <div class="flex items-center gap-2">
-        <button id="toggleLangBtn" type="button"
-          class="px-2.5 py-1.5 rounded-md text-xs font-medium border border-[var(--border)] bg-[var(--card)] text-[var(--foreground)] hover:opacity-80 transition cursor-pointer">
-          中英双语：开
-        </button>
-        <button id="retryWrongBtn" type="button"
-          class="hidden px-2.5 py-1.5 rounded-md text-xs font-medium bg-[var(--error)] text-white hover:opacity-90 transition cursor-pointer">
-          重练错题 (<span id="wrongCountBadge">0</span>)
-        </button>
+    </div>
+  </header>
+  <dialog id="lexicon" aria-labelledby="dictTitle">
+    <div class="dictTop"><div class="row"><strong id="dictTitle">术语、符号与芯片</strong><button aria-label="关闭查询" onclick="this.closest('dialog').close()">×</button></div>
+    <input type="search" id="look" placeholder="查名称、符号或型号，如 异或、Σ、165" aria-label="搜索解释"/>
+    <div id="categories"></div></div>
+    <div id="entries"></div>
+  </dialog>
+  <div class="frame" id="workspace">
+    <section id="tutorialView">
+      <aside id="rail">
+        <div class="row"><strong>课程目录</strong><span id="basicScore"></span></div>
+        <progress id="courseBar" max="58" value="0"></progress>
+        <div id="tutorialNavBar"></div>
+        <div id="tutorialTabSub"></div><span id="saveStatusBadge"></span>
+      </aside>
+      <div class="reading">
+        <button id="backToQuizBtn" class="hidden">← 回到刚才的题目</button>
+        <div id="tutorialContent"></div>
       </div>
-    </header>
-
-    <!-- 3-Tab Mode Switcher -->
-    <nav class="grid grid-cols-1 sm:grid-cols-3 gap-2">
-      <button id="modeTutorialBtn" type="button" data-mode="tutorial"
-        class="p-3 rounded-lg border text-left transition cursor-pointer">
-        <div class="text-sm font-semibold">🎨 1. 图文零基础教程</div>
-        <div class="text-xs opacity-80 mt-0.5" id="tutorialTabSub">10 章理论课 · 已学 0/10</div>
-      </button>
-      <button id="modeAtomicBtn" type="button" data-mode="atomic"
-        class="p-3 rounded-lg border text-left transition cursor-pointer">
-        <div class="text-sm font-semibold">🧩 2. 最小单元 (49题)</div>
-        <div class="text-xs opacity-80 mt-0.5" id="atomicTabSub">单点与芯片速记 · 已做 0/49</div>
-      </button>
-      <button id="modeCompBtn" type="button" data-mode="comprehensive"
-        class="p-3 rounded-lg border text-left transition cursor-pointer">
-        <div class="text-sm font-semibold">🎯 3. 真题综合 (20题)</div>
-        <div class="text-xs opacity-80 mt-0.5" id="compTabSub">试卷 A/B 全覆盖 · 已做 0/20</div>
-      </button>
-    </nav>
-
-    <!-- Built-in Visual Tutorial View -->
-    <section id="tutorialView" class="space-y-4">
-      <div class="flex flex-wrap items-center justify-between gap-2">
-        <div id="tutorialNavBar" class="flex items-center gap-1.5 overflow-x-auto pb-1 text-xs"></div>
-        <button id="backToQuizBtn" type="button"
-          class="hidden px-3 py-1.5 rounded-md text-xs font-semibold bg-[var(--primary)] text-[var(--primary-foreground)] hover:opacity-90 transition cursor-pointer whitespace-nowrap">
-          ← 返回刚才那道题
-        </button>
-      </div>
-      <div id="tutorialContent" class="space-y-3"></div>
     </section>
-
     <!-- Quiz View -->
     <div id="quizSection" class="hidden space-y-4">
+      <div class="row quizTop"><div><h2 id="quizName"></h2><span id="atomicTabSub"></span><span id="compTabSub"></span></div><div class="tools"><button id="toggleLangBtn"></button>
+        <button id="retryWrongBtn" class="hidden">错题本 <span id="wrongCountBadge"></span></button></div></div>
       <div id="topicFilterBar" class="flex items-center gap-1.5 overflow-x-auto pb-1 text-xs"></div>
 
       <!-- Progress & Question Navigator -->
       <div class="bg-[var(--card)] border border-[var(--border)] rounded-lg p-3 space-y-2.5">
         <div class="flex flex-wrap items-center justify-between gap-2 text-xs">
           <div class="flex items-center gap-2">
-            <span id="progressText" class="font-semibold text-[var(--foreground)]">Question 1 / 48</span>
+            <span id="progressText" class="font-semibold text-[var(--foreground)]">第 1 / 49 题</span>
             <span id="totalDoneBadge" class="px-1.5 py-0.5 rounded bg-[var(--background)] border border-[var(--border)] text-[var(--muted-foreground)]">总已做 0/69</span>
           </div>
           <div class="flex items-center gap-3">
@@ -179,9 +284,9 @@
       <!-- Empty Retry State -->
       <section id="emptyStateCard" class="hidden bg-[var(--card)] border border-[var(--border)] rounded-xl p-6 text-center space-y-3">
         <div class="text-xl font-bold text-[var(--success)]">🎉 错题本已全部清零！</div>
-        <p class="text-sm text-[var(--muted-foreground)]">所有做错的题都已经攻克，继续刷其他章节或真题综合实战吧。</p>
+        <p class="text-sm text-[var(--muted-foreground)]">所有做错的题都已经攻克，继续刷其他章节或真题训练吧。</p>
         <div class="flex justify-center gap-2 pt-1">
-          <button type="button" data-mode="atomic" class="px-4 py-2 rounded-md text-xs font-semibold bg-[var(--primary)] text-[var(--primary-foreground)] hover:opacity-90 cursor-pointer">回最小单元</button>
+          <button type="button" data-mode="atomic" class="px-4 py-2 rounded-md text-xs font-semibold bg-[var(--primary)] text-[var(--primary-foreground)] hover:opacity-90 cursor-pointer">回分章练习</button>
           <button type="button" data-mode="comprehensive" class="px-4 py-2 rounded-md text-xs font-medium border border-[var(--border)] text-[var(--foreground)] hover:opacity-80 cursor-pointer">刷真题综合</button>
         </div>
       </section>
@@ -199,7 +304,7 @@
             </button>
             <button id="studyGuideBtn" type="button"
               class="inline-flex items-center gap-1 px-2.5 py-1 rounded-md text-xs font-medium border tint-primary text-[var(--primary)] transition cursor-pointer">
-              🎨 看本题图文讲解
+              看本题图文讲解
             </button>
           </div>
         </div>
@@ -210,7 +315,7 @@
             <span id="guideTitle" class="font-bold text-sm text-[var(--foreground)]"></span>
             <button id="jumpToTutorialBtn" type="button"
               class="inline-flex items-center gap-1 text-[var(--primary)] hover:underline font-semibold whitespace-nowrap cursor-pointer">
-              📚 去本页精读整章 →
+              去本页精读整章 →
             </button>
           </div>
           <div id="guideBody" class="space-y-2"></div>
@@ -218,8 +323,9 @@
 
         <!-- Prompt -->
         <div class="space-y-2">
-          <div id="qEn" class="text-base font-semibold leading-relaxed text-[var(--foreground)]"></div>
+          <div id="qTerms"></div>
           <div id="qZh" class="text-sm text-[var(--muted-foreground)] leading-relaxed"></div>
+          <div id="qEn" class="text-base font-semibold leading-relaxed text-[var(--foreground)]"></div>
           <pre id="qVisual" class="hidden mt-2 p-3 rounded-lg bg-[var(--background)] border border-[var(--border)] text-xs font-mono overflow-x-auto leading-relaxed text-[var(--foreground)]"></pre>
         </div>
 
@@ -892,7 +998,7 @@
         title: 'Chapter 1: Introductory Concepts / 绪论与数字波形 (1.1–1.2)',
         sections: [
           {
-            heading: '1.1–1.2 为什么要把世界变成 0 和 1？& 看懂数字脉冲波形',
+            heading: '1.1–1.2 输入电压的判定与脉冲波形',
             story: '拿一款规定输入不高于 0.8 V 算低、不低于 2 V 算高的芯片举例。3.7 V 降到 3.4 V，芯片仍读作 1。若降到 1.5 V，就落在两条界线之间，读数没有保证。换芯片要查它自己的电压范围。\n\n把 0 和 1 随时间画出来，就是一条起起伏伏的方波（Digital Waveform）。现实里电压不可能 0 秒瞬间跳上去，所以上升和下降都是斜坡，考试专门考下面图里这 4 个词：',
             diagramKey: 'waveform',
             steps: [
@@ -912,7 +1018,7 @@
         title: 'Chapter 2: Number Systems, Operations, and Codes / 数制与码制 (2.1–2.9)',
         sections: [
           {
-            heading: '2.1–2.2 & 2.5–2.6 进制转换：为什么 Hex↔Octal 要用二进制当桥？',
+            heading: '2.1–2.2、2.5–2.6 二进制、十六进制和八进制的转换',
             story: '我们平时用十进制（逢 10 进 1），每个位置有身价：百位 100、十位 10、个位 1。二进制（Binary）一模一样，只是逢 2 进 1，所以从右往左每个位置的身价每次翻倍：1, 2, 4, 8, 16, 32, 64, 128；小数点右边每次减半：0.5, 0.25, 0.125, 0.0625。\n\n可一串 11110101 人眼根本看不过来！于是工程师发明了两个“压缩包”：把 3 位二进制打包成 1 个八进制（Octal，0~7），把 4 位二进制打包成 1 个十六进制（Hex，0~9 和 A=10..F=15）。所以 Hex 和 Octal 互转，只要“拆包成二进制 → 重新按新长度打包”，10 秒搞定！',
             diagramKey: 'hexOctBridge',
             steps: [
@@ -924,7 +1030,7 @@
             example: '【Exam A Q1 慢动作】0.625₁₀ 转二进制：\n0.625 × 2 = 1.25 → 拿走 1，剩 0.25\n0.25 × 2 = 0.50 → 拿走 0，剩 0.50\n0.50 × 2 = 1.00 → 拿走 1，剩 0 停！\n从上往下读 ⇒ 0.101₂！（验算：0.5 + 0.125 = 0.625）'
           },
           {
-            heading: '2.3–2.4 2\'s 补码：怎么用“纯加法”算减法？怎么 3 秒读出负数？',
+            heading: '2.3–2.4 用补码完成减法',
             story: '芯片里只有 0 和 1，没有负号“-”。科学家发明了 2\'s Complement（补码）：把一个正数“全部取反再加 1”就变成它的相反数（负数）！神奇的地方在于：从此计算机根本不需要“减法器”，算 A - B 只要算 A + (-B)，并且读一个 8 位补码的值超简单——看下面这张图！',
             diagramKey: 'twosComp',
             steps: [
@@ -937,7 +1043,7 @@
             example: '【Exam A Q5 慢动作】11100111 - 00010011：\nStep 1 求 B(00010011) 的补码 → 右起保留最后的 1，左边全翻得 11101101。\nStep 2 竖式相加：11100111 + 11101101 = (1)11010100。\nStep 3 扔掉括号里的第 9 位进位 ⇒ 11010100！'
           },
           {
-            heading: '2.7–2.8 BCD 码（为什么 +6？）& 格雷码（为什么只翻 1 位？）& 奇偶校验',
+            heading: '2.7–2.8 十进制编码、格雷码与校验',
             story: '电子表/计算器要显示十进制 0~9，所以发明了 BCD 码：把十进制每一位拆开，单独写 4 位二进制（如 16 → 0001 0110）。因为 4 位二进制有 16 个数，BCD 只用 0~9，多出来的 10~15（1010~1111）是 6 个“无效禁区”——每次相加踩进禁区，就加 6（0110）直接跳过去！\n\n另外，机械转盘从 7(0111) 转到 8(1000) 时 4 位一起翻，容易读出错数；于是发明了 Gray Code（格雷码），每次只翻 1 位！怎么把二进制变格雷码？看下面连线图：',
             diagramKey: 'grayBcd',
             steps: [
@@ -957,8 +1063,8 @@
         title: 'Chapter 3: Logic Gates / 7 大逻辑门符号与规则 (3.1–3.6)',
         sections: [
           {
-            heading: '3.1–3.6 认识搭建数字世界的 7 块乐高积木',
-            story: '学会了用 0 和 1 表示数字后，接下来就要拿电路“积木”去算它们——这就是逻辑门（Logic Gates）。试卷上全部用的是欧美特征符号，你只要看下面的图记住“长相 + 小圆圈 ○ 就是取反”，一辈子都不会认错！',
+            heading: '3.1–3.6 七种逻辑门的输入与输出',
+            story: '把输入与输出的关系画成图，或逐行列为真值表，都可以描述同一个逻辑门。读图先看是否有表示反相的小圆圈。',
             diagramKey: 'logicGates',
             steps: [
               '基础三巨头：NOT（三角+圆圈，唱反调）；AND（像字母 D，全 1 才 1）；OR（像火箭头，有 1 就 1）。',
@@ -976,8 +1082,8 @@
         title: 'Chapter 4: Boolean Algebra & Karnaugh Maps / 布尔代数与卡诺图 (4.1–4.10)',
         sections: [
           {
-            heading: '4.1–4.5 布尔代数化简：把 30 个门瘦身成 3 个门',
-            story: '照着真值表直接搭电路往往要买几十个门，又贵又慢。布尔代数就是“电路瘦身术”——因为变量只能是 0 或 1，诞生了几条神奇的消元公式：',
+            heading: '4.1–4.5 用布尔代数减少逻辑运算',
+            story: '化简时要保留每一种输入对应的输出。先找重复文字和互补项，再用下列规则检查是否可以合并。',
             steps: [
               '吸收律（Absorption）：A + AB = A（只要 A=1 整体就已经是 1 了，后面的 AB 多余，直接吃掉！）。',
               '消元律（Elimination, 最常用 MVP）：A + A\'B = A + B（试代入：A=1 时两边都是 1；A=0 时 A\' 变 1，两边都是 B！所以 A\' 永远多余！）。',
@@ -987,7 +1093,7 @@
             example: '【Exam A II.1 慢动作】化简 BCD[BC + D\'(CD + BD)]：\n• Step 1 乘进去展开：= BCD·BC + BCD·D\'(C + B)。\n• Step 2 看后半段里藏着 D·D\'！因为一个数和它的反相乘永远 = 0，整坨后半直接蒸发！\n• Step 3 前半段 BCD·BC 里重复的 B·B=B、C·C=C 合并 ⇒ 答案 BCD！'
           },
           {
-            heading: '4.6–4.8 卡诺图顺序、穿墙圈法 & SOP vs POS 极性',
+            heading: '4.6–4.8 卡诺图的相邻关系与极性',
             story: '硬算公式容易错，卡诺图（K-Map）直接把“只差 1 位的邻居”摆在纸面上挨着！为什么行列要写成 00, 01, 11, 10（后两个对调）？因为普通二进制 01 到 10 一下子变了 2 位，合不起来；按格雷码排，不仅相邻只差 1 位，连最左卷回最右、最上卷回最下、四个角卷起来也只差 1 位（卡诺图其实是个甜甜圈！）。看下面左图：',
             diagramKey: 'kmapWrap',
             steps: [
@@ -999,13 +1105,13 @@
             example: '【POS 写法示范】真值表里输出为 0 的一行 ABC = 010：\nA=0 → 写 A；B=1 → 写 B\'；C=0 → 写 C ⇒ 括号写成 (A + B\' + C)！'
           },
           {
-            heading: '4.9–4.10 真题大招：题目给 POS，如何不展开括号直接求 Minimum SOP？',
-            story: '看上面右图！如果试卷给你一长串括号相乘的 POS，让你用卡诺图求最简 SOP，硬拆括号会算 10 分钟还算错！用“0 杀手”思维 30 秒秒杀：因为整条式子是乘法，只要任何一个括号等于 0，结果就一定是 0！',
+            heading: '4.9–4.10 从或项相乘的式子求最简与或式',
+            story: '按或项逐个找出使它为零的输入，把对应格记为 0。如果没有无关项，其他格全部填 1。这样可以从乘积形式直接转到圈 1 化简。',
             steps: [
               'Step 1：画一张空的卡诺图（3 变量共 8 格）。',
               'Step 2：逐个看 POS 的每个括号，把让它变成 0 的格子全涂上 0（缺的字母 0 和 1 两边都要涂 0）。',
               'Step 3：所有括号涂完 0 后，剩下的空白格子一定全是 1！',
-              'Step 4：按 SOP 圈这些剩下的 1，秒出答案！'
+              'Step 4：按 SOP 圈这些剩下的 1，得到答案！'
             ],
             example: '【对照上面右图看 Exam A II.4】F = A(B+C\')(A\'+C)(A+B\'+C)(A\'+B+C\')：\n• 项 A=0 → 把 A=0 整行 4 格全涂 0；\n• 项 (B+C\')=0（即 B=0, C=1）→ 涂死 001 和 101；\n• 项 (A\'+C)=0（即 A=1, C=0）→ 涂死 100 和 110；\n8 格死掉 7 格，只剩 111 亮绿灯填 1 ⇒ Minimum SOP = ABC！'
           }
@@ -1015,8 +1121,8 @@
         id: 'ch5', shortTitle: 'Ch.5 组合分析', shortEn: 'Ch.5 Analysis',
         title: 'Chapter 5: Combinational Logic Analysis / 组合逻辑分析 (5.1)',
         sections:[{
-          heading:'5.1 从需求反推电路 · 三人多数表决',
-          story:'A、B、C 各代表一票，1 表示赞成。至少两票就通过，包括三人全赞成。先把“至少”翻译成行，再选门。',
+          heading: '5.1 从真值表得到三输入多数逻辑',
+          story: '三个输入中有两个或三个为 1，输出就为 1。先找这几行，再合并只差一个位置的条件。',
           steps:['按 000 到 111 排列。011、101、110、111 有至少两个 1，所以输出列是 00010111。','把满足条件的行两两合并。011 与 111 留下 BC，101 与 111 留下 AC，110 与 111 留下 AB。','三只与门分别算三对是否同意，再用或门合并。111 被用了三次也没关系，或运算中 1＋1 仍是 1。'],
           example:'F＝AB＋AC＋BC。反查边界：输入 100 只有一票，输出 0。输入 101，AC＝1，输出 1。若题目改成“恰好两票”，还要排除 111。'
         }]
@@ -1028,7 +1134,7 @@
         title: 'Chapter 6: Functions of Combinational Logic / 组合逻辑电路 (6.1–6.10)',
         sections: [
           {
-            heading: '6.1–6.3 教电路做加法：半加器(HA) → 全加器(FA) → 超前进位(CLA)',
+            heading: '6.1–6.3 半加器、全加器与超前进位',
             story: '计算机怎么算 1 + 1 = 10？先搭半加器（Half-Adder）：本位和就是异或 A ⊕ B，进位就是与 A·B。但它只有 2 只手（A, B），接不住低位甩过来的进位 Cin！所以拿 2 个半加器 + 1 个或门拼出全加器（Full-Adder），看下图连线一眼秒懂：',
             diagramKey: 'fullAdder',
             steps: [
@@ -1039,8 +1145,8 @@
             example: '【为什么代入就不用等？】\nC1 = G0 + P0·C0；C2 = G1 + P1·C1。\n把 C1 直接塞进 C2 里：C2 = G1 + P1·G0 + P1·P0·C0 —— C1 彻底消失，直接靠输入一步算出！'
           },
           {
-            heading: '6.4–6.7 比较器、74HC47 七段数码管排障 & 74HC147 优先编码器',
-            story: '学会加法后，再教电路三项生活技能：比大小（Comparator，从最高位 MSB 往低位比）、把二进制变成数字显示在屏幕上（74HC47 七段数码管，看下图左边）、以及把人类按键翻回二进制（74HC147 优先编码器，同时按两键时编号大的赢）。',
+            heading: '6.4–6.7 比较、显示与优先编码',
+            story: '先从最高位比较两个无符号数。读显示或编码电路时，还要确认输出线是在高电平还是在低电平时有效。',
             diagramKey: 'sevenSegMux',
             steps: [
               'Comparator（Exam A Q8 陷阱）：从 MSB 往 LSB 比。⚠️ 考试图纸经常把脚号 0(LSB) 画在最上面、3(MSB) 画在最下面，一定先看脚号再读数！',
@@ -1050,8 +1156,8 @@
             example: '【Exam A Q9 侦探排障】看上图左边的数码管：\n• 输入 1000（十进制 8），应该全亮，结果屏幕显示成“0” → 少了正中间红色横杠 ⇒ g 段坏了！\n• 输入 0110（十进制 6），本不该亮右上 b 段，却亮成了“8” ⇒ b 段故障！'
           },
           {
-            heading: '6.8–6.10 万能开关 74HC151 (MUX)、DEMUX 分配器与 PAL 阵列',
-            story: '不想每次换个逻辑公式就重新买一堆与门或门焊板子？用 74HC151（8 选 1 MUX）！把它想象成“8 档旋转开关”：下面 S2 S1 S0 选到第几档，就把对应的 Di 直接接到输出 Y（看上面右图！）。而 DEMUX 方向正好相反，是“1 路输入分给多路输出”。',
+            heading: '6.8–6.10 数据选择、分配与可编程逻辑',
+            story: '八选一器件有三根选择线。把三位输入作为选择编号，每条数据线接到真值表对应行的输出值，就能实现三变量逻辑函数。',
             steps: [
               '用 74HC151 实现任意 3 变量函数 Y(A,B,C)（Exam B III.2，对照上图右！）：\n  ① 把 A, B, C 接到 S2, S1, S0，把使能端 EN\' 接地（LOW 才开机！）；\n  ② 把 Y 展开成 3 变量最小项（缺的字母补齐）；\n  ③ 出现的最小项对应 Di 接 +5V (HIGH)，没出现的接 GND (LOW)！',
               'DEMUX (Ch.6.9)：MUX 是“多选一（Many-to-1）”，DEMUX 是“一分多（1-to-Many）”。',
@@ -1069,8 +1175,8 @@
         title: 'Chapter 7: Latches, Flip-Flops, and Timers / 锁存器、触发器与 555 (7.1–7.6)',
         sections: [
           {
-            heading: '7.1–7.4 怎么让电路“长脑子记东西”？锁存器 vs 边沿触发器波形对比',
-            story: '前面所有电路都是“金鱼记忆”，松手输出就没了。把两个门首尾交叉连在一起，互相咬住就能锁住 1 bit——这就是锁存器（Latch）。但锁存器是“开着的窗户”（电平触发）：只要时钟高电平门开着，外面信号一抖，输出 Q 就跟着乱晃！\n\n于是进化出边沿触发器（Flip-Flop）——像“相机快门”，只在时钟从 0→1（上升沿 ↑，符号 ▷）或 1→0（下降沿 ↓，符号 ○▷）那一瞬间拍照，其他时间门全锁死！看下面波形对比图，一眼彻底分清：',
+            heading: '7.1–7.4 锁存器与边沿触发器的波形',
+            story: '比较同一输入在两类存储电路中的传播时间。高电平允许的 D 锁存器在允许期间跟随 D；上升沿 D 触发器只在低变高时记录 D。图中均假定异步控制无效。',
             diagramKey: 'latchVsEdge',
             steps: [
               '74HC74（上升沿 ↑ D FF）：拍照瞬间来啥存啥（Qₙ₊₁ = D）。',
@@ -1082,13 +1188,13 @@
             example: '【看上图验证】中间 D 抖了两次：\n• 红线（锁存器 Q）：因为当时 CLK=1 窗户开着，红线完全跟着 D 上下乱跳！\n• 绿线（边沿触发器 Q）：只在 ↑拍照1 和 ↑拍照2 两根蓝虚线处变一次，中间抖动全无视！'
           },
           {
-            heading: '7.5–7.6 给电路装一颗“心脏”：74LS122 单稳态 & 555 定时器（必考 5 分！）',
-            story: '触发器需要稳定的时钟脉冲才能齐步走，谁来产生脉冲？555 定时器！看下面电路图，一眼就能看懂它最经典的考题——为什么标准 555 多谐振荡器的占空比永远大于 50%？',
+            heading: '7.5–7.6 单个脉冲与周期脉冲的产生',
+            story: '单稳态电路每次有效触发后产生定宽脉冲。标准 555 无稳态电路周期性充放电，沿充电和放电路径分别找出经过的电阻，就能推导高低电平的时间比例。',
             diagramKey: 'timer555',
             steps: [
               '看上图红蓝路径：充电（输出高电平 tH）必须经过 R1 + R2；放电（输出低电平 tL）经 Pin 7 接地，只经过 R2！因为 R1+R2 永远大于 R2，所以 tH 永远比 tL 长，占空比 D 永远 > 50%！',
               '555 多谐必背公式：f = 1.44 / ((R1 + 2R2)C1)，D = (R1 + R2) / (R1 + 2R2) × 100%。',
-              '单稳态（One-Shot，按一次给一个定宽脉冲）：555 单稳 tW = 1.1 R1 C1；学习通芯片 74LS122（可重复触发单稳态）tW ≈ 0.7 Rext Cext！'
+              '单稳态（One-Shot，按一次给一个定宽脉冲）：555 单稳 tW ≈ 1.1 R1 C1；学习通芯片 74LS122（可重复触发单稳态）tW ≈ 0.7 Rext Cext！'
             ],
             example: '【Exam A III.1 5 分真题一步不跳】设计 f = 5 kHz, D = 60% 的 555：\n• Step 1 用占空比求 R1/R2 比例：(R1+R2)/(R1+2R2) = 0.6 → 交叉乘：R1+R2 = 0.6R1+1.2R2 → 0.4R1 = 0.2R2 → R1 = 0.5R2。\n• Step 2 任选好算的电阻：取 R2 = 10 kΩ ⇒ R1 = 5 kΩ！\n• Step 3 代进频率公式算 C1：R1+2R2 = 5k+20k = 25,000 Ω ⇒ C1 = 1.44 / (5000 × 25000) = 0.0115 μF！'
           }
@@ -1101,8 +1207,8 @@
         title: 'Chapter 8: Shift Registers / 移位寄存器与 4 颗芯片 (8.1–8.4)',
         sections: [
           {
-            heading: '8.1–8.3 把触发器连成“数据传送带” & 4 颗常考芯片速记',
-            story: '1 个 D 触发器存 1 位，把 4 个 D 触发器像下面这样“前一个 Q 接后一个 D、共用同一个 CLK”串成一排，就变成了一条传送带：时钟每响一下，里面所有 0 和 1 集体往右挪一格！',
+            heading: '8.1–8.3 移位寄存器的连接与控制',
+            story: '把相邻触发器的输出 Q 接到下一级的输入 D，各级共用同一时钟。每个有效沿到来时，所有级同时接收前一级的旧值。',
             diagramKey: 'shiftReg',
             steps: [
               '4 种进出方式（S=串行排队，P=并行同时）：SISO（信号延迟 td = n·T）、SIPO（串转并）、PISO（并转串）、PIPO（并行暂存）。',
@@ -1114,8 +1220,8 @@
             example: '【74HC165 画波形图防错大招】\n千万别凭空画 Q7！在草稿纸上列一张表，每个时钟沿写一行 8 位 Q7..Q0，每次把新 SER 塞最右边、整体左移一格，最后把最左一列 Q7 抄成波形，100% 满分！'
           },
           {
-            heading: '8.4 把传送带首尾相连：Ring 环形 vs Johnson 约翰逊计数器',
-            story: '看上面图里的两条虚线反馈！如果把传送带最右边的输出直接绕回最左边 D0，就能不加任何逻辑门做成循环计数器：',
+            heading: '8.4 环形和扭环形计数器',
+            story: '将移出的位直接反馈到输入端得到环形计数器，经过非门后再反馈得到扭环形计数器。分别列出完整循环。',
             steps: [
               '绿虚线 — Ring Counter（环形）：把 Q3 直接接回 D0。放一个 1 绕圈传：1000 → 0100 → 0010 → 0001 → 1000，n 级正好 n 个状态！',
               '红虚线 — Johnson Counter（约翰逊/扭环形）：把取反的 Q3\' 绕回 D0！从 0000 开始（此时 Q3\'=1），所以先一格格填满 1，填满后 Q3\'=0 再一格格填满 0，n 级拥有 2n 个状态（翻倍）！'
@@ -1131,8 +1237,8 @@
         title: 'Chapter 9: Counters & Finite State Machines / 计数器与状态机 (9.1–9.8)',
         sections: [
           {
-            heading: '9.1 有限状态机 FSM：一图认清 Moore 型 vs Mealy 型',
-            story: '计数器本质上就是最简单的有限状态机（FSM）。考试判断 Moore 和 Mealy 只有一句话——看下面图底部的对比，眼睛一扫就分清：',
+            heading: '9.1 根据输出条件区分两类状态机',
+            story: '判断输出取决于哪些量。若固定当前状态，改变输入就能立刻改变输出，则该输出属于 Mealy 型。',
             diagramKey: 'countersFsm',
             steps: [
               'Moore Machine（左下蓝图）：输出只看当前状态（Present State），所以输出写在圆圈里面（如 S0 / Out=0）。优点：抗干扰稳。',
@@ -1141,8 +1247,8 @@
             example: '【英文判断题必背】\nMoore = output depends ONLY on present state (圆圈内)；Mealy = present state AND inputs (箭头上)！'
           },
           {
-            heading: '9.2 & 9.6–9.7 异步计数器 (74HC93)、Mod-N 截断与级联预置分频',
-            story: '异步计数器只有第 1 级接主时钟，后面每级拿前一级的 Q 当时钟（像多米诺骨牌），所以延迟会累加：总延迟 = n·tp ⇒ 最高频率 f_max = 1/(n·tp)！怎么把 4 位异步计数器（本来数 0~15）截断成 Mod-13（只数 0~12）？看上面顶部电路图！',
+            heading: '9.2、9.6–9.7 异步计数、截断与分频',
+            story: '异步计数器的变化逐级传递。若各级延迟都是 tp，且要求所有级在下一拍前稳定，忽略其他时间约束时，可用 n × tp 估计最长延迟。',
             steps: [
               '异步清零做 Mod-N（看上图顶部！）：把 N（做 Mod-13 就看 13！）写成二进制 1101，把所有为 1 的脚（Q3, Q2, Q0）接进 NAND 门，输出连到全部异步 CLR\'！刚跳到 13 那一纳秒瞬间清回 0000！',
               '74HC93（4-bit 异步二进制芯片）：内部拆成 ÷2 和 ÷8 两段，Q0 接 CLK1 拼成 4 位 MOD-16。',
@@ -1152,10 +1258,10 @@
             example: '【Exam A Q10 一步不跳】3 片 MOD-16 做 3600 分频：\nStep 1 总状态 = 16 × 16 × 16 = 4096；\nStep 2 起始预置数 = 4096 - 3600 = 496₁₀；\nStep 3 转十六进制：496÷16 = 31 余 0；31÷16 = 1 余 15(F)；1÷16 = 0 余 1 ⇒ 从下往上读 1F0₁₆！'
           },
           {
-            heading: '9.3–9.5 同步芯片 (74HC163 / 190) & 14 分压轴大题 6 步设计',
-            story: '同步计数器把所有触发器的 CLK 全部并在一起接同一个主时钟，彻底消灭多米诺延迟！期末 14 分压轴大题就是给你一个怪顺序状态圆圈，让你严格按 6 步设计同步计数器：',
+            heading: '9.3–9.5 用状态表设计同步计数器',
+            story: '同步计数器各位共用一个时钟，省去了前一级输出逐级触发后一级的等待。组合逻辑和触发器本身仍有延迟。设计时先列出状态转移。',
             steps: [
-              '两颗必考同步芯片：74HC163（4-bit 同步二进制，清零/置数都要等 ↑ 才生效）；74HC190（4-bit 同步十进制 BCD 加减可逆计数器）。',
+              '两种同步计数器：74HC163（4-bit 同步二进制，清零/置数都要等 ↑ 才生效）；74HC190（4-bit 同步十进制 BCD 加减可逆计数器）。',
               'Step 1–2：抄状态图（State Diagram）→ 列现态 Q2Q1Q0 对应次态 Q2*Q1*Q0*（Next-State Table）。',
               'Step 3（核心不死背！JK 激励表）：从 0 出发看 J（0→0 填 0X，0→1 填 1X）；从 1 出发看 K 取反（1→0 填 X1，1→1 填 X0）！若题目允许用 D FF 更省事：直接 D = Q*！',
               'Step 4–6：给每个输入画 K-Map（未用状态全填 X）→ 写最简式 → 画电路（所有触发器必须共用同一根主 CLK！）。'
@@ -1171,8 +1277,8 @@
         title: 'Chapter 12: Analog-to-Digital Conversion / 模数转换 ADC',
         sections: [
           {
-            heading: '12.1 怎么让数字大脑听懂现实世界的声音？采样定理与阶梯波',
-            story: '麦克风收到的声音是光滑的模拟曲线（下图左虚线）。想把它存成 0 和 1，必须先按固定时间“咔嚓拍照”（采样），再把每个点拉平冻结成“阶梯波”（Sample-and-Hold，蓝实线）。如果拍照太慢，高速旋转的车轮看起来像倒转——这就是混叠（Aliasing）！',
+            heading: '12.1 采样定理与保持电压',
+            story: '固定间隔取得电压值，在转换期间把它维持不变，图上就会出现水平的台阶。若采样太慢，不同的连续信号可能给出相同的样本，无法唯一恢复。',
             diagramKey: 'adcVisual',
             steps: [
               'Nyquist Sampling Theorem（防混叠铁律）：采样频率必须严格大于模拟信号最高频率的 2 倍，即 f_sample > 2 · f_a(max)！',
@@ -1181,8 +1287,8 @@
             example: '【速算例】模拟声音最高频率为 15 kHz ⇒ 防混叠采样频率必须严格 > 2 × 15 = 30 kHz！'
           },
           {
-            heading: '12.2 三种经典 ADC 性格大比拼（看上面右图！）',
-            story: '阶梯波准备好了，怎么量出每个台阶对应几号二进制？工程师造了三种性格迥异的 ADC：',
+            heading: '12.2 比较三种模数转换方法',
+            story: '目标是确定输入电压的区间编号。三种方法分别利用并行比较、逐位试探和积分计时来找到编号。',
             steps: [
               'Flash ADC（并行型，上图右 — “土豪并行”）：拿一排电阻分出所有电压台阶，配 2ⁿ - 1 个比较器（3 位要 7 个，4 位要 15 个）同一瞬间全比完再进优先编码器 → 速度最快，但位数一多电路爆炸！',
               'SAR ADC（逐次逼近型 — “二分查找侦探”）：从最高位 MSB 往最低位猜大小（高于一半吗？高于 3/4 吗？），恰好 n 个时钟周期搞定 → 速度与成本最均衡！',
@@ -1516,7 +1622,7 @@
           { en: '74LS122 cannot be retriggered while HIGH', zh: '74LS122 不能重复触发' }
         ],
         answer: 0,
-        explain: '74LS122 是可重复触发单稳态，tW ≈ 0.7 Rext Cext；555 单稳态是 tW = 1.1 R1 C1！',
+        explain: '74LS122 是可重复触发单稳态，tW ≈ 0.7 Rext Cext；555 单稳态是 tW ≈ 1.1 R1 C1！',
         trick: '74121/74LS122 用 0.7 RC；555 单稳用 1.1 RC！'
       },
       {
@@ -1752,7 +1858,7 @@
       {
         id: 'c5', modId: 'ch7', secIdx: 1, module: '真题实战 · Exam A III.1 (555 Design)', moduleEn: 'Exam A III.1 (555 Design)',
         en: 'Design a 555 Astable Oscillator with f = 5 kHz and D = 60%. Choosing R2 = 10 kΩ, what are R1 and C1?',
-        zh: '试卷 A 必考 5 分题：设计 555 多谐振荡器（f=5 kHz, D=60%），取 R2=10 kΩ，求 R1 和 C1？',
+        zh: '试卷 A 定时计算题：设计 555 多谐振荡器（f=5 kHz, D=60%），取 R2=10 kΩ，求 R1 和 C1？',
         options: [
           { en: 'R1 = 10 kΩ,  C1 = 0.0115 μF', zh: 'R1 = 10 kΩ, C1 = 0.0115 μF' },
           { en: 'R1 = 5 kΩ,  C1 = 0.0115 μF', zh: 'R1 = 5 kΩ, C1 = 0.0115 μF' },
@@ -1906,7 +2012,7 @@
       {
         id: 'c16', modId: 'ch7', secIdx: 1, module: '真题实战 · Exam B III.1 (555 Design)', moduleEn: 'Exam B III.1 (555 Design)',
         en: 'Exam B III.1: Design a 555 Astable Oscillator with f = 8 kHz and Duty Cycle D = 70%. Choosing R2 = 3 kΩ, what are R1 and C1?',
-        zh: '试卷 B 必考 5 分题：设计 555 多谐振荡器（f=8 kHz, D=70%），取 R2 = 3 kΩ，求 R1 和 C1？',
+        zh: '试卷 B 定时计算题：设计 555 多谐振荡器（f=8 kHz, D=70%），取 R2 = 3 kΩ，求 R1 和 C1？',
         options: [
           { en: 'R1 = 3 kΩ,  C1 = 0.018 μF', zh: 'R1 = 3 kΩ, C1 = 0.018 μF' },
           { en: 'R1 = 4 kΩ,  C1 = 0.018 μF', zh: 'R1 = 4 kΩ, C1 = 0.018 μF' },
@@ -1915,7 +2021,7 @@
         ],
         answer: 1,
         explain: '(R1+R2)/(R1+2R2)=0.7 ⇒ 0.3R1=0.4R2 ⇒ R1=(4/3)R2。取 R2=3 kΩ 得 R1=4 kΩ（R1+2R2 刚好=10 kΩ！），C1=1.44/(8000×10000)=0.018 μF！',
-        trick: '选 R2 让 R1+2R2 刚好凑成 10k 整数，算电容 C1 秒出！'
+        trick: '选 R2 让 R1+2R2 刚好凑成 10k 整数，算电容 C1 得到！'
       },
       {
         id: 'c17', modId: 'ch7', secIdx: 0, module: '真题实战 · Exam B IV.1 (分相时钟波形)', moduleEn: 'Exam B IV.1 (CLKA/CLKB)',
@@ -2075,7 +2181,7 @@
     function updateSaveBadge() {
       const el = document.getElementById('saveStatusBadge');
       if (!el) return;
-      if (storageMode === 'localStorage') el.textContent = '✓ 本地持久记忆';
+      if (storageMode === 'localStorage') el.textContent = '进度保存在本机';
       else if (storageMode === 'window.name') el.textContent = '✓ 窗口记忆已开';
       else el.textContent = '会话内记住进度';
     }
@@ -2087,18 +2193,18 @@
     function updateTabSubtitles() {
       const atomicDone = ATOMIC_QUESTIONS.filter(q => answers[q.id] !== undefined).length;
       const compDone = COMPREHENSIVE_QUESTIONS.filter(q => answers[q.id] !== undefined).length;
-      document.getElementById('tutorialTabSub').textContent = `10 章理论课 · 已学 ${readModules.size}/${TUTORIAL_MODULES.length}`;
-      document.getElementById('atomicTabSub').textContent = `单点与芯片速记 · 已做 ${atomicDone}/${ATOMIC_QUESTIONS.length}`;
+      document.getElementById('tutorialTabSub').textContent = `理论课 · 已学 ${readModules.size}/${TUTORIAL_MODULES.length}`;
+      document.getElementById('atomicTabSub').textContent = `基础题 · 已做 ${atomicDone}/${ATOMIC_QUESTIONS.length}`;
       document.getElementById('compTabSub').textContent = `试卷 A/B 大题 · 已做 ${compDone}/${COMPREHENSIVE_QUESTIONS.length}`;
     }
 
     function updateModeButtons() {
-      const activeCls = 'bg-[var(--primary)] text-[var(--primary-foreground)] border-[var(--primary)]';
-      const idleCls = 'bg-[var(--card)] text-[var(--foreground)] border-[var(--border)] hover:opacity-85';
-      document.getElementById('modeTutorialBtn').className = `p-3 rounded-lg border text-left transition cursor-pointer ${currentMode === 'tutorial' ? activeCls : idleCls}`;
-      document.getElementById('modeAtomicBtn').className = `p-3 rounded-lg border text-left transition cursor-pointer ${currentMode === 'atomic' && !isRetryMode ? activeCls : idleCls}`;
-      document.getElementById('modeCompBtn').className = `p-3 rounded-lg border text-left transition cursor-pointer ${currentMode === 'comprehensive' && !isRetryMode ? activeCls : idleCls}`;
+      document.querySelectorAll('#mast nav button').forEach(btn=>btn.setAttribute('aria-current',String(btn.dataset.mode===currentMode)));
+      el('quizName').textContent=isRetryMode?'错题本':currentMode==='atomic'?'分章练习':'真题训练';
+      el('atomicTabSub').hidden=currentMode!=='atomic';
+      el('compTabSub').hidden=currentMode==='atomic';
       updateTabSubtitles();
+      window.scrollTo(0,0);
     }
 
     function renderSectionBlock(sec, isHighlighted) {
@@ -2113,10 +2219,10 @@
       return `
         <div class="p-4 rounded-lg bg-[var(--background)] border ${isHighlighted ? 'border-[var(--primary)]' : 'border-[var(--border)]'} space-y-3">
           <div class="text-sm font-bold text-[var(--primary)]">${esc(sec.heading)}</div>
-          <div class="p-3 rounded-md bg-[var(--card)] border border-[var(--border)] text-xs sm:text-sm whitespace-pre-line leading-relaxed text-[var(--foreground)]">🗣️ ${esc(sec.story)}</div>
+          <div class="p-3 rounded-md bg-[var(--card)] border border-[var(--border)] text-xs sm:text-sm whitespace-pre-line leading-relaxed text-[var(--foreground)]">${esc(sec.story)}</div>
           ${diagramHtml}
           <div class="space-y-1.5 text-xs sm:text-sm pt-1">
-            <div class="text-xs font-bold text-[var(--muted-foreground)] uppercase tracking-wide">👣 一步步怎么操作</div>
+            <div class="text-xs font-bold text-[var(--muted-foreground)] uppercase tracking-wide">推导步骤</div>
             ${stepsHtml}
           </div>
           <div class="p-3 rounded-md bg-[var(--card)] border border-[var(--border)] text-xs font-mono whitespace-pre-line leading-relaxed text-[var(--foreground)]">${esc(sec.example)}</div>
@@ -2125,8 +2231,8 @@
 
     // Numbered syllabus entries, followed by the two exam supplement units.
     const basics = `
-1.1 模拟量与数字量|先想温度计。温度可以在 20 和 21 之间连续变化，数字屏只能显示有限位数。采样决定何时看，量化决定能分多细，编码决定用哪些符号记录。|两盏独立的灯各有亮、灭两种可能。第一盏灭时第二盏有两种，第一盏亮时还有两种，所以 2 位能表示 00、01、10、11 四种状态。|3 位最多表示几种状态？|8|每多一位就把原有状态复制两份。2×2×2＝8，最大无符号数才是 7。
-1.2 电平、边沿和波形|横轴是时间，纵轴是电压。正逻辑用低电压区表示 0，高电压区表示 1，中间区不保证读数。低到高叫上升沿。相邻两个上升沿之间是周期 T，其中高电平持续时间叫脉宽。|上升沿在 1、6 ms，下降沿在 3 ms。T＝6−1＝5 ms＝0.005 s。每秒重复 1÷0.005＝200 次，即 200 Hz。高电平占 (3−1)÷5＝40%。|周期 8 ms，高电平 2 ms，占空比是多少？填百分数的数值。|25|分母是完整周期。2÷8＝0.25，乘 100 得 25。毫秒换秒要除以 1000。
+1.1 模拟量与数字量|模拟量可以在一定范围内连续变化。数字量按规定只取一组分开的值。比如从 0 到 1 伏的电压可以连续变化，但若只分两档，记录结果就只有两种。每隔一段时间读一次电压，叫采样。给读数分档，叫量化。用 0 或 1 标记这两档，叫编码。|用 n 表示位置的个数。如果各位都能独立选 0 或 1，每增加一位，原来的每一种写法都能派生两种。 一位有 2 种。两位有 2 × 2＝4 种。一般地，n 位有 2ⁿ 种。右上角的 n 表示把 n 个 2 相乘。|3 位最多表示几种状态？|8|每多一位就把原有状态复制两份。2×2×2＝8，最大无符号数才是 7。
+1.2 电平、边沿和波形|横轴是时间，纵轴是电压。正逻辑用低电压区表示 0，高电压区表示 1，中间区不保证读数。低到高叫上升沿，高到低叫下降沿。相邻两个上升沿之间是周期 T，其中高电平持续时间叫脉宽。|上升沿在 1、6 ms，下降沿在 3 ms。T＝6−1＝5 ms＝0.005 s。每秒重复 1÷0.005＝200 次，即 200 Hz。高电平占 (3−1)÷5＝40%。|周期 8 ms，高电平 2 ms，占空比是多少？填百分数的数值。|25|分母是完整周期。2÷8＝0.25，乘 100 得 25。毫秒换秒要除以 1000。
 2.1 位权与小数点|十进制满十进一，二进制满二进一。1＋1 写成 10。个位权为 1，向左每步乘 2，向右每步除 2。下标 ₂ 提醒你按二进制读。|把 101.01₂ 对齐到 4、2、1、0.5、0.25。只加写着 1 的位置，得 4＋1＋0.25＝5.25。|11.1₂ 等于十进制多少？|3.5|小数点右边第一位值 1/2。2＋1＋0.5＝3.5。
 2.2 十进制转二进制|整数除 2 的余数是最低位，因为更高位都是 2 的倍数。小数乘 2 会把第一位移到个位，每轮取走整数部分再继续。|6÷2 得 3 余 0，3÷2 得 1 余 1，1÷2 得 0 余 1，倒读 110。0.625 依次乘 2 取整得 1、0、1，顺读 .101。合并为 110.101。|把 5.25 写成二进制，含小数点。|101.01|5＝4＋1，0.25＝1/4。整数余数倒读，小数取整顺读。
 2.3 反码与求补|先固定宽度。按位取反就是每个 0 换成 1，每个 1 换成 0。n 位数与取反结果相加全为 1，再加一就到 2ⁿ，低 n 位全零，因此取反加一能得到加法逆元。|4 位的 3 是 0011，反码 1100，加一得 1101。验算 0011＋1101＝10000，保留低四位是 0000。|求 0100 的四位补码，写满四位。|1100|取反得 1011，加一时两个尾部的 1 连续进位，得 1100。
@@ -2136,11 +2242,11 @@
 2.7 BCD 与加六校正|8421 BCD 把每个十进制数字单独写成四位。1010 到 1111 是六个空码。某位相加超过 9 或有四位进位时，必须补 6 跨过空码。|8＋7＝1111₂，补 0110 得 1 0101。向十位送 1，个位留 0101，结果 0001 0101 表示十五。|写出十进制 23 的八位 BCD。|00100011|2 写 0010，3 写 0011，拼起来。直接把 23 转二进制会得到另一种编码。
 2.8 格雷码与字符码|码是约定的对应表。ASCII 给字符编号，例如字符 0 的编号是 48。格雷码让相邻数只变一位。异或 ⊕ 的规则是不同得 1，相同得 0。|二进制 1011 转格雷码，最高位照抄，其余比较原数相邻位，1、1⊕0、0⊕1、1⊕1 得 1110。反推时用刚解出的上一位异或当前格雷位。|把 1100 转成四位格雷码。|1010|最高位 1。相邻比较 11、10、00 分别给 0、1、0。
 2.9 二维码如何被读出|黑白小格叫模块。三个角的大定位图案让相机识别朝向，时序图案帮助估计格距，格式信息指示纠错等级与掩码。|扫码先校正透视、定位网格，再跳过功能区、解除掩码、按规定顺序读码字并纠错。最后按编码模式还原文字。遮挡能否恢复取决于损坏位置和纠错余量。|标准 QR 码主要的大定位图案有几个？|3|三个角确定方向，剩下的角没有同样的大定位图案。定位格不直接存正文。
-3.1 非门 NOT|变量 A 代表一条线的逻辑值。A′ 表示取反，电路符号上的小圆圈表示反相。沿时间轴逐段翻转输入就能画理想输出。|输入四段为 0010，第一段 0 变 1，第二段也变 1，第三段变 0，最后变 1，得到 1101。实际电路要考虑传播延迟。|输入 101 的三段输出依次是什么？|010|逐段取反，顺序不变。连过两个非门就恢复原值。
-3.2 与门 AND|AB 或 A·B 表示两个条件同时满足。想象两只串联的开关，任何一只断开，灯就灭。|按输入 00、01、10、11 排四行，只有最后一行两只都闭合，输出列 0001。|三输入与门接 110，输出？|0|最后一个 0 就能确定结果。1 是与运算的恒等元，A·1＝A。
-3.3 或门 OR|A＋B 表示至少一个条件成立。两只并联开关中有一条路通，灯就能亮。这里的加号不产生进位。|输入按 00、01、10、11 排列，输出 0111。最后一行即使两条路都通也只记 1。|A＝1，B＝1，A＋B 等于？|1|或门允许两者都为 1。要求恰好一个为 1 才用二输入异或。
+3.1 非门 NOT|变量 A 代表一条线的逻辑值。A′ 表示取反，电路符号上的小圆圈表示反相。沿时间轴逐段翻转输入就能画理想输出。|输入四段为 0010，第一段 0 变 1，第二段也变 1，第三段变 0，最后变 1，得到 1101。实际电路在输入改变后要过一小段时间，输出才会改变，这段时间叫传播延迟。|输入 101 的三段输出依次是什么？|010|逐段取反，顺序不变。连过两个非门就恢复原值。
+3.2 与门 AND|AB 或 A·B 表示两个条件同时满足。任何一个输入为 0，输出就为 0。|按输入 00、01、10、11 排四行，只有最后一行两个输入都为 1，输出列 0001。|三输入与门接 110，输出？|0|最后一个 0 就能确定结果。1 是与运算的恒等元，A·1＝A。
+3.3 或门 OR|A＋B 表示至少一个条件成立。有一个输入是 1，结果就确定为 1。这里的加号不产生进位。|输入按 00、01、10、11 排列，输出 0111。最后一行即使两个输入都是 1也只记 1。|A＝1，B＝1，A＋B 等于？|1|或门允许两者都为 1。要求恰好一个为 1 才用二输入异或。
 3.4 与非 NAND|先算与，再把整个结果翻转。写成 (AB)′，括号决定反相范围。|00、01、10、11 先经与门得 0001，反相得 1110。把两个输入接同一根线，(AA)′＝A′，所以与非门能做非门。|按 00、01、10、11 写与非输出列。|1110|只有同时为 1 时输出 0。要还原与门，把与非结果再反相一次。
-3.5 或非 NOR|先做或再取反。把它当作“所有报警信号都没来”的检测器。|00 时或为 0，翻转成 1。01、10、11 都至少有一路报警，翻转后都为 0。|按 00、01、10、11 写或非输出列。|1000|只有全零才输出 1。两输入短接也能得到非门。
+3.5 或非 NOR|先做或再取反。它可以检测输入是否全部为 0。|00 时或为 0，翻转成 1。01、10、11 都至少有一个 1，翻转后都为 0。|按 00、01、10、11 写或非输出列。|1000|只有全零才输出 1。两输入短接也能得到非门。
 3.6 异或和同或|两输入异或检测不同，同或检测相同。异或可写 A′B＋AB′，两项分别对应 01 和 10。|00、01、10、11 的异或输出 0110，同或输出 1001。多位连续异或时，每遇一个 1 就翻转一次，所以检测奇偶。|1⊕1⊕1 的值？|1|先算 1⊕1＝0，再算 0⊕1＝1。三个 1 仍是奇数个。
 4.1 式子怎么读|先算括号，再取反，再与，最后或。相邻字母表示与。真值表把每种输入列一次，n 个独立变量有 2ⁿ 行。|F＝A′B＋C，输入 010。先算 A′＝1，再算 1·1＝1，最后 1＋0＝1。|A、B、C 为 110 时 F 是多少？|0|A′＝0，第一项消失，C 又是 0。不要把 A′B 看成 (AB)′。
 4.2 恒等、互补与吸收|A＋0＝A，A·1＝A，A＋A′＝1，AA′＝0。交换律允许换顺序，结合律允许重新分组，分配律允许提取公共因子。|A＋AB＝A(1＋B)＝A。直观上，AB 能成立时 A 早已成立，第二项不增加新情况。|B＋AB 化成一个字母。|B|提 B 得 B(1＋A)，括号恒为 1。
@@ -2160,7 +2266,7 @@
 6.5 译码器|n 条地址线可选择 2ⁿ 路。先看使能端有没有打开，再看输出是高有效还是低有效。低有效的选中线为 0。|3 线到 8 线译码器使能后，A₂A₁A₀＝101 选择 Y₅。若低有效，按 Y₇ 到 Y₀ 写为 11011111。|低有效 2 线到 4 线译码器已使能，地址 10，按 Y₃ 到 Y₀ 写输出。|1011|二进制 10 等于 2，所以只有 Y₂ 拉低。
 6.6 编码器与优先级|编码器把有效输入线的编号写成二进制。普通编码器假设只有一路有效，优先编码器规定冲突时谁胜出。有效标志可区分没有输入和编号零。|8 路高编号优先，I₂、I₆ 同时有效，先取 6，输出正逻辑 110。若输出脚低有效，逐位翻成 001。|I₃、I₅ 有效，高编号优先，三位正逻辑输出？|101|先选 5，再转二进制。不能把 3 和 5 相加。
 6.7 码制转换与七段显示|同一信息可换不同的编码。数码管的 a 到 g 各控制一段。共阳极接正电源，段线拉低可点亮，实际接线要限流。|数字 1 只亮右侧 b、c。按 abcdefg 顺序，高有效为 0110000，低有效则是 1001111。先画亮段再决定极性。|低有效显示 8，七段全亮，写七位。|0000000|每一段都要拉低。小数点是独立的第八段，不在题目内。
-6.8 数据选择器 MUX|多路输入共用一路输出。选择端读作地址，地址为几就取第几路的值。2 选 1 的输出是 S′D₀＋SD₁。|用 4 选 1 实现 Σm(1,2,6,7)。AB 作地址，每两行一组看 C 从 0 到 1 的输出对。01、10、00、11 分别接 C、C′、0、1。|上例 AB＝01，C＝0 时输出？|1|地址 01 取 D₁＝C′，所以是 1。地址选择哪条线，数据决定输出值。
+6.8 数据选择器 MUX|多路输入共用一路输出。选择端读作地址，地址为几就取第几路的值。2 选 1 的输出是 S′D₀＋SD₁。|求三位输入 A、B、C 的函数 Σm(1,2,6,7)。按 0 到 7 行排，输出为 01 10 00 11。固定 A、B，每组两行依次对应 C＝0 和 C＝1。第一组输出 01，正好跟着 C 变。第二组输出 10，正好与 C 相反。后两组各自不变。因此 D₀ 接 C，D₁ 接 C′，D₂ 固定 0，D₃ 固定 1。|上例 AB＝01，C＝0 时输出？|1|地址 01 取 D₁＝C′，所以是 1。地址选择哪条线，数据决定输出值。
 6.9 数据分配器 DEMUX|一路数据按地址送到多路中的一路。高有效时每路相当于地址译码结果再与数据 D 相与。|1 分 4，地址 11，D＝1 时 Y₃＝1；若 D 改为 0，虽仍选 Y₃，全部输出都是 0。|地址 01、D＝1，高有效，按 Y₃ 到 Y₀ 写输出。|0010|01 选中编号 1，只有倒数第二位复制输入 1。
 6.10 奇偶校验|偶校验让数据和校验位中 1 的总数为偶数。所有数据位异或得到偶校验位，接收时连校验位一起异或。|1011 有三个 1，补 1 变四个。传输中翻转一位会改变奇偶，翻转两位可能通过检查，因此通过不保证无错。|数据 1100 的偶校验位？|0|已有两个 1，补 0 保持偶数。奇校验才补 1。
 7.1 锁存器与反馈|输出绕回输入叫反馈，能让电路保留一位历史。Q 是当前存的位。高有效 NOR 型 SR 锁存器中，S 置 1，R 清 0，00 保持，11 禁用。NAND 型低有效时规则相反。|D 锁存器用使能 E 控制通路。E＝1 时 Q 跟随 D，E 变 0 后锁住最后的值。D 在关闭期间变化也不会影响 Q。|初始 Q＝0，依次输入 (E,D)＝11、00、01。写每步稳定后的 Q。|111|第一步打开并存入 1，后两步 E 都为 0，继续保持。
@@ -2197,49 +2303,332 @@
     function saveBasics() {
       try { localStorage.setItem(basicsKey, JSON.stringify([...mastered])); } catch {}
     }
-    function foundationHTML(mod) {
-      const units = basics.filter(u => u.chapter === mod.id);
-      const first = units.find(u => !mastered.has(u.id)) || units[0];
-      return `<section class="basics">
-        <div class="flex justify-between flex-wrap gap-2"><strong>从零学 · ${mod.id==='ch12'?'期末补充':'学习通分节'}</strong>
-          <span id="basicScore">全课自测通过 ${mastered.size} / ${basics.length}</span></div>
-        <p>先读原理，遮住例题试着推一遍，再独立作答。答错可以看提示重试。</p>
-        <select aria-label="按知识点跳转" id="basicJump">
-          <option value="">查找知识点 · 56 节理论课 + 2 节期末补充</option>
-          ${basics.map(u=>`<option value="${u.id}">${mastered.has(u.id)?'✓ ':''}${esc(u.title)}</option>`).join('')}
-        </select>
-        ${units.map(u=>`<details data-basic="${u.id}" ${u===first?'open':''}>
-          <summary>${esc(u.title)} <span>${mastered.has(u.id)?'✓ 已通过':''}</span></summary>
-          <article>
-            <b>先弄懂</b><p>${esc(u.concept)}</p>
-            <div class="worked"><b>跟着推一遍</b><p>${esc(u.example)}</p></div>
-            <form><label for="ans-${u.id}"><b>换一道试试</b>　${esc(u.prompt)}</label>
-              <div class="flex gap-2"><input id="ans-${u.id}" placeholder="输入答案" required autocomplete="off" maxlength="60"><button type="submit">核对</button></div>
-              <output aria-live="polite"></output>
-            </form>
-            <details><summary>查看答案与推导</summary><p>${esc(u.answer)}　${esc(u.why)}</p></details>
-            <button type="button" data-forward="${u.id}">${u===basics.at(-1)?'进入综合练习':'下一节 · '+esc(basics[basics.indexOf(u)+1].title)} →</button>
-          </article></details>`).join('')}
-        <p>下方继续看本章考点与例题 ↓</p>
-      </section>`;
+    const primers = new Map(`1.1 一位能表示多少种状态？|电路可以用两种容易分清的电压范围来记录信息。电压是两点之间的电势差，单位是伏特（V）。先约定较低的范围记 0，较高的范围记 1。挑一个位置，只许写 0 或 1，这个位置就叫一位，英文 bit。0 和 1 在这里是两个记号。|两个位置要分清左右。左边写 0，右边有 0、1 两种选法；左边写 1，右边仍有两种。这样共有 2 × 2 种。因此 00、01、10、11 分别代表四种状态。
+1.2 怎么读一张随时间变化的电压图|电压是两点之间的电势差，单位伏特，写作 V。以电路中选定的零点为参考，一根线上的电压随时间画出的曲线叫波形。电压高的一段、低的一段分别叫高电平、低电平。|在图上从左往右读。一次由低变高再变低形成一个正脉冲。T 表示重复一次用的时间，f 表示每秒重复几次，单位 Hz（赫兹）。1 秒＝1000 毫秒（ms）。高电平所占的时间比例记作 D。
+2.1 同一个 1 写在不同位置值多少|先看 101 这个写法。按十进制读，左边的 1 值一百，右边的 1 值一。每个位置对应的数值叫位权。换成只用 0 和 1 的二进制，每向左一位，位置的价值变成两倍。|小数点左边紧邻的一位是个位。2⁰＝1，2¹＝2，2²＝2×2＝4；2⁻¹ 表示 1÷2。右下角的小 ₂ 标明这串数字使用二进制，不参与乘法。
+2.2 怎样把一个数写成一串 0 和 1|转换时数的大小保持不变，只换写法。把数拆成整数、小数两部分处理。“取整”在本节是只留下非负数的小数点左边，“余数”是整除后剩下的量。|整数部分每次用商继续除，小数部分每次只用剩余的小数继续乘。余数为 0 也要写一位。小数剩余为 0 时可以停，否则按题目精度停止。
+2.3 在限定的格数内怎样表示相反数|四位就是固定四个位置，数位不够时在左边补零。把某一位从 0 换成 1，或从 1 换成 0，叫取反。进位超过最左端时，这道题只保留四个位置。|找一个数，使它和原数相加后，保留的位置全是 0。这个数就是原数在固定宽度下的加法逆元。对四位的 3，可以先想 16 减 3，因为 16 写成 10000，留下四位正好是 0000。
+2.4 怎样知道一串数字有没有负号|看题目有没有指定 signed（有符号）或 unsigned（无符号）。无符号只表示零和正数。有符号还要表示负数，最左位叫符号位。读数前必须知道表示负数的规则。|原码给大小另加符号位。反码把对应正数的每一位翻转。补码在反码上再加 1。四位能写出的状态有限，算出的真实结果超出规定范围叫溢出。
+2.5 怎样用一个字符写下四位|“十六进制”的意思是数满十六向左进一。一个位置要有十六种写法，0 到 9 不够用，就接着用 A、B、C、D、E、F。|小标 ₁₆ 表示十六进制，英文 Hex。看见 F 时读作十五。两位数的左位价值是右位的十六倍。四位二进制从 0000 到 1111 也恰好有十六种写法。
+2.6 怎样把三个二进制位合起来读|每位可用 0 到 7，数到八就进一，这样的记法叫八进制，英文 Octal。三个二进制位置的价值分别是 4、2、1，最多相加得 7。|把整数从个位向左分组。每一组只需算 4、2、1 的和。转换十六进制到八进制时，可以先拆成二进制，再按三位重新分组。
+2.7 怎样分别保存十位和个位|编码就是提前约定“哪个记号代表什么”。如果要把各个十进制数字分开保存，可以给每个数字分四个位置。这个规则叫二进制编码的十进制数，简称 BCD。|8421 是一组内从左到右四个位置的价值。十进制的 10 要分成 1 和 0 两组。做加法时，每组到十就应该向下一组进一，但四位二进制自然进位要等到十六。
+2.8 怎样只改变一位就表示下一个数|相邻的两个数用普通二进制写，可能有好几位同时变化，例如 011 到 100。重新安排每个数的写法，让相邻两项只差一位，就得到了格雷码。|符号 ⊕ 读作“异或”，用来比较两个位置。不同写 1，相同写 0。另一个常见缩写 ASCII 指一张字符和数字的对照表。题目若写字符，要先弄清它用哪张表。
+2.9 二维码中的黑白格怎样组成信息|QR 是快速响应的英文缩写，这里指一种二维编码。最小的黑色或白色小方格叫模块。部分格子帮助找位置和方向，另一些格子存放经过处理的数据。|读图时先把倾斜的图形还原为方格。掩码是按规定翻转一部分格子的规则，解码时要还原。纠错是利用附加信息恢复有限范围内的错误。
+3.1 输入怎样变成相反的输出|把电路当作一条规则。送入的值叫输入，得到的值叫输出。实现一条基本判断规则的电路叫逻辑门，图上的线表示信号通过的连接。|A 是输入的名字，Y 是输出的名字。电路图中一个小方框可以表示一组电路。把电路集成在小片材料上并封装，就得到芯片；从内部引出的连接点叫引脚。A 右上角的小撇读“非 A”，也能写成 A 上方加横线。Y＝A′ 就是输出永远取输入的另一种值。
+3.2 两个条件都成立时怎样写|现在有两个输入，叫 A 和 B，每个只能取 0、1。把 1 读作条件成立，0 读作不成立。要求所有条件都成立的规则叫与，英文 AND。|表格一行写一种输入组合及其输出，叫真值表。表中 01 表示 A 为 0、B 为 1。式子里的 AB 是 A 和 B 做与运算，和表里并排写两个数的含义不同。
+3.3 至少有一个条件成立时怎样写|逻辑运算只关心条件成不成立。只要有一个或以上成立，结果就为 1，这条规则叫或，英文 OR。|逻辑表达式里的 ＋ 读作“或”。A＋B 问的是 A、B 中有没有 1。若题目明确在做二进制算术加法，加号才按进位规则算。
+3.4 先判断是否同时成立，再取反|把两个规则连起来时，前一个的输出接后一个的输入。先经过与门，再经过非门，就叫与非，英文 NAND。|括号把需要一起处理的部分圈起来。(AB)′ 表示最后翻转一次。A′B 则只翻转 A，再和 B 做与。区分这两个式子可以先代入 A＝0、B＝0。
+3.5 怎样判断所有输入都是零|先看有没有 1，再把答案翻转，得到的规则叫或非，英文 NOR。“有一个以上为 1”的相反情况就是“一个 1 都没有”。|把一个信号分成两路送到同一个门的两个输入，叫输入并接。两路永远相等。因此 A＋A 仍是 A，在外面取反就得到 A′。
+3.6 怎样判断两位相同或不同|两个输入恰好不同才得到 1，叫异或，英文 XOR。把这个结果反过来，相同得到 1，叫同或，英文 XNOR。|把异或的两种成功情况分开写。输入 01 对应 A′B，输入 10 对应 AB′。只要满足其中一种即可，因此把两项用或连起来。
+4.1 把一串运算拆成几步|用字母代表只能取 0 或 1 的量，用非、与、或连接它们，这套运算规则叫布尔代数。F 表示最后要求出的值，等号右边写求值的规则。|看见 A′B＋C 可以先口读“非 A 和 B 同时成立，或者 C 成立”。当字母有三个，输入从 000 列到 111，按二进制顺序一行行代入。
+4.2 哪些条件写了也不改变结果|如果两个式子在所有输入下结果一样，就说它们等价。把不影响结果的部分删去叫化简。可用分别代入 0 和 1 的方法验证一条规则。|例如 A＋1，无论 A 是多少，或门都有一路为 1，所以结果一直是 1。提取公因子时，单独的 A 可以先补写成 A·1。
+4.3 括号外的取反怎样移进去|外面的小撇表示否定整个条件。先把条件用中文读出来，再找什么情况下这个条件不成立。这两种改写规则合称德摩根定律。|比如 AB 要求两个都成立。只要 A 不成立，或者 B 不成立，就能让 AB 失败。因此把撇移进去时，“与”需要改成“或”。同一位置连续取反两次恢复原值。
+4.4 怎样顺着图上的线写出算式|先找图上信号从哪里来、往哪里去。有实心连接点的交汇处通常表示导线相连。没有连接点的交叉线按图例判断。小空心圆表示反相。|把每个门的输出暂时记成 X、Y 等字母。先用输入写出 X，再用 X 写出 Y。最后用 X 的式子替换 Y 里的 X，这一步叫代入。
+4.5 怎样减少运算还保持结果不变|一个变量或它的反值叫一个文字。用或相连的几部分叫项。两项中完全一样的那部分能提到外面，这与高中代数提取公因子的写法类似。|布尔运算还有一条可验证的分配律。X＋YZ 在 X 为 1 时恒为 1，X 为 0 时等于 YZ。把 (X＋Y)(X＋Z) 也分这两种情况算，结果相同。
+4.6 从结果为一的行写出算式|每一行先写一个只认这一行的条件。要同时满足所有位，就用与连接。只要任意一行匹配就通过，再用或连接。英文 SOP 表示先做与、再做或。|用小写 m 加编号表示只认一行的条件，叫最小项。Σm(1,3) 读“把第 1 和第 3 行的最小项做或”。编号从 0 开始，按题目给定的字母顺序读。
+4.7 从结果为零的行写出算式|反过来，给每个禁止的输入写一条只在那一行失败的规则。每条规则内部用或，最后要求全部通过，用与。英文 POS 就表示先或后与。|用大写 M 加编号表示只在指定行等于 0 的或项，叫最大项。ΠM(0,5) 表示把这两个最大项做与。用指定行代回去，每个括号里的文字应该全为 0。
+4.8 怎样把表格排成便于合并的图|把每种输入对应的输出放进一个小格，重新安排列和行，让左右或上下相邻的输入只差一位。这张表叫卡诺图。格子里的值是输出，格号才代表输入。|两位的顺序取 00、01、11、10，因为 01 到 11 只换一位。读行标签再读列标签，把两部分写在一起就能查回真值表。
+4.9 为什么圈在一起能少写字母|两行输出都为 1，只有 A 不同，那么 A 是 0 还是 1 都可以。写式子时可以省掉 A。这就是卡诺图合并相邻格的依据。|一个圈里某位固定是 1，就把这个字母写下来；固定是 0，就写它的反。X 在这里代表题目允许输出任取的格子，不是待求的变量。
+4.10 圈零时字母为什么要反过来|现在找的是一组必须使结果为 0 的输入。或运算只有所有文字都为 0 时才等于 0，所以圈里的每个固定条件都要写成能给出 0 的样子。|举例，圈中 B 总是 1，写 B′ 就会在整个圈里得到 0。每个圈得到一个括号，再把括号做与，任何一个圈命中都能使总结果成为 0。
+5.1 怎么从电路反推它在判断什么|先区分两类问题。一类只问现在的输入，另一类还要记住以前发生过什么。这一章先看第一类，叫组合逻辑。这里的组合表示多个基本判断电路连在一起。|先给每条中间线单独列一列，确保所有列的行序一致。最后把输出为 1 的那些行取出来，观察输入之间是相等、不同，还是至少有几位为 1。
+6.1 两个一相加，结果写在哪两位|二进制中 1＋1 等于 10。右边的 0 留在原位置，左边的 1 要送给更高一位。实现这两种输出的电路叫加法器。|S 表示原位置留下的和。Cin 是右边一列送来的进位，Cout 是向左边一列送出的进位。半加器 HA 只处理两个输入，全加器 FA 还处理送来的进位。
+6.2 多位数怎样一列列相加|先把两个数右侧对齐。最右列的位权是 1，这一位叫最低位，英文 LSB。最左边叫最高位，英文 MSB。把每列的两位同时送到不同的加法器，就叫并行输入。|一列最多要加三个 1。列总数是 0、1、2、3 时，写成两位分别是 00、01、10、11。左位送给下一列，右位写进结果。
+6.3 能否提前算出进位|如果某列本来就是两个 1，它一定送出进位，记 G＝1。如果一位是 1、另一位是 0，它就把收到的进位原样传出，记 P＝1。|下标从右往左编号。C₀ 表示最低位收到的进位，C₁ 是该位送出的进位。把下一级所需的进位用原始输入写出来，就能提前算，称为超前进位，简称 CLA。
+6.4 怎样让电路判断大于、等于和小于|比较器把两个数的大小关系变成三根输出线，每根只负责一种关系。哪种关系成立，对应的一根线就输出 1。|先确定比较的是无符号数。把两数补到相同位数，从最左边往右找第一个不同的位置。只有全部位置都相同时，相等线才是 1。
+6.5 怎样用一个编号选中一根线|把编号变成“哪一路被选中”的电路叫译码器。给它的编号叫地址。控制它是否允许工作的输入叫使能端，常写 EN。一个端就是一个信号连接点。|选中时输出 1 叫高有效，选中时输出 0 叫低有效。Y₂ 是编号 2 的输出线，数字小标用来区分各条线。写结果前先看题目要求从哪一根开始。
+6.6 多根线同时有信号时听谁的|编码器把收到信号的那根线的编号写成二进制。I 表示输入。例如 I₅ 是第 5 号输入线。若多根线都提出请求，用预先规定的次序选出一根，叫优先编码。|题目说“高编号优先”就选编号较大的。高编号指线的编号，低有效指哪种电压代表提出请求。这两条规则可以同时存在。
+6.7 怎样从数字得到显示图案|显示一个数字可以用七条能分别发光的短线。上边是 a，顺时针依次是 b、c、d、e、f，中间横线是 g。把数字改写成七条线的亮灭指令，就叫码制转换。|发光二极管是电流按规定方向流过时能发光的元件。各段正端接在一起叫共阳极。段线接低电压时形成电流通路，所以要亮的段写 0。限流就是限制电流，防止过大。
+6.8 许多输入中怎样只取一个|数据线携带要送出去的值，选择线决定读取哪条数据线。把多路中的一路接到同一个输出的电路叫数据选择器，英文缩写 MUX。|S 是选择信号，D₀ 和 D₁ 是数据。S＝0 取 D₀，S＝1 取 D₁。若有两条选择线就能给出 00 到 11 四个编号。Σm 后的数字表示哪些输入行输出 1。下图的 C、B、A 都是选线；下面例题改用 A、B 两条选线，C 另作数据变量。
+6.9 怎样把一条线上的值送往指定位置|把一条数据线送到指定的一条输出线上，叫数据分配，英文缩写 DEMUX。选择线给目的地编号，数据线 D 给要发送的值。|以高有效输出为例。先把没有选中的位置都填 0，只把选中的位置留空，再在空格里填 D 的值。即使选中了某一路，它也可能收到 0。
+6.10 怎样发现传输时某一位变了|先数数据里有多少个 1。把 0、2、4 等归为偶数个，1、3、5 等归为奇数个。发送时额外附一位，让总数满足约定，这一位叫校验位。|收方重新数一次。若约好总数应是偶数却数到奇数，就知道传来的内容有问题。连续做异或相当于只记录当前是奇数还是偶数。
+7.1 电路怎样保留上一步的值|让一部分输出再参与决定后面的输出，叫反馈。能保留一个 0 或 1 的电路可以用作存储。把它现在记住的值写作 Q，把即将记住的值写作 Q 的下一状态。|锁存器允许在一段时间内更新。S 表示要求存 1，R 表示要求存 0。另一种锁存器用 D 送要存的值、用 E 控制是否接收。保持就是沿用原来的 Q，不能直接填 0。
+7.2 怎样只在指定瞬间更新|反复在高低电平间变化、用来规定何时更新的信号叫时钟，写作 CLK。低变高的瞬间记 ↑，高变低记 ↓。只在指定变化瞬间更新的存储电路叫边沿触发器。图中小三角表示看变化瞬间，旁边有空心圆表示看下降沿。|D、JK、T 是不同的更新规则。D 直接给新值，J 和 K 一起发出两位指令，T 决定是否把旧值翻转。异步表示不用等时钟。PRE 要求置 1，CLR 要求清 0，带小圆圈的控制脚在 0 时生效。
+7.3 为何更新前后数据都要保持不动|真实电路内部变化需要时间。时钟沿附近输入若恰好在变，电路可能暂时无法稳定为 0 或 1，这叫亚稳态。ns 是纳秒，十亿纳秒等于一秒。|把有效时钟沿当作时间轴上的一点。往左标一段禁止变化的时间，叫建立时间；往右标一段，叫保持时间。另算从该沿到输出改变需要的传播时间。
+7.4 怎样让一个信号变慢|频率就是每秒完整重复几次。把频率变为原来的几分之一叫分频。输出从 0 变 1 只完成一半，回到 0 才走完一次。|Q′ 表示当前存储值的反值。把 Q′ 连回输入 D，时钟每来一次就存进和上次相反的值。把这样的单元前后连接，每个叫一级。
+7.5 怎样产生一个定长的高电平|短时间内从低变高再回到低叫一个正脉冲，持续时间叫脉宽。平常停在一个状态，收到启动信号后暂时变到另一状态，再自行恢复，叫单稳态。|启动一次叫触发。能在尚未恢复时重新开始计时，叫可重复触发。电阻限制电流，电容储存电荷，两者一起影响电压变化的快慢。R 表示电阻值，C 表示电容值。
+7.6 怎样让高低电平自动交替|能自己反复变化、不会一直停在某一状态的电路叫无稳态振荡器。555 是常用定时芯片的型号。把一组电路制在一小块材料上并封装、留出接线脚，就是这里说的芯片。|电容积累电荷叫充电，释放电荷叫放电。RA、RB 是两只电阻。Ω 是电阻单位欧姆，kΩ 是千欧。F 是电容单位法拉，μF 是百万分之一法拉。R 乘 C 得到时间，单位换算后再代入。
+8.1 一排存储位置怎样同时移动|把多个能各存一位的电路排成一组，叫寄存器。每次有效时钟沿到来叫一拍。每拍按指定方向复制相邻位置的旧值，叫移位。|Q₃ 到 Q₀ 是这四个位置的名字。右移看纸面方向，先抄下旧的一行，划掉最右一位，剩下的整段往右挪，最后在左边空位填新值。
+8.2 一次送一位还是一起送|同一根数据线分多拍送叫串行，多根线在一拍内一起送叫并行。输入和输出的传送方式可以分别选择。|英文 S 表示串行，P 表示并行，I 表示输入，O 表示输出。四个字母拆成两对读。例如 SIPO 拆成 SI 和 PO，先读串行输入，再读并行输出。
+8.3 怎样控制移动方向|每个位置都可以从几种来源中选一个新值。选自己就保持，选邻居就移位，选外面对应的数据线就一次换整排，叫并行装载。|模式就是这次要执行的动作。两根控制线 S₁、S₀ 可以组合成四条指令。先查器件给的对应表，再按选中的动作写新的一行。
+8.4 移出去的一位接回来会怎样|让最右边移出的值重新进入左端，整个序列就会循环，叫环形。把移出的值先取反再送回来，叫扭环形，也叫约翰逊计数器。|初态表示开始时各位置的值。把每拍后的整排记录下来，第一次重新出现初态时停止。最后一次的重复状态只表示回到起点，不多算一次。
+9.1 怎样把过去的信息写成一张表|把对下一步仍有用的历史压缩为有限种情况，每种叫状态。列出“现在在哪个状态、收到什么、接着去哪里”，就是有限状态机的基本规则，简称 FSM。|图上的圆表示状态，箭头表示转移。输出若只写在状态里，常见名称是 Moore 型；若输出随输入一起标在箭头上，常见名称是 Mealy 型。箭头旁的 1/0 通常表示输入 1、输出 0。
+9.2 为什么计数时会短暂出现错误数字|每收到一次指定变化，就把记录的数加一或减一，这种电路叫计数器。第一个位置先动，它的变化再让第二个动，这叫异步计数。|每个位置都有一点延迟。先变化的部分和还没变化的部分拼起来，就可能在很短的时间出现过渡数值。若用电路识别这个数，可能多产生一次信号。
+9.3 怎样让每一位在同一拍更新|让各个存储位置都接收同一根时钟线，称为同步。每个位置提前根据整排旧值算好下一步，到同一个有效沿再一起更新。|看二进制加一，最低位每次都变。只要右边所有位置都是 1，进位就能传到这一位，它也要翻转。使能表示是否允许计数，清零表示把计数值改为 0。
+9.4 倒着数时何时借位|计数器可以往上数也可以往下数，称为可逆。循环一次经过多少种不同状态，就叫模几。题目中的 Mod 是“模”的缩写。|先列出允许的数字。例如只允许 0 到 9，减到 0 后下一步就回到 9。普通二进制减一时，低位不够减要从高位借一，高位的一份相当于下一位的两份。
+9.5 怎样从计数顺序设计电路|先把每个数用同样多的二进制位表示。每个位置放一个能保存一位的触发器。当前这一排叫现态，下一拍希望看到的一排叫次态。|D₁ 是负责更新 Q₁ 的输入。用 D 型时，想让下一拍 Q₁ 是几，当前就送几。用 T 型时，只有想改变该位才送 1。没有分配给正常循环的写法叫未用状态。
+9.6 怎样让两组计数器一起工作|前一组每走完一轮，后一组才走一步，这样连接叫级联。到达本轮末尾的标志叫终端计数信号，它可以用来允许下一组计数。|若低位一轮有 10 种状态，高位有 6 种，每种高位都对应整轮 10 种低位，所以总数是 6×10。算完整循环的频率就用每秒输入次数除以总数。
+9.7 如何在指定数字处重新从零开始|识别某个指定数字叫译码。让还没走完自然循环的计数器提前返回起点，叫截断。清零信号的生效时间决定了应识别哪个数。|异步清零一识别到就开始清，那个数只短暂出现。同步清零要等下一个有效沿，因此要在最后一个想保留的数上提出请求。
+9.8 怎样从次数算出频率|频率是每秒的完整重复次数。先限定一段允许计数的时间，称为时间窗或闸门时间。窗内每来一个上升沿就记一次。|固定时间数次数，得到频率。固定一个待测周期，去数间隔已知的小脉冲，就能反求时间。能够分辨的最小差别叫分辨率。
+12.1 怎样把连续电压写成数字|只在指定时刻读取电压叫采样。把每个读数放进有限个区间叫量化。给区间编号并写成二进制叫编码。完成从模拟量到数字量转换的器件叫模数转换器，缩写 ADC。|每秒读取次数叫采样频率。采得太慢，快变化可能被误认成慢变化，叫混叠。为避免这种情况，理想条件下采样频率的理论下限为信号最高频率的两倍，叫奈奎斯特速率。让低频通过、压低高频的处理叫低通滤波。基带指从接近零频率开始的频带，kHz 表示每秒一千次的单位。
+12.2 电路怎样确定电压落在哪一格|用来划分相邻区间的电压叫阈值。比较器告诉我们输入高于还是低于某条分界线。量程指允许测量的范围，范围两端之差除以格数就是格宽。|同时用许多比较器找区间叫并行型。从最高位开始，每次试着把一位置 1，看对应电压是否超过输入，叫逐次逼近。先累积输入的作用，再用已知信号抵消并测时间，叫双积分。
+`.trim().split('\n').map(line=>{
+      const [title, intro, reading] = line.split('|');
+      return [title.split(' ')[0], {name:title.slice(title.indexOf(' ')+1),intro,reading}];
+    }));
+    const lex = `原理|电压、信号、电平、位|电压以伏特为单位。电路用电压等物理量表示信息，这就是信号。把一段电压范围归为同一个高或低的等级，这一级就叫逻辑电平。一个只能记 0 或 1 的位置叫位。
+原理|输入、输出、逻辑门、真值表|输入是送进来的值，输出是电路给出的值。按基本规则作判断的电路叫逻辑门。把每一种输入组合和它的输出列成表，就是一张真值表。
+原理|采样、量化、编码、分辨率|采样规定读数的时刻，量化把读数分档，编码规定每档写成哪一组数字。分辨率反映能区分多小的差异。量程相同，分档越多，每档越窄。
+符号|ts、th、tp、f_max|ts 指有效时钟沿之前要保持输入不变的时间，th 指之后要保持的时间。tp 指变化传到输出需要的时间。f_max 指允许的最高频率。
+符号|n、2ⁿ、下标、进位|n 常表示位的个数。2ⁿ 是 n 个 2 相乘。字母右下角的编号用来区分位置，例如 Q₂ 表示第 2 号输出。进位就是某一列装不下的部分，按位权换算后送往高一列。
+原理|补码、反码、溢出|固定位数时，逐位翻转得到按位反码；再加一并只保留规定的位数，就能得到相反数的补码写法。真实计算结果超出这一表示法的范围叫溢出。
+原理|格雷码、卡诺图、无关项|格雷码使相邻两项只有一位不同。卡诺图按这个次序排格，便于合并。输出未被要求的组合可标 X，叫无关项。按需要把它算进圈内，也可以不用。
+原理|译码器、编码器、地址、选择线|译码器把编号变成哪一路被选中，编码器把有效输入的位置变成编号。选择线上的数用来指定取哪一路，这个数就叫地址。
+原理|同步、异步、锁存器、触发器|同步操作等规定的时钟时刻，异步操作不必等它。锁存器在允许期间可以跟随输入；边沿触发器在选定的变化瞬间记录。另有异步控制端时先查其优先级。
+原理|寄存器、移位、计数器、分频|把几位数据同时存起来的电路叫寄存器。把旧值向相邻位置传一格叫移位。计数器每得到有效信号就按既定状态序列前进；每隔若干次才完成一次重复的输出能把频率降低。
+符号|0、1 / LOW、HIGH|低、高是两个电压范围。正逻辑用 0 表示低、1 表示高。某条控制线也可能在低电压时才发命令，题目会标低有效。
+符号|A′、A'、上横线、NOT|读“非 A”，把 0、1 对调。横线盖住几个字母，就把覆盖部分算完再一起翻转。反相也叫取反。
+符号|AB、A·B、AND|读“A 与 B”，两个都为 1 才得 1。逻辑式里 A·A 仍为 A。算时间或电阻公式时，点号表示普通乘法。
+符号|A＋B、OR|逻辑式里读“A 或 B”，至少一个为 1 就得 1。二进制算术题中的加号仍表示加法。
+符号|⊕ XOR、⊙ XNOR|异或比较两位，不同得 1。同或比较两位，相同得 1。有的书用异或上方加横线表示同或。
+符号|NAND、NOR|与非先做与再取反。或非先做或再取反。小空心圆常表示信号经过一次反相。
+符号|F(A,B,C)、Y、X|F 或 Y 常表示输出，括号列出它依赖的输入。真值表中的 X 常表示这一项可以任取；可编程阵列图里的叉号常表示接通，先看图例。
+符号|₂、₈、₁₆、MSB、LSB|数字右下的小标可标进制。例如 10₂ 表示十进制的二。MSB 是最高位，LSB 是最低位。MSD、LSD 则指最高、最低的一整位数字。
+符号|Σm、SOP、最小项|读作“这些编号的行输出 1”。每行内部用与，各行之间用或。例如两输入 Σm(1,2) 就是 A′B＋AB′。
+符号|ΠM、POS、最大项|读作“这些编号的行输出 0”。每行内部用或，各行之间用与。两输入 ΠM(0) 就是 (A＋B)。
+符号|↑、↓、CLK、T、f、tW、D|↑ 是低变高，↓ 是高变低。CLK 是规定更新时刻的时钟信号。波形题中 T 是周期，f 是频率，tW 是脉宽，D 是占空比。D 在存储器件上也能表示数据。
+符号|Hz、kHz、MHz、s、ms、μs、ns|Hz 是每秒次数。kHz、MHz 分别是千赫、兆赫。1 秒＝1000 毫秒＝一百万微秒＝十亿纳秒。算 f＝1/T 时 T 用秒，结果就是 Hz。
+符号|V、VREF、Ω、kΩ、μF、nF、pF、RC|V 表示伏特，VREF 是作为比较标准的参考电压。1 kΩ＝1000 Ω。1 μF＝1000 nF＝一百万 pF。电阻 R 用欧姆、电容 C 用法拉，相乘得到秒。
+原理|bit、BCD、Gray、ASCII|bit 是一个二进制位置。BCD 把十进制每一位分开编码；格雷码让相邻数只变一位；ASCII 给字符指定数字。读一串数前先看题目规定的编码。
+原理|HA、FA、CLA、Cin、Cout|半加器 HA 把两位相加。全加器 FA 还加上低位送来的 Cin，结果向高位送出 Cout。超前进位加法器 CLA 用各位输入提前推算进位。
+原理|MUX、DEMUX、EN、S、D|MUX 从多路选一路送出；DEMUX 把一路送到选定的位置。EN 管能否工作，S 是选择编号，D 通常是数据。
+原理|PAL、PLD、阵列|PLD 是可按需要配置逻辑的器件。常见 PAL 图中每行先做与，再把几行做或。列 A、A′、B、B′ 分别提供原值和反值，交点标叉表示选用该列。
+原理|Q、Q′、Q₀、Q₁、Q(n+1)|Q 是现在记住的一位，Q′ 是它的反值。小标区分不同存储位置。Q(n+1) 指下一拍的值。Q₀ 在图的哪边要看标注。
+原理|FF、D、T、SR、JK|FF 是触发器的英文缩写，存一位。到有效沿时 D 型抄 D，T 型在 T 为 1 时翻转。高有效 SR 用 S 置一、R 清零，不能同时请求。JK 在 11 时翻转。
+原理|PRE、CLR、RESET、LOAD、LD、CTEN|PRE 把存储位置 1，CLR 或 RESET 常用于清零，LOAD 或 LD 装入外部给出的值，CTEN 允许计数。先看是否带上横线，再查立即生效还是等时钟。
+原理|SISO、SIPO、PISO、PIPO|拆成两对，SI 是串入，PI 是并入，SO 是串出，PO 是并出。串行一次一位，并行一次多位。例如 PISO 先整排装入再逐位读。
+原理|SH/LD′、CLK INH、SER、SI|移位或装入的选择脚常写 SH/LD′，在 74HC165 上为 0 时装入。CLK INH 是时钟禁止脚。SER、SI 常表示串行输入，负责送进一位新值。
+原理|FSM、Moore、Mealy、Mod N|FSM 用有限个状态记录过去。Moore 输出只看现态，Mealy 输出同时看现态和输入。Mod N 指计数循环中有 N 种不同状态。
+原理|ADC、SAR、Flash、LSB|ADC 将电压变成数字。SAR 指逐次逼近寄存器，用来从高位到低位试数。Flash 是同时比较多条电压界线。转换题的 1 LSB 常指最低位变化一格对应的电压。
+芯片|芯片、IC、引脚、VCC、GND|把电路做在小块材料上并封装就是集成电路，英文 IC，常叫芯片。引脚是通向外面的连接点。VCC 常接电源正端，GND 是电压参考地。图里的脚号用于找位置，不代表信号数值。
+芯片|怎样读 74HC、74LS、74HCT|74 是系列标记，HC、LS、HCT 标识不同电路技术系列，涉及工作电压和识别高低电平的条件。后面的数字帮助查功能，不能当作公式。相近型号也要核对具体说明书。
+芯片|74HC47 / 74LS47|把表示十进制一位的四个输入转换为七条亮灭指令。题中共阳极显示器按低有效读，a 到 g 表示各段。例如显示 8 需要七段全亮，缺中间 g 段会看成 0。
+芯片|74HC147|把请求线编码为四位数字。有 1 到 9 的请求输入，0 由没有请求表示。低电平代表提出请求，多个请求先取较大编号，输出也要按低有效读。
+芯片|74HC151|从八条数据线选一条。先让使能有效，再把选线按高位到低位拼成编号。例如 010 选 D₂。最后看接的是同相输出还是反相输出，两者互为相反值。
+芯片|ATF16V8B|能配置内部逻辑的器件。遇到课程中的简化阵列图时，先找输入和它们的反值列，再确定每一行选择哪些列，最后用或合并。具体输出形式取决于配置。
+芯片|74HC74|里面有两个各存一位的 D 触发器。异步控制脚不生效时，上升沿到来就把 D 复制到 Q。看图时先排除清零或置一请求。
+芯片|74HC112|在高变低的瞬间按 J 和 K 更新。先检查低有效置一、清零端，二者都不生效才按时钟更新。例如 J、K 都为 1 时，每个下降沿翻转一次。
+芯片|74LS122、74121|这两种器件都能产生定宽脉冲。前者允许脉冲期间再次有效触发并延长，后者通常忽略忙时触发。时间系数受器件和外接元件条件影响，按题给公式计算。
+芯片|555 定时器、DISCH、OUT|用电容电压跨过指定界线的时刻控制输出。OUT 是输出脚，DISCH 提供放电通路。接成单稳态时触发一次给一个脉冲；接成无稳态时周期性重复。两种接法公式不同。
+芯片|74HC164|把数据逐位送入，再从八个位置一起读出。两个串行输入先做与，因此让其中一个保持 1 时，另一个就能决定送入哪一位。
+芯片|74HC165|可以把八位同时装入，然后从一端逐位读。先看装入脚，再看是否禁止时钟，最后找有效沿。图上标 Q₇ 时装完即可先读 Q₇，不要多移一拍。
+芯片|74HC194|四位可以保持、右移、左移、并行装入。按照 S₁S₀ 的顺序，00、01、10、11 依次选择以上动作。移动时同时读取上一拍的旧值。
+芯片|74HC195|四位存储，能一起装入或移位。选择装入后还要等有效时钟沿。移位时第一个位置怎样更新由 J 和反相 K 输入共同决定，按器件表读取。
+芯片|74HC93、74HCT93|内部有一个二分频部分和一个八分频部分。按手册把第一部分输出接到第二部分时钟输入，才组成完整的十六分频。各位依次变化，属于异步计数。
+芯片|74HC163|四位同步二进制计数器。各位共用上升沿，清零或装入也要等上升沿。按清零、装入、计数允许的优先次序判断，不满足计数条件时保持。
+芯片|74HC190|用四位表示十进制的一位，可向上或向下数。加计数时从 9 回到 0，减计数时从 0 回到 9。同步计数和异步装入要分开判断。
+`.trim().split('\n').map(line=>line.split('|'));
+    const el = id=>document.getElementById(id);
+    const chapterNames = {ch1:'信息与电压',ch2:'数的表示',ch3:'基本判断规则',ch4:'逻辑式与化简',ch5:'分析电路',ch6:'组合电路',ch7:'记忆与定时',ch8:'数据的移动',ch9:'计数与状态',ch12:'电压转数字'};
+    const lessonName = u=>primers.get(u.id).name;
+    const dict=el('lexicon');
+    let category='全部';
+    function lookup() {
+      const clean = s=>s.normalize('NFKC').replace(/[′’]/g,"'").toLowerCase().trim();
+      const key=clean(el('look').value);
+      el('categories').innerHTML=['全部','符号','原理','芯片'].map(c=>`<button data-category="${c}" aria-pressed="${category===c}">${c}</button>`).join('');
+      const hits=lex.filter(([c,t,d])=>(category==='全部'||category===c)&&clean(t+' '+d).includes(key))
+        .sort((a,b)=>Number(clean(b[1]).includes(key))-Number(clean(a[1]).includes(key)));
+      el('entries').innerHTML=hits.map(([,t,d])=>`<div><b>${esc(t)}</b>${esc(d)}</div>`).join('') || '<div>没有找到。试试只输入型号里的数字，或切换到“全部”。</div>';
+      dict.scrollTop=0;
     }
-    function visitBasic(u) {
-      if (!u) return switchMode('comprehensive');
-      if (activeTutorialId !== u.chapter) openTutorialModule(u.chapter);
-      document.querySelectorAll('[data-basic]').forEach(el=>{
-        el.open = el.dataset.basic === u.id;
-        if (el.open) el.querySelector('summary').focus({preventScroll:true});
-      });
-      document.querySelector('[data-basic][open]').scrollIntoView({block:'start'});
-      document.getElementById('basicJump').value = '';
+    el('look').oninput=lookup;
+    function vocabulary(text, chapter) {
+      const keys={ch1:['电压','Hz','↑'],ch2:['n、','bit','₂','补码'],ch3:['输入','AB、','A＋','⊕'],ch4:['A′','Σm','ΠM'],ch5:['A′','AB、','⊕'],ch6:['HA、','MUX','PAL'],ch7:['同步','ts、','FF','PRE','V、','↑'],ch8:['Q、','SISO','SH/'],ch9:['ts、','FSM','PRE','Q、'],ch12:['采样','ADC','V、']};
+      const chips=lex.filter(([c,t])=>c==='芯片' && t.match(/74\w*\d+|ATF16V8B|555/g)?.some(x=>text.includes(x)));
+      const terms=lex.filter(([,t])=>keys[chapter]?.some(k=>t.startsWith(k)));
+      const entries=chips.length?[...lex.filter(([,t])=>t.startsWith('芯片、')||t.startsWith('怎样读 74')),...chips,...terms]:terms;
+      return entries.length?`<details class="readingNote"><summary>${chips.length?'先读懂芯片与引脚':'读懂本章符号'} · ${entries.length} 条解释</summary>${entries.map(([,t,d])=>`<p><b>${esc(t)}</b>${esc(d)}</p>`).join('')}<button class="textLink" data-dict="全部">查其他术语 →</button></details>`:'';
     }
-    document.addEventListener('change', e=>{
-      if (e.target.id === 'basicJump' && e.target.value) visitBasic(basics.find(u=>u.id===e.target.value));
+    let lessonId='1.1';
+    try { lessonId=localStorage.getItem('dl-page')||lessonId; } catch {}
+    let bits, op, count;
+    function chooseLesson(u){
+      if(!u) return switchMode('comprehensive');
+      lessonId=u.id;
+      openTutorialModule(u.chapter);
+      window.scrollTo(0,0);
+    }
+    function chapterRail(){
+      el('basicScore').textContent=mastered.size+' / '+basics.length+' 节';
+      el('courseBar').value=mastered.size;
+      el('tutorialNavBar').innerHTML=TUTORIAL_MODULES.map(m=>{
+        const current=m.id===activeTutorialId;
+        return `<button class="chapter ${current?'on':''}" data-chapter="${m.id}"><small>${m.id.slice(2).padStart(2,'0')}</small>${chapterNames[m.id]}<i>${readModules.has(m.id)?'✓':current?'−':'+'}</i></button>`+
+          (current?basics.filter(u=>u.chapter===m.id).map(u=>`<button class="subunit ${mastered.has(u.id)?'done':''} ${u.id===lessonId?'active':''}" data-unit="${u.id}">${esc(u.title)}</button>`).join(''):'');
+      }).join('');
+    }
+
+    // The figures show ideal digital values, not electrical measurements.
+    function figure(){
+      const stage=el('stage');
+      if(!stage) return;
+      const id=lessonId, group=Number(id.split('.')[0]);
+      const labels=(names,values=bits,editable=true)=>'<div class="bits">'+values.map((v,i)=>{
+        const value=`<b>${names[i]}</b>${v}`;
+        return editable?`<button type="button" data-bit="${i}" aria-label="切换${names[i]}，当前 ${v}" aria-pressed="${!!v}">${value}</button>`:`<span class="${v?'high':''}">${value}</span>`;
+      }).join('')+'</div>';
+      const action=(name,val)=>`<button data-action="${val}">${name}</button>`;
+      let title='',hint='点数字切换',content='',result='',controls='';
+      const [a,b,c]=bits;
+      if(id==='1.1'){
+        title='两位的全部写法';
+        content=labels(['左位','右位']);
+        const selected=bits.join('');
+        content+='<div class="switches">'+['00','01','10','11'].map(v=>`<button aria-pressed="${selected===v}" data-pair="${v}">${v}</button>`).join('')+'</div>';
+        result=`现在是 <strong>${selected}</strong>。只改右边一位就得到 ${a}${1-b}。左右顺序有区别，所以 01 和 10 要分开数。`;
+      } else if(id==='1.2'){
+        title='一个周期有多长';hint='每格 1 毫秒';
+        const w=count*32;
+        content=`<svg viewBox="0 0 344 141" role="img" aria-label="周期八毫秒，高电平${count}毫秒"><g fill="#255449" font-size="12"><text x="0" y="44">高</text><text x="0" y="101">低</text><text x="295" y="132">时间</text>${Array.from({length:9},(_,i)=>`<path d="M${40+32*i} 28v80" stroke="#aacfc0" stroke-dasharray="3 3"/><text x="${36+32*i}" y="119">${i}</text>`).join('')}</g><rect x="40" y="40" width="${w}" height="57" fill="#ffc682" opacity=".55"/><path d="M20 97H40V40h${w}V97H296V40H328" stroke="#086452" stroke-width="3" fill="none"/><text x="40" y="20" fill="#994619" font-size="13">高电平持续 ${count} 毫秒</text></svg>`;
+        controls=action('缩短一格','less')+action('延长一格','more');
+        result=`周期始终为 8 毫秒。高电平占 <strong>${count} ÷ 8 ＝ ${count*12.5}%</strong>。每秒仍重复 1000 ÷ 8＝125 次。`;
+      } else if(group===2){
+        title='各位置对应的值';
+        content=labels(['值 8','值 4','值 2','值 1']);
+        result=`只加写着 1 的位置，<strong>${bits.map((v,i)=>v*(8>>i)).join(' ＋ ')} ＝ ${parseInt(bits.join(''),2)}</strong>。最右边一位的值最小。`;
+      } else if(['4.8','4.9','4.10'].includes(id)){
+        title='三变量卡诺图';hint='点任意格读编号';
+        const pos=id==='4.10';
+        const value=j=>pos?1-((j>>1)&1):j%2;
+        const pattern=count.toString(2).padStart(3,'0');
+        content='<p>行看 A，列看 B 和 C。小字 m 后面是格号，大字是该格的输出。绿色标出'+(pos?'输出为 0 的组。':'输出为 1 的组。')+'</p><div class="kmap"><span>A / BC</span><span>00</span><span>01</span><span>11</span><span>10</span>'+
+          [0,1].map(r=>`<span>${r}</span>`+[0,1,3,2].map(col=>{
+            const j=4*r+col;
+            return `<button data-cell="${j}" class="${value(j)!==Number(pos)?'mark':''}" aria-pressed="${count===j}"><small>m${j}</small><b>${value(j)}</b></button>`;
+          }).join('')).join('')+'</div>';
+        result=`行 ${pattern[0]} 接上列 ${pattern.slice(1)}，得到 ${pattern}。格号为 ${4*Number(pattern[0])}＋${2*Number(pattern[1])}＋${pattern[2]}＝<strong>${count}</strong>，该格输出 ${value(count)}。 ${pos?'绿色格的 B 都为 1，要让输出为 0，所以写 B′。':'绿色格中只有 C 总为 1，改变 A、B 也不影响结果，因此输出等于 C。'}`;
+      } else if(group===3 || group===4 || group===5){
+        const options={'3.1':['非 A',1-a],'3.2':['A 与 B',a&b],'3.3':['A 或 B',a|b],'3.4':['与非',1-(a&b)],'3.5':['或非',1-(a|b)],'3.6':['异或',a^b]};
+        const [rule,out]=options[id]||['先把 A 取反，再和 B 做与',(1-a)&b];
+        title=rule;content=labels(['输入 A','输入 B']);
+        result=`输入 ${bits.join('、')}，输出 <strong>${out}</strong>。`+({
+          '3.1':'取与输入相反的值。','3.2':'必须两个都为 1。','3.3':'只要有一个 1 就成立。','3.4':`先做与得到 ${a&b}，然后翻转。`,'3.5':`先做或得到 ${a|b}，然后翻转。`,'3.6':a===b?'两位相同。':'两位不同。'
+        }[id]||`A′ 是 ${1-a}，所以 A′B＝${1-a}·${b}＝${out}。`);
+      } else if(id==='6.8'){
+        title='八路选一路 · 74HC151';hint='点下方三位改变编号';
+        const n=4*a+2*b+c;
+        const data=[0,1,1,0,1,0,0,1];
+        content=`<p>芯片是封装好的电路，引脚是它的接线点。图中 D₀ 到 D₇ 是八个数据输入。选线 C、B、A 分别值 4、2、1。这里已允许芯片工作，取不反相的输出 Y。</p>
+          <svg viewBox="0 0 320 204" role="img" aria-label="数据输入 D${n} 的值 ${data[n]} 送到 Y">
+          <rect x="97" y="6" width="120" height="190" fill="#fff" stroke="#83ac9d" rx="8"/>
+          ${data.map((v,j)=>`<g fill="${j===n?'#a63b08':'#36574f'}" font-size="13" font-weight="${j===n?800:500}"><text x="6" y="${28+j*22}">D${j} = ${v}</text><path d="M56 ${24+j*22}H105" stroke="currentColor" stroke-width="1.5"/><circle cx="105" cy="${24+j*22}" r="3" /></g>`).join('')}
+          <path d="M56 ${24+n*22}H111L192 101H255" stroke="#cf571f" stroke-width="3" fill="none"/><text x="265" y="106" font-size="15" fill="#a63b08">Y = ${data[n]}</text></svg>`;
+        content+=labels(['C × 4','B × 2','A × 1']);
+        result=`编号是 ${a*4}＋${b*2}＋${c}＝${n}。顺着橙线找到 D${n}，读出 <strong>Y＝${data[n]}</strong>。编号本身不会直接送到输出。`;
+      } else if(group===6){
+        title='一列最多加三个 1';content=labels(['输入 A','输入 B','送来进位']);
+        const sum=a+b+c;
+        result=`${a}＋${b}＋${c}＝${sum}。按二进制写作 <strong>${sum.toString(2).padStart(2,'0')}</strong>，向左送 ${sum>>1}，本位留下 ${sum%2}。`;
+      } else if(group===7){
+        title='在上升沿记录一位';hint='先改输入，再按时钟';
+        content=labels(['输入 D'])+labels(['已存 Q'],[op],false);
+        controls=action('产生一次上升沿 ↑','tick');
+        result=`已发生 ${count} 次上升沿。此刻存的是 <strong>${op}</strong>。下一次沿到来时将写入 ${a}。`;
+      } else if(group===8){
+        title='四位右移';hint='新位从左边进入';content=labels(['左端','第二位','第三位','右端'],bits,false);
+        controls=action('送入 0','zero')+action('送入 1','one')+action('重置','reset');
+        result=count?`第 ${count} 拍，原右端的 ${op} 移出，新的四位是 <strong>${bits.join('')}</strong>。`:'先写下初始值 1010。选一个新值，观察另外三位去了哪里。';
+      } else if(group===9){
+        title='三位循环计数';hint='每次走一步';
+        const arr=count.toString(2).padStart(3,'0').split('').map(Number);
+        content=labels(['值 4','值 2','值 1'],arr,false);
+        controls=action('减一','minus')+action('加一','plus')+action('归零','reset');
+        result=`当前为 <strong>${count}</strong>，加一到 ${(count+1)%8}，减一到 ${(count+7)%8}。三位只能写八种状态，7 再加一回到 0。`;
+      } else {
+        title='从电压读出三位数字';hint='量程 0 到 8 伏';
+        content='<div class="scale">'+Array.from({length:8},(_,i)=>`<span class="${count===i?'hit':''}">${i}</span>`).join('')+'</div>';
+        controls=action('降低 1 伏','minus')+action('升高 1 伏','plus');
+        result=`输入 ${count}.5 伏落在 ${count} 到 ${count+1} 伏之间。区间从 0 编号，第 ${count} 号写成三位就是 <strong>${count.toString(2).padStart(3,'0')}</strong>。`;
+      }
+      stage.innerHTML=`<div class="sheet"><div class="row"><strong>${title}</strong><small>${hint}</small></div>${content}${controls?'<div class="switches">'+controls+'</div>':''}</div><output aria-live="polite">${result}</output>`;
+      const limit=(name,flag)=>{const btn=stage.querySelector('[data-action="'+name+'"]');if(btn)btn.disabled=flag;};
+      limit('less',count<=1);limit('more',count>=7);
+      if(group===12){limit('minus',count===0);limit('plus',count===7);}
+    }
+    document.addEventListener('click',e=>{
+      const btn=e.target.closest('button');
+      if(!btn)return;
+      const d=btn.dataset;
+      if(d.dict || d.category){
+        category=d.dict||d.category;
+        if(d.dict){el('look').value='';dict.showModal();}
+        lookup();return;
+      }
+      if(d.chapter){
+        const items=basics.filter(u=>u.chapter===d.chapter);
+        chooseLesson(items.find(u=>!mastered.has(u.id))||items[0]);return;
+      }
+      if(d.unit){chooseLesson(basics.find(u=>u.id===d.unit));return;}
+      if(!btn.closest('#stage'))return;
+      if(d.bit!==undefined)bits[d.bit]^=1;
+      if(d.cell!==undefined)count=Number(d.cell);
+      if(d.pair)bits=d.pair.split('').map(Number);
+      switch(d.action){
+        case 'tick':op=bits[0];count++;break;
+        case 'one':case 'zero':op=bits.pop();bits.unshift(Number(d.action==='one'));count++;break;
+        case 'reset':bits=[1,0,1,0];count=0;break;
+        case 'less':case 'minus':count=(count+7)%8;break;
+        case 'more':case 'plus':count=(count+1)%8;break;
+      }
+      figure();
+      const key=Object.keys(d)[0];
+      el('stage').querySelector('[data-'+key+'="'+d[key]+'"]')?.focus({preventScroll:true});
     });
-    document.addEventListener('click', e=>{
-      const next=e.target.closest('[data-forward]');
-      if (next) visitBasic(basics[basics.findIndex(u=>u.id===next.dataset.forward)+1]);
-    });
+    const demos=['1.1','1.2','2.1','2.2','3.1','3.2','3.3','3.4','3.5','3.6','4.1','4.4','4.8','4.9','4.10','6.1','6.8','7.2','8.1','9.3','9.4','12.1'];
+    function renderTutorial() {
+      const mod=TUTORIAL_MODULES.find(m=>m.id===activeTutorialId)||TUTORIAL_MODULES[0];
+      const units=basics.filter(u=>u.chapter===mod.id);
+      const u=units.find(v=>v.id===lessonId)||units.find(v=>!mastered.has(v.id))||units[0];
+      lessonId=u.id;
+      try{localStorage.setItem('dl-page',lessonId);}catch{}
+      const i=basics.indexOf(u), prev=basics[i-1], next=basics[i+1];
+      const p=primers.get(lessonId);
+      const review=highlightSecIdx!==null;
+      chapterRail();
+      el('backToQuizBtn').classList.toggle('hidden',!returnState);
+      el('tutorialContent').innerHTML=`
+        <article class="lesson" data-basic="${u.id}">
+          <div class="row"><div class="titles"><span class="lessonId">${u.id}</span>${chapterNames[mod.id]}<span id="lessonStat">${mastered.has(u.id)?'✓ 已通过':''}</span></div>
+            <select id="basicJump" aria-label="课程目录"><option value="">目录 ${i+1}/58</option>
+            ${TUTORIAL_MODULES.map(m=>`<optgroup label="第 ${m.id.slice(2)} 章　${chapterNames[m.id]}">${basics.filter(v=>v.chapter===m.id).map(v=>`<option value="${v.id}">${mastered.has(v.id)?'✓ ':''}${esc(v.title)}</option>`).join('')}</optgroup>`).join('')}</select>
+          </div>
+          <h1>${esc(p.name)}</h1>
+          <p class="lead">${esc(p.intro)}</p>
+          <p>${esc(p.reading)}</p>
+          ${demos.includes(u.id)?'<div id="stage" class="figure"></div>':''}
+          <div class="theory">
+            <div class="row"><h2>${esc(u.title.slice(u.id.length+1))}</h2><button class="textLink" data-dict="全部">查符号与术语 ↗</button></div>
+            <p>${esc(u.concept)}</p>
+          </div>
+          <div class="worked"><b>例题推导</b><p>${esc(u.example)}</p></div>
+          <form class="check">
+            <h2>独立做一题</h2>
+            <label for="response">${esc(u.prompt)}</label>
+            <div class="row"><input id="response" placeholder="填写答案" required autocomplete="off" maxlength="60"><button type="submit">核对答案</button></div>
+            <output aria-live="polite"></output>
+            <details><summary>查看答案和推导</summary><p>${esc(u.answer)}　${esc(u.why)}</p></details>
+          </form>
+          <div id="courseActions">
+            ${prev?`<button data-unit="${prev.id}">← 上一节</button>`:'<span></span>'}
+            ${next?`<button data-unit="${next.id}">下一节 · ${next.id} →</button>`:'<button data-mode="comprehensive">进入真题训练 →</button>'}
+          </div>
+        </article>
+        <details class="extra" ${review?'open':''}>
+          <summary>本章进阶 · 读图、推导与考题</summary>
+          ${vocabulary(JSON.stringify(mod.sections),mod.id)}
+          ${mod.sections.map((s,j)=>`<div id="tut-sec-${j}">${renderSectionBlock(s,highlightSecIdx===j)}</div>`).join('')}
+        </details>
+        <div class="feed">
+          <button id="practiceThisModBtn" class="mild" data-mod-id="${mod.id}">本章练习 · ${ATOMIC_QUESTIONS.filter(q=>q.modId===mod.id).length} 题</button>
+          <button id="toggleReadModBtn" data-mod-id="${mod.id}">${readModules.has(mod.id)?'✓ 已学完本章 · 撤销':'标记本章已学完'}</button>
+        </div>`;
+      el('basicJump').onchange=e=>{if(e.target.value)chooseLesson(basics.find(v=>v.id===e.target.value));};
+      bits=mod.id==='ch2'?[1,0,1,1]:mod.id==='ch8'?[1,0,1,0]:mod.id==='ch6'?[0,1,0]:['3.1','7.2'].includes(u.id)?[1]:[0,1];
+      count=u.id==='1.2'?3:mod.id==='ch12'?2:mod.id==='ch4'?3:0;op=0;
+      figure();
+      if(review)el('tut-sec-'+highlightSecIdx)?.scrollIntoView({block:'start'});
+      updateTabSubtitles();
+    }
     document.addEventListener('submit', e=>{
       const box=e.target.closest('[data-basic]');
       if (!box) return;
@@ -2250,68 +2639,14 @@
       if (['1.2','7.6'].includes(unit.id)) typed=typed.replace(/%$/, '');
       const key=normalize(unit.answer);
       const ok=typed===key || (unit.id==='4.3' && typed==="BA'") || (/^-?[1-9]\d*$|^\d+\.\d+$/.test(key) && /^-?\d+(\.\d+)?$/.test(typed) && Number(typed)===Number(key));
-      box.querySelector('output').textContent=ok?'✓ 正确。'+unit.why:'再试一次。'+unit.why.split('。')[0]+'。请按题目要求填写位数和格式。';
+      box.querySelector('form output').textContent=ok?'✓ 正确。'+unit.why:'再算一次。'+unit.why.split('。')[0]+'。请按题目要求填写位数和格式。';
       if (!ok) return;
       mastered.add(unit.id);
       saveBasics();
-      box.querySelector('summary span').textContent='✓ 已通过';
-      document.getElementById('basicScore').textContent='全课自测通过 '+mastered.size+' / '+basics.length;
-      document.getElementById('basicJump').options[basics.indexOf(unit)+1].textContent='✓ '+unit.title;
+      el('lessonStat').textContent='✓ 已通过';
+      chapterRail();
+      el('basicJump').options[basics.indexOf(unit)+1].textContent='✓ '+unit.title;
     });
-
-    function renderTutorial() {
-      const nav = document.getElementById('tutorialNavBar');
-      nav.innerHTML = TUTORIAL_MODULES.map(m => {
-        const active = m.id === activeTutorialId;
-        const isRead = readModules.has(m.id);
-        return `<button type="button" data-tut-id="${m.id}" class="tut-nav-btn px-2.5 py-1 rounded-full border whitespace-nowrap transition cursor-pointer ${
-          active ? 'bg-[var(--primary)] text-[var(--primary-foreground)] border-[var(--primary)] font-semibold'
-                 : 'bg-[var(--card)] text-[var(--muted-foreground)] border-[var(--border)] hover:text-[var(--foreground)]'
-        }">${isRead ? '✓ ' : ''}${esc(showZh ? m.shortTitle : m.shortEn)}</button>`;
-      }).join('');
-
-      document.getElementById('backToQuizBtn').classList.toggle('hidden', !returnState);
-
-      const mod = TUTORIAL_MODULES.find(m => m.id === activeTutorialId) || TUTORIAL_MODULES[0];
-      const modQs = ATOMIC_QUESTIONS.filter(q => q.modId === mod.id);
-      const done = modQs.filter(q => answers[q.id] !== undefined).length;
-      const idx = TUTORIAL_MODULES.findIndex(m => m.id === mod.id);
-      const nextMod = TUTORIAL_MODULES[idx + 1];
-      const isRead = readModules.has(mod.id);
-
-      document.getElementById('tutorialContent').innerHTML = `
-        <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-5 space-y-4">
-          <div class="flex flex-wrap items-center justify-between gap-2 pb-2 border-b border-[var(--border)]">
-            <h2 class="text-base font-bold text-[var(--foreground)]">${esc(mod.title)}</h2>
-            <div class="flex items-center gap-2">
-              <button type="button" id="toggleReadModBtn" data-mod-id="${mod.id}"
-                class="px-2.5 py-1 rounded-md text-xs font-medium border transition cursor-pointer ${isRead ? 'tint-success text-[var(--success)]' : 'border-[var(--border)] text-[var(--muted-foreground)] hover:text-[var(--foreground)]'}">
-                ${isRead ? '✓ 已学完本章' : '标记已学'}
-              </button>
-              <span class="text-xs px-2 py-1 rounded bg-[var(--background)] border border-[var(--border)] text-[var(--muted-foreground)]">微题 ${done}/${modQs.length}</span>
-            </div>
-          </div>
-          <div class="space-y-4">
-            ${foundationHTML(mod)}
-            ${mod.sections.map((s, sIdx) => `<div id="tut-sec-${sIdx}">${renderSectionBlock(s, highlightSecIdx === sIdx)}</div>`).join('')}
-          </div>
-          <div class="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-[var(--border)]">
-            <button type="button" id="practiceThisModBtn" data-mod-id="${mod.id}"
-              class="px-4 py-2 rounded-md text-xs font-semibold bg-[var(--primary)] text-[var(--primary-foreground)] hover:opacity-90 transition cursor-pointer">
-              🧩 立刻刷本章微题 (${done}/${modQs.length}) →
-            </button>
-            ${nextMod
-              ? `<button type="button" data-tut-id="${nextMod.id}" class="tut-nav-btn px-3 py-2 rounded-md text-xs font-medium border border-[var(--border)] text-[var(--foreground)] hover:opacity-80 transition cursor-pointer">下一章：${esc(nextMod.shortTitle)} →</button>`
-              : `<button type="button" data-mode="comprehensive" class="px-3 py-2 rounded-md text-xs font-medium border border-[var(--border)] text-[var(--foreground)] hover:opacity-80 transition cursor-pointer">🎯 挑战真题综合实战 →</button>`}
-          </div>
-        </div>`;
-
-      if (highlightSecIdx !== null) {
-        const target = document.getElementById(`tut-sec-${highlightSecIdx}`);
-        if (target) setTimeout(() => target.scrollIntoView({ behavior: 'smooth', block: 'center' }), 50);
-      }
-      updateTabSubtitles();
-    }
 
     function openTutorialModule(modId, secIdx = null) {
       activeTutorialId = modId;
@@ -2478,7 +2813,7 @@
       document.getElementById('correctStat').textContent = correct;
       document.getElementById('wrongStat').textContent = wrong;
       document.getElementById('progressText').textContent = deck.length
-        ? `${isRetryMode ? '错题专练 · ' : ''}Question ${currentIndex + 1} / ${deck.length}`
+        ? `${isRetryMode ? '错题专练 · ' : ''}第 ${currentIndex + 1} / ${deck.length} 题`
         : '错题专练 · 0 / 0';
       document.getElementById('progressBar').style.width = `${deck.length ? ((currentIndex + 1) / deck.length) * 100 : 0}%`;
       renderQuestionNavPills();
@@ -2497,10 +2832,10 @@
         document.getElementById('guideTitle').textContent = sec.heading;
         document.getElementById('guideBody').innerHTML = renderSectionBlock(sec, false);
         panel.classList.remove('hidden');
-        btn.textContent = '🎨 收起图文讲解';
+        btn.textContent = '收起图文讲解';
       } else {
         panel.classList.add('hidden');
-        btn.textContent = '🎨 看本题图文讲解';
+        btn.textContent = '看本题图文讲解';
       }
     }
 
@@ -2510,13 +2845,14 @@
       const map = getActiveAnswerMap();
 
       document.getElementById('studyGuidePanel').classList.add('hidden');
-      document.getElementById('studyGuideBtn').textContent = '🎨 看本题图文讲解';
+      document.getElementById('studyGuideBtn').textContent = '看本题图文讲解';
       document.getElementById('qBadge').textContent = showZh ? q.module : (q.moduleEn || q.module);
       document.getElementById('qModeTag').textContent = isRetryMode
         ? '错题强化 (Retry)'
-        : (currentMode === 'atomic' ? '最小知识单元 (Atomic)' : '真题综合实战 (Exam A/B)');
+        : (currentMode === 'atomic' ? '基础练习' : '真题训练 (Exam A/B)');
       document.getElementById('qEn').textContent = q.en;
 
+      el('qTerms').innerHTML=showZh?vocabulary([q.en,q.zh,q.visual].join(' '),q.modId):'';
       const zhEl = document.getElementById('qZh');
       zhEl.textContent = q.zh;
       zhEl.classList.toggle('hidden', !showZh);
@@ -2542,7 +2878,7 @@
           else cls = 'border-[var(--border)] bg-[var(--background)] text-[var(--muted-foreground)] opacity-60';
         }
         const optText = (showZh && opt.zh && opt.zh !== opt.en)
-          ? `${esc(opt.en)} <span class="text-xs text-[var(--muted-foreground)] block sm:inline sm:ml-1">/ ${esc(opt.zh)}</span>`
+          ? `${esc(opt.zh)} <span class="text-xs text-[var(--muted-foreground)] block sm:inline sm:ml-1">/ ${esc(opt.en)}</span>`
           : esc(opt.en);
         return `<button type="button" data-opt-idx="${idx}" ${answered ? 'disabled' : ''}
           class="opt-btn w-full text-left p-3 rounded-lg border text-sm transition flex items-start gap-2.5 ${answered ? 'cursor-default' : 'cursor-pointer'} ${cls}">
@@ -2674,7 +3010,7 @@
         (wrongSet.size > 0 ? `错题本还有 ${wrongSet.size} 题，点“只重练错题”立刻清零！` : '错题本已全部清零，考场稳了！');
       document.getElementById('summaryRetryWrongBtn').classList.toggle('hidden', wrongSet.size === 0);
       document.getElementById('summarySwitchBtn').textContent =
-        currentMode === 'comprehensive' ? '去刷最小单元 (49题)' : '去刷真题综合 (20题)';
+        currentMode === 'comprehensive' ? '去刷分章练习 (49题)' : '去刷真题综合 (20题)';
     }
 
     document.addEventListener('click', (e) => {
@@ -2728,10 +3064,6 @@
       }
       if (btn.dataset.mode) {
         switchMode(btn.dataset.mode);
-        return;
-      }
-      if (btn.classList.contains('tut-nav-btn') && btn.dataset.tutId) {
-        openTutorialModule(btn.dataset.tutId, null);
         return;
       }
       if (btn.classList.contains('topic-filter-btn') && btn.dataset.filterId) {
