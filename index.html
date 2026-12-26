@@ -244,7 +244,20 @@ SOFTWARE.
   @media(max-width:850px){#mast nav{gap:3px}.tools button{font-size:12px}#board{padding:12px}.brand{font-size:16px}#mast .tools button{padding:7px}#mast nav button{font-size:14px}}
   @media(max-width:480px){#mast .brand{gap:4px}#mast .tools{gap:3px}#mast .tools button{font-size:12px;padding:7px 5px}#mast .tools svg{display:none}#mast .frame{gap:6px}#mast .brand svg{width:24px}}
 </style>
-</head>
+<style>
+    .lesson [lang="en"],#feedbackExplain,#spec{line-height:1.7;overflow-wrap:anywhere}
+    .lesson h1[lang="en"]{line-height:1.22;margin:18px 0 12px;letter-spacing:-.025em}
+    details.support{border-left:2px solid var(--border);padding:2px 0 2px 12px;margin:14px 0;font-size:15px}
+    details.support summary,.solution summary{cursor:pointer;color:var(--primary);font-size:14px;font-weight:600}
+    .lesson .principle{border-left:3px solid var(--primary);padding-left:14px;margin:18px 0;font-size:16px}
+    .lesson .worked p{margin-bottom:0}.lesson .worked b{font-size:15px}
+    .lesson .solution{margin-top:14px}.lesson .solution p{font-size:16px}
+    .lesson .check label[lang="en"]{font-size:17px;font-weight:550}
+    #feedbackExplain{font-size:16px}#feedbackTrick:empty{display:none}
+    .lesson .figure output{line-height:1.6}.subunit{overflow-wrap:anywhere}
+    .lesson .equation{overflow-wrap:anywhere;white-space:normal}
+    .lesson .check output{overflow-wrap:anywhere}
+    </style></head>
 <body>
   <header id="mast">
     <div class="frame">
@@ -264,9 +277,9 @@ SOFTWARE.
   <dialog id="device" aria-label="电路演示">
     <div class="dictTop"><div class="row"><strong>电路演示 · Circuits</strong><button aria-label="关闭电路" onclick="this.closest('dialog').close()">×</button></div>
     <select id="models" aria-label="选择电路"></select></div>
-    <div id="board"><p id="spec"></p><div id="wiring"></div><output id="signal" aria-live="polite"></output>
+    <div id="board"><div id="spec"></div><div id="wiring"></div><output id="signal" aria-live="polite"></output>
       <div id="simButtons"></div><div id="history"></div>
-      <small>点击输入改变信号，观察输出。带 ′ 的控制端通常在 0 时生效。图示为功能模型，省略供电、实际脚号和传播延迟。时钟按钮每次产生一个指定有效沿。</small>
+      <small>Change the input levels and observe the outputs. Clock advances by one active edge. The model omits supply pins and propagation delays.<br>点击输入改变信号，观察输出。带 ′ 的控制端通常在 0 时生效。图示为功能模型，省略供电、实际脚号和传播延迟。时钟按钮每次产生一个指定有效沿。</small>
     </div>
   </dialog>
   <dialog id="lexicon" aria-labelledby="dictTitle">
@@ -380,7 +393,7 @@ SOFTWARE.
           </button>
           <button id="nextBtn" type="button"
             class="px-4 py-1.5 rounded-md text-xs font-semibold bg-[var(--primary)] text-[var(--primary-foreground)] hover:opacity-90 cursor-pointer">
-            下一题 →
+            Next →
           </button>
         </div>
       </main>
@@ -400,6 +413,398 @@ SOFTWARE.
   </div>
 
   <script>
+    const englishLessons = {
+  "1.1": [
+    "An analog voltage can vary continuously. A digital circuit divides the voltage range into regions and assigns the symbols 0 and 1 to valid low and high levels. A pattern is an ordered list of these symbols.",
+    "List the two-bit patterns in order. Start with 0 and append either bit to get 00 and 01. Repeat with 1 to get 10 and 11. This gives 2 × 2 = 4 patterns.",
+    "There are two choices at each of three positions. Multiplying gives 2 × 2 × 2 = 8, including 000."
+  ],
+  "1.2": [
+    "A rising edge is a transition from low to high. A falling edge is the reverse. One cycle contains a high interval and a low interval. Frequency f counts cycles per second, so f = 1/T with period T in seconds.",
+    "A signal stays high for 3 ms and low for 7 ms. Its period is 10 ms = 0.010 s. Thus f = 100 Hz and its duty cycle is (3/10) × 100% = 30%.",
+    "The 8 ms already includes the high interval. Divide 2 by 8 and multiply by 100 to obtain 25%."
+  ],
+  "2.1": [
+    "The binary point separates whole units from fractions. Start with weight 1 just to its left. Successive weights to the right are 1/2, 1/4 and 1/8. Count a weight only where the digit is 1.",
+    "For 101.01₂ the five weights are 4, 2, 1, 1/2 and 1/4. The selected weights add up to 4 + 1 + 0.25 = 5.25.",
+    "Both integer bits are set and the fractional bit adds a half. The value is 2 + 1 + 0.5 = 3.5."
+  ],
+  "2.2": [
+    "Dividing a whole number by two reveals the rightmost bit as the remainder. For a fraction, multiplying by two moves the next bit across the point. Record the integer part and keep only the remaining fraction.",
+    "For 6.75, successive divisions of 6 yield remainders 0, 1, 1. Reverse them to get 110. Doubling 0.75 gives 1.5, then doubling 0.5 gives 1.0. Append .11 to obtain 110.11₂.",
+    "The integer 5 is 4 + 1, giving 101. The fraction 0.25 needs the second place after the point, so append .01."
+  ],
+  "2.3": [
+    "A word is a fixed-length group of bits. The two’s complement operation gives the additive inverse within that length. Inverting means exchanging every 0 with 1. Discard any carry beyond the left end.",
+    "Negate 0011 in four bits. Inversion gives 1100. Adding 1 gives 1101. Check by adding 0011 and 1101. The four retained bits are 0000.",
+    "Invert 0100 to obtain 1011. Add 0001 to obtain 1100."
+  ],
+  "2.4": [
+    "In an n-bit signed word the leftmost bit contributes −2ⁿ⁻¹ and all other weights stay positive. Signed overflow occurs when two numbers of the same sign add to a result of the opposite sign.",
+    "The four-bit range is −8 to +7. Adding 0111 and 0001 gives 1000, which means −8. The true sum +8 is outside this range, so overflow occurred.",
+    "The leftmost 1 contributes −8 and the rightmost 1 contributes +1. The total is −7."
+  ],
+  "2.5": [
+    "Hexadecimal is base sixteen. The symbols A through F stand for decimal 10 through 15. Within each group of four bits, use weights 8, 4, 2 and 1.",
+    "Convert 1111 0010₂. The first group is 8 + 4 + 2 + 1 = 15, written F. The second is 2. The result is F2₁₆.",
+    "1010 is 8 + 2 = 10, or A. The group 1100 is 8 + 4 = 12, or C. Keep the original order."
+  ],
+  "2.6": [
+    "Octal uses digits 0 through 7. Three binary digits cover exactly that range because their weights are 4, 2 and 1. Group the integer part from right to left.",
+    "For 10111₂, pad the left end to give 010 111. The first group is 2 and the second is 7. Thus 10111₂ = 27₈.",
+    "Pad to 011 011. Each group has value 2 + 1 = 3, giving 33₈."
+  ],
+  "2.7": [
+    "In 8421 BCD, each block represents a single decimal digit with weights 8, 4, 2, 1. Only 0000 through 1001 are valid. The six unused patterns explain the correction by six in addition.",
+    "For decimal 8 + 4 the binary sum is 1100, an invalid digit. Add 0110 to obtain 1 0010. Write the carry as a separate digit to get 0001 0010, decimal 12 in BCD.",
+    "Split 23 into the digits 2 and 3. Their four-bit codes are 0010 and 0011. Join the blocks without dropping leading zeros."
+  ],
+  "2.8": [
+    "Adjacent entries in the reflected Gray sequence differ in exactly one bit. XOR means exclusive OR. It returns 1 when its two input bits differ and 0 when they agree.",
+    "Convert 1011. Keep the first 1. Compare the adjacent pairs 10, 01 and 11 to get 1, 1 and 0. The Gray word is 1110.",
+    "Copy 1. The pairs 11, 10 and 00 give 0, 1 and 0 respectively. The result is 1010."
+  ],
+  "2.9": [
+    "A standard QR symbol is a square grid of small cells called modules. Large nested squares locate the grid. Alternating timing patterns establish module spacing. A mask is a known pattern of bit changes applied to the data area.",
+    "Identify the upper-left, upper-right and lower-left markers. The remaining corner determines the orientation. Read the format information to identify the mask before decoding the data.",
+    "Count only the three large corner markers. Smaller alignment patterns have a different function."
+  ],
+  "3.1": [
+    "A logic gate maps input bits to an output bit. For NOT, the symbol A′ is read as “A complement.” A small circle on a gate output also denotes inversion.",
+    "Read input 0011 from left to right. Replace each 0 with 1 and each 1 with 0. The result is 1100 at the corresponding time positions.",
+    "Invert the three samples individually. The first and last become 0 and the middle becomes 1."
+  ],
+  "3.2": [
+    "The product AB means A AND B. A zero on any input forces the output to zero. This makes zero the controlling value for AND.",
+    "For A = 1 and B = 0, AB = 0. Change B to 1 while keeping A high. The output becomes 1.",
+    "In 110 the third input is low. The product 1 · 1 · 0 is 0."
+  ],
+  "3.3": [
+    "The plus sign in a Boolean expression denotes OR. It asks whether any input is high. A truth table lists the output for each possible input pattern.",
+    "For 00, 01, 10 and 11, the OR outputs are 0, 1, 1 and 1. Only the first row lacks a high input.",
+    "Both inputs are high, so the OR condition is satisfied. A Boolean output is a single bit and equals 1."
+  ],
+  "3.4": [
+    "NAND means NOT AND. Write the output as (AB)′. The parentheses show that the complement applies to the entire product.",
+    "For A = 0 and B = 1, AND gives 0, then inversion gives 1. For A = B = 1 the intermediate value is 1 and the final output is 0.",
+    "The AND column in the stated row order is 0001. Complement that entire column to get 1110."
+  ],
+  "3.5": [
+    "NOR means NOT OR. The expression (A + B)′ tests whether neither input is high. Evaluate the sum inside the parentheses first.",
+    "With inputs 10 the OR result is 1, so NOR gives 0. With 00, OR gives 0 and NOR gives 1.",
+    "The OR column is 0111. Invert each row in place to obtain 1000."
+  ],
+  "3.6": [
+    "The symbol ⊕ denotes XOR. For two inputs, XOR detects a difference and its complement XNOR detects equality. Parity tells whether the number of ones is even or odd.",
+    "For 1011, evaluate from the left. First 1 ⊕ 0 = 1, then 1 ⊕ 1 = 0, then 0 ⊕ 1 = 1. The word has three ones.",
+    "The first pair cancels because 1 ⊕ 1 = 0. The remaining operation is 0 ⊕ 1 = 1."
+  ],
+  "4.1": [
+    "A letter stands for a signal that can be 0 or 1. A prime complements the symbol immediately before it. Writing two letters together means AND, and a plus sign means OR.",
+    "Evaluate AB′ + C for 100. First B′ = 1. Then AB′ = 1 · 1 = 1. Finally 1 + 0 = 1.",
+    "For 110, A′ = 0. Multiply by B to obtain 0 and OR with C = 0. The result is 0."
+  ],
+  "4.2": [
+    "A product such as AB requires both conditions. Whenever AB is 1, A must already be 1. Adding the product to A by OR therefore leaves A unchanged.",
+    "Factor A from A + AC. This gives A(1 + C). Since 1 OR C always equals 1, the expression reduces to A.",
+    "Factor B to obtain B(1 + A). The sum in parentheses is always 1, leaving B."
+  ],
+  "4.3": [
+    "A complement over a group negates the entire condition. A product fails if at least one factor is zero. A sum fails only when every term is zero. These observations give both De Morgan rules.",
+    "For (A′B)′, change the product to a sum and complement both factors. The double complement (A′)′ becomes A, giving A + B′.",
+    "Change OR to AND. Complement A to A′ and B′ to B. The product is A′B."
+  ],
+  "4.4": [
+    "A wire carries the output of one gate to the input of the next. Give each internal wire a name. Evaluate a gate only when all its inputs are known.",
+    "Let X = A + B and Y = XC′. For ABC = 101, X = 1 and C′ = 0. The final AND gives Y = 0.",
+    "For 010 the product AB is 0, hence X = 1. OR with C = 0 leaves F = 1."
+  ],
+  "4.5": [
+    "Two products can merge if they have the same factors except for one variable appearing in opposite forms. That variable covers both cases and can be removed.",
+    "In AC + AC′ the shared factor is A. Factoring gives A(C + C′) = A · 1 = A.",
+    "Both products contain B. Factoring gives B(A + A′) = B."
+  ],
+  "4.6": [
+    "A literal is a variable or its complement. A canonical product contains every variable once. The notation Σm lists the row numbers where the function is 1.",
+    "For AB′C to equal 1, A must be 1, B must be 0 and C must be 1. The row is 101₂ = 5, so the product is m₅.",
+    "A′BC requires ABC = 011. The binary index is 0 × 4 + 1 × 2 + 1 = 3."
+  ],
+  "4.7": [
+    "The notation ΠM lists the rows where the function is 0. Each factor is an OR of literals. A single zero factor makes the entire product zero.",
+    "To make A′ + B + C′ zero, set A = 1, B = 0 and C = 1. This is row 101₂ = 5, giving maxterm M₅.",
+    "A and C must both be 0. For B′ to be 0, B must be 1. The row 010 has index 2."
+  ],
+  "4.8": [
+    "A Karnaugh map places truth-table rows in a grid. The sequence 00, 01, 11, 10 makes neighboring labels differ in one bit. Opposite edges are neighbors as well.",
+    "At row AB = 10 and column CD = 11, join the labels to obtain 1011. Its index is 8 + 2 + 1 = 11.",
+    "Join 11 and 01 in ABCD order. The resulting 1101 has value 8 + 4 + 1 = 13."
+  ],
+  "4.9": [
+    "For a sum of products, cover every 1 and avoid every required 0. Within each group keep fixed ones as plain variables and fixed zeros as complemented variables. Diagonal cells are never adjacent.",
+    "Rows 2 and 3 are 010 and 011. Only C changes. The common conditions are A = 0 and B = 1, giving A′B.",
+    "Rows 100, 101, 110 and 111 cover all choices of B and C. Only A stays high, so the function equals A."
+  ],
+  "4.10": [
+    "For a product of sums, group the zero cells. Write a sum that becomes zero throughout each group. This requires a plain variable for each fixed zero and a complemented variable for each fixed one.",
+    "Rows 6 and 7 are 110 and 111. Both require A = B = 1. The sum A′ + B′ vanishes there regardless of C.",
+    "Rows 000 through 011 have A = 0 and cover all B,C values. The single factor A vanishes exactly on those rows."
+  ],
+  "5.1": [
+    "To identify an unknown circuit, form a column for each internal signal. Combine the columns using the final gate and compare the resulting pattern with familiar truth tables.",
+    "For AB + A′B′, the first product selects 11 and the second selects 00. The output is high on equal inputs, which is XNOR.",
+    "A′B and AB′ select 01 and 10. Their OR is 0110. NOR complements this to 1001."
+  ],
+  "6.1": [
+    "A half adder adds two bits. A full adder also accepts the carry from the preceding column. The equation A + B + Cin = 2Cout + S uses ordinary arithmetic. S is the sum bit.",
+    "With A = B = Cin = 1, the total is 3. Write 3 as 2 × 1 + 1. Both Cout and S are 1, giving the pair 11.",
+    "The total is 2. Write it as 2 × 1 + 0, so the carry is 1 and the sum is 0."
+  ],
+  "6.2": [
+    "Align the binary points and begin at the right. At each column record the low bit of the total and pass its high bit to the next column. In a ripple adder this transfer takes time.",
+    "Add 011 and 001. The units give 10₂, so write 0 and carry 1. The next column also gives 10₂. The left column receives 1, giving 100₂.",
+    "From the right the column totals are 1, 1 and 2. The last produces a zero and a final carry, giving 1011."
+  ],
+  "6.3": [
+    "Let Gᵢ = AᵢBᵢ and Pᵢ = Aᵢ ⊕ Bᵢ. The outgoing carry is Cᵢ₊₁ = Gᵢ + PᵢCᵢ. Substitution expresses later carries directly in terms of the original inputs.",
+    "Expand C₂ = G₁ + P₁C₁. Replacing C₁ gives G₁ + P₁G₀ + P₁P₀C₀. The middle term means stage 0 generates a carry that stage 1 passes on.",
+    "G₀ = 1 guarantees C₁ = 1 regardless of P₀. Then C₂ = 0 + 1 · 1 = 1."
+  ],
+  "6.4": [
+    "A magnitude comparator reports greater than, equal to and less than on separate outputs. For valid unsigned inputs exactly one of those relations is true. Compare bits of equal weight.",
+    "Compare 1000 and 0111. The first bit already gives 1 against 0. Its weight 8 exceeds the remaining weights combined, so the first number is greater.",
+    "The first difference is at the weight 2, where A has 0 and B has 1. Only the less-than output is high, giving 001."
+  ],
+  "6.5": [
+    "A decoder converts an n-bit address into one selected line among 2ⁿ lines. An enable input determines whether selection is allowed. Active low means the asserted level is 0.",
+    "For an enabled active-high decoder at address 01, select line 1. In descending order Y₃ Y₂ Y₁ Y₀ the levels are 0010.",
+    "Address 10 is decimal 2. Set Y₂ low and the other three lines high. Reading from Y₃ to Y₀ gives 1011."
+  ],
+  "6.6": [
+    "An encoder produces a binary index from a set of request lines. A priority rule resolves simultaneous requests. Check separately which input level means “request” and which output level means “one.”",
+    "If lines 2 and 6 request service and the largest index wins, encode 6 as 110. For three active-low output lines, invert these three bits to get 001.",
+    "Line 5 outranks line 3. The binary value of 5 is 101. Active-high outputs preserve that pattern."
+  ],
+  "6.7": [
+    "Segments a through g are individually controlled light-emitting bars. In a common-anode display their positive terminals share a supply. Pulling a control line low allows current through the corresponding segment.",
+    "Digit 1 uses segments b and c. In abcdefg order, set b and c to 0 and all other lines to 1. The active-low pattern is 1001111.",
+    "Digit 8 uses every bar. Each of the seven lines must be low, giving 0000000."
+  ],
+  "6.8": [
+    "A multiplexer, abbreviated MUX, passes one of several data inputs to a single output. With two select bits AB, the channel number is 2A + B. For functions of three variables, each channel may depend on C.",
+    "Suppose channel AB = 10 covers rows 100 and 101. If only row 101 is listed in Σm, the two output values are 0 and 1 as C changes. Connect this channel to C.",
+    "Join AB = 01 and C = 0 to obtain 010, row 2. The list includes 2, so the output is 1."
+  ],
+  "6.9": [
+    "A demultiplexer, or DEMUX, has one data input and several outputs. The address chooses which output follows the input. In an active-high design all unselected lines stay at zero.",
+    "With address 11 and data D = 1, only line 3 is high. The output word is 1000. If D changes to zero, all four outputs become zero.",
+    "Address 01 selects line 1. Copy D = 1 to Y₁, giving 0010 in descending order."
+  ],
+  "6.10": [
+    "A parity bit is an extra bit chosen to make the total count of ones even or odd. For even parity the XOR of the complete transmitted word should be zero. Two flipped bits can escape detection.",
+    "Data 1011 contains three ones. Append 1 to bring the count to four. The receiver gets 10111 and finds an even total.",
+    "1100 already contains two ones. Appending 0 preserves the even count."
+  ],
+  "7.1": [
+    "A latch stores one bit called Q. The enable input E controls when data D can change the stored bit. During the transparent interval Q follows D. In the hold interval Q keeps its last value.",
+    "Start at Q = 0. With E = 1 and D = 1 the output rises. Set E = 0 before changing D to 0. The stored output remains 1.",
+    "The first pair loads 1. Both remaining pairs have E = 0, so they preserve 1. Record 111."
+  ],
+  "7.2": [
+    "An active edge is the specific clock transition at which a flip-flop updates. For a JK flip-flop, inputs 00 hold, 01 clear, 10 set and 11 toggle. Toggle means replace Q with its complement.",
+    "Start with Q = 0 and apply JK = 10, 00, 11 on three active edges. Set gives 1, hold keeps 1 and toggle gives 0. Record 110.",
+    "Starting from 1, each edge reverses the stored bit. After the edges the outputs are 0, 1 and 0. Exclude the initial value."
+  ],
+  "7.3": [
+    "A flip-flop needs its input to remain stable within a small window around the sampling edge. A nanosecond (ns) is one billionth of a second. Violating the window makes the sampled result unreliable.",
+    "An edge at 12 ns with 3 ns setup and 2 ns hold requires stable data from 12 − 3 = 9 ns through 12 + 2 = 14 ns.",
+    "Setup precedes the edge. Subtract 4 ns from 25 ns to obtain the latest allowed time, 21 ns."
+  ],
+  "7.4": [
+    "Frequency is the number of complete cycles per second. A transition from 0 to 1 is only half of a full toggle cycle. Each divide-by-two stage therefore doubles the period.",
+    "A 400 Hz signal drives two stages. The first gives 200 Hz and the second 100 Hz. The total division factor is 2² = 4.",
+    "Convert 1 kHz to 1000 Hz. Divide by 2³ = 8 to obtain 125 Hz."
+  ],
+  "7.5": [
+    "A one-shot produces a pulse of fixed duration after a trigger. In the retriggerable type an accepted trigger starts a fresh interval even while the output is high. Compare each arrival time with the current end time.",
+    "A 5 ms pulse starts at 2 ms and would end at 7 ms. A new trigger at 6 ms moves the end to 11 ms. The output remains high throughout.",
+    "The predicted end moves from 5 to 7 to 10 ms. Each new trigger arrives before the preceding interval expires."
+  ],
+  "7.6": [
+    "An astable timer repeatedly switches between high and low. In the standard 555 circuit RA and RB are resistances and C is capacitance. The high and low times are approximately 0.693(RA + RB)C and 0.693RB C.",
+    "Divide the high time by the total time. The common factor 0.693C cancels, leaving (RA + RB)/(RA + 2RB). If RA = RB the fraction is 2/3.",
+    "Set RA = 2RB. The high fraction becomes 3RB/(4RB) = 0.75, or 75%."
+  ],
+  "8.1": [
+    "A register is a group of flip-flops storing a word. For a right shift, discard the last bit, move the other bits one position right and insert the incoming bit at the left. Use the old word for every assignment.",
+    "Shift 1010 right with input 1. Keep the old first three bits 101 and place 1 in front. The new word is 1101.",
+    "Starting with 0111, insert 1 to obtain 1011. Insert 0 on the next edge to obtain 0101."
+  ],
+  "8.2": [
+    "Serial-in parallel-out (SIPO) means bits enter one at a time while all stored bits can be read together. Parallel-in serial-out (PISO) loads a complete word and presents the bits in sequence.",
+    "Mark each old bit with x. In a three-stage SIPO register receiving 1, 0, 1 from the left, the states are 1xx, 01x and 101. No old bits remain after three clocks.",
+    "Each shift replaces one old bit. Four old bits require four shifts even though all outputs are visible at once."
+  ],
+  "8.3": [
+    "A bidirectional register has control lines that select hold, shift right, shift left or parallel load. Determine the selected operation before deciding which end receives new data.",
+    "For state 0110 with incoming 0, a left shift yields 1100. A right shift with the same incoming bit yields 0011. The direction changes which old bit is lost.",
+    "Discard the leading 1 from 1010. Keep 010 and append 1 at the right to get 0101."
+  ],
+  "8.4": [
+    "Feedback connects the final stage back to the first. A ring counter recirculates a bit directly. In a Johnson counter inversion makes ones enter until the register is full, then zeros enter until it is empty.",
+    "For three stages starting at 000, the cycle is 000 → 100 → 110 → 111 → 011 → 001 → 000. Count the starting state only once.",
+    "Five shifts fill the register and five empty it. There are 2 × 5 = 10 distinct states in this cycle."
+  ],
+  "9.1": [
+    "A state summarizes the past information needed for the next decision. A transition is a change of state. An overlapping detector may use the last bit of one match as the first bit of the next.",
+    "For a detector of 11, remember whether the previous input was 1. On input 011 the stored previous bits are 0, 0 and 1. Only the final input completes a pair, giving 001.",
+    "The first 1 starts a possible pair. Both the second and third ones complete pairs. The final 0 ends the run, giving 0110."
+  ],
+  "9.2": [
+    "In an asynchronous counter the output of one stage clocks the next. The time between an input edge and a settled output is the propagation delay. Temporary intermediate values may appear during a change.",
+    "If three successive delays are 4, 6 and 5 ns, the last stage may settle only after 4 + 6 + 5 = 15 ns. Read the word after it settles.",
+    "A transition that ripples through all four stages takes up to 4 × 8 ns = 32 ns."
+  ],
+  "9.3": [
+    "In a synchronous counter each flip-flop samples on the same edge. The next state of every bit is determined from the old state. The least significant bit toggles on every enabled count.",
+    "For 0111, the three low bits are all 1. Each resets to 0 and the next higher bit rises. The new word is 1000.",
+    "The last two bits are 11, so both fall and the next bit rises. The leading bit stays high, giving 1100."
+  ],
+  "9.4": [
+    "A modulus is the number of states in a repeating count. An up/down counter uses a direction input to choose addition or subtraction. A decade counter has ten states numbered 0 through 9.",
+    "Counting upward three steps from 8 gives 9, 0, 1. The final value is the remainder when 8 + 3 is divided by 10.",
+    "Count down one edge at a time. The sequence after the edges is 1, 0, 9, 8, 7."
+  ],
+  "9.5": [
+    "With n flip-flops there are 2ⁿ possible patterns. Choose the smallest n large enough for the sequence. Make a present-state and next-state table, then specify how any unused patterns return to the sequence.",
+    "For a modulo-5 counter, two bits allow only four states. Three bits allow eight. Use 000 through 100 and route 101, 110 and 111 back to 000.",
+    "Two bits give four states, fewer than six. Three bits give eight and are sufficient."
+  ],
+  "9.6": [
+    "Cascading means connecting stages so that one complete cycle of the first advances the second once. The final cycle rate equals the input frequency divided by the product of the moduli.",
+    "For a 600 Hz input, a modulo-3 stage completes 200 cycles per second. A following modulo-5 stage completes 200/5 = 40 cycles per second.",
+    "Divide 1200 by 10 to get 120. Divide by 6 again to get 20 complete cycles per second."
+  ],
+  "9.7": [
+    "Decoding a count means testing whether the stored bits equal a specified pattern. A synchronous clear waits for a clock edge. An asynchronous clear acts as soon as its input is asserted.",
+    "To count 0 through 4 with synchronous clear, detect 100₂ while 4 is displayed. The next edge returns the state to 000, completing five states.",
+    "The last valid state in the sequence 0 through 9 is 9. Request clear there so the next edge produces 0."
+  ],
+  "9.8": [
+    "A gate interval is the time during which a counter accepts pulses. Frequency estimates count events per second. Express the interval in seconds and divide the count by that time.",
+    "A gate open for 50 ms records 15 pulses. Convert 50 ms to 0.050 s. The measured rate is 15/0.050 = 300 Hz.",
+    "A quarter of a second contains 60 pulses, so one second at the same rate contains 4 × 60 = 240 pulses."
+  ],
+  "12.1": [
+    "Sampling chooses when to read a voltage. Quantization assigns the reading to a voltage interval, or bin. An analog-to-digital converter (ADC) labels each bin with a binary code.",
+    "A three-bit ADC spanning 0 to 4 V has eight bins. Each is 4/8 = 0.5 V wide. With bins numbered from zero, 1.2 V lies in bin 2, code 010.",
+    "There are 2⁴ = 16 equal bins in the 8 V span. The width is 8/16 = 0.5 V."
+  ],
+  "12.2": [
+    "A comparator tells whether an input exceeds a reference voltage. Each internal boundary between two adjacent bins needs one comparator in a flash ADC. A successive approximation register (SAR) instead tests candidate codes from the highest bit down.",
+    "For a two-bit flash ADC with range 0 to 4 V, the four bins are separated at 1, 2 and 3 V. The two endpoints do not need comparators.",
+    "Sixteen bins share fifteen internal boundaries. The count is 2⁴ − 1 = 15."
+  ]
+};
+    const answerNotes = {
+  "majority5": "A three-input majority gate accepts two or three ones. An exactly-two detector rejects three ones. Input 111 is the only row where their outputs differ.",
+  "a25": "Convert milliseconds to seconds before taking the reciprocal. With T = 0.010 s, f = 1/T = 100 Hz. The high fraction is 2/10 = 0.20, or 20%.",
+  "a26": "The transition is measured between specified thresholds. Mark 10% and 90% of the total voltage swing above the low level. Subtract the earlier crossing time from the later one.",
+  "a1": "Keep all four positions. Invert 1111 to get 0000, then add 1 to obtain 0001. Adding the original word back gives zero in the low four bits.",
+  "a2": "The sign bit has weight −128. Add the remaining nonzero weights 16, 2 and 1. The signed value is −128 + 19 = −109.",
+  "a3": "Opposite signs place the sum between the two original values. With equal signs the sum may exceed the signed range. Overflow has occurred if the result then has the opposite sign.",
+  "a4": "A decimal digit ends at 9, but a four-bit block wraps at 16. The gap is six. Add 0110 when the sum exceeds 9 or the block produces a carry, even if the remaining low bits look valid.",
+  "a5": "Keep the leading 1. Compare successive pairs of the original bits 10, 01, 11, 10 and 01. Their XOR results are 1, 1, 0, 1 and 1. The complete word is 111011.",
+  "a27": "Tie the inputs of a NAND together to obtain NOT. Invert NAND to obtain AND, then use De Morgan’s law for OR. The same construction with NOR interchanges AND and OR.",
+  "a28": "Evaluate the four input pairs in order 00, 01, 10, 11. XOR gives 0110. Complementing that column gives the XNOR pattern 1001.",
+  "a6": "Distribute OR over AND. A + A′B = (A + A′)(A + B). The first factor equals 1, leaving A + B.",
+  "a7": "The first and last Gray labels differ by one bit. This holds on both axes, so the four corners form a rectangle across the edges. Their cell values must still permit the group.",
+  "a8": "Each literal in a maxterm must vanish on the specified row. At 010, A and C are already zero. Complement B to make its literal zero as well, giving A + B′ + C.",
+  "a9": "An X permits either output. Use it when a larger group removes a variable. Since no required output is imposed there, a group covering only X cells adds unnecessary logic.",
+  "a10": "The first half adder gives A ⊕ B and AB. The second adds Cin to the first sum. OR the two carries to obtain Cout = AB + Cin(A ⊕ B).",
+  "a11": "The stated textbook convention uses Cp = A + B. If both bits are high, Cg = AB already forces the carry. This is why using XOR for propagation in another convention yields the same final carry.",
+  "a13": "All six outer segments of 8 also appear in 0. Only the centre bar disappears. Its label is g, so check that segment and its drive line.",
+  "a12": "Treat ABC as a binary row address. For the noninverted output set each data input to the corresponding truth-table value. The active-low enable must be asserted by setting it to zero.",
+  "a29": "Trace the direction of the data. A multiplexer chooses one source for a common output. A demultiplexer chooses one destination for a common input. Both use n address lines for 2ⁿ channels.",
+  "a14": "Change D twice while the enable is high. A transparent D latch can follow both changes. An edge-triggered D flip-flop samples only at its specified transition with asynchronous controls inactive.",
+  "a15": "A prime marks an active-low control. Preset alone at zero forces Q high. Clear alone at zero forces Q low. These controls act without an edge. Avoid asserting both together.",
+  "a16": "Locate the active edge first. Setup time extends backwards from that edge. Hold time extends forwards. The input must be stable throughout both intervals.",
+  "a30": "Use the coefficient for the named device and timing circuit. The course approximation for the 74LS122 is 0.7RC. The 555 monostable reaches two thirds of the supply after RC ln 3, approximately 1.1RC.",
+  "a17": "Charging uses both resistors while discharge uses only R2. With positive R1 the high interval is longer than the low interval. Its share of the sum must exceed one half.",
+  "a18": "The 164 gates A and B through AND before shifting into its first stage. On the 165 in shift mode a high clock-inhibit input blocks normal clock pulses, so no data advances on those pulses.",
+  "a31": "Read S1 before S0. Codes 00 and 11 select hold and parallel load. The two middle codes 01 and 10 move data right and left respectively on the rising edge.",
+  "a19": "A single circulating one visits n positions in a ring. With inverted feedback, a Johnson register starting at zero takes n shifts to fill and n more to empty. These are the intended cycles.",
+  "a21": "Hold the state fixed and change the input. A Moore output cannot change until the state changes. A Mealy output can respond directly because its output equation also includes the input.",
+  "a20": "In the worst transition all n stages switch successively. Allow n times the propagation delay before the next pulse. Taking the reciprocal gives the idealized upper frequency limit.",
+  "a32": "The 93 has ripple stages. The 163 uses a shared clock and synchronous clear and load. The 190 counts decimal digits in either direction, so its normal sequence has ten states.",
+  "a22": "Sampling repeats the signal spectrum at intervals of the sampling frequency. Keep neighbouring copies separated by choosing a rate above twice the highest frequency for the baseband signal.",
+  "a23": "Each internal threshold separates two adjacent codes. There is one fewer threshold than codes. For three bits, 2³ = 8 codes need 7 comparators.",
+  "a24": "Flash compares all thresholds in parallel. SAR tests one bit per decision, starting with the most significant. Dual-slope conversion integrates over time, improving rejection of periodic noise at the cost of speed.",
+  "a33": "Double 0.375 to get 0.75 and record 0. Double again to obtain 1.5 and record 1. Doubling the remaining 0.5 yields 1.0. Read the digits forward as 0.011₂.",
+  "a34": "The leading one indicates a negative number. Invert 10010011 and add one to get 01101101. Its magnitude is 64 + 32 + 8 + 4 + 1 = 109, so the answer is −109.",
+  "a35": "The units give 9 + 8 = 17, requiring a correction and a carry. The tens give 2 + 3 + 1 = 6. Encode 6 and 7 separately as 0110 0111.",
+  "a36": "Count the set bits in 110101. Four are already high, so the parity bit must be 0 to keep the total even.",
+  "a37": "The rows are 001, 011, 101 and 111. They cover every pair AB while the last bit C stays high. The four-cell group reduces to C.",
+  "a38": "The arithmetic total is 2, or 10 in binary. The question requests the sum first. Since S = 0 and Cout = 1, write 01.",
+  "a39": "A PAL product row forms an AND of the connected literals. Select the direct A and C lines and the complemented B line. Connecting both polarities of B would force the term to zero.",
+  "a40": "Both leading bits are 1. At the next position A has 0 and B has 1, so A is smaller regardless of the remaining bits. Only the third output is high.",
+  "a41": "With reset inactive a D flip-flop copies D at each active edge. Read the samples in time order and write one output per edge, giving 110.",
+  "a42": "The high time is proportional to RA + RB = 3RB. The period is proportional to RA + 2RB = 4RB. Their ratio is 3/4 = 75%.",
+  "a43": "Start at 1. Input 11 toggles the output to 0, 00 holds it at 0 and 10 sets it to 1. The three samples are 001.",
+  "a44": "After the first edge the old Q6 appears at Q7. The next two edges present the old Q5 and Q4. Those original bits are 1, 1 and 0. The initial Q7 is excluded.",
+  "a45": "The legal counts run from 0 through 10. An asynchronous reset acts immediately, so decode the first excluded value 11, which is 1011 in binary.",
+  "a46": "Each D input equals its corresponding next-state bit. The next A is high only from state 00, giving A′B′. The next B is high only from state 10, giving AB′.",
+  "a47": "The word wraps at 256. Counting from preset P through 255 takes 256 − P edges to overflow. Set that difference to 100 and solve for P = 156.",
+  "a48": "Test the 4 V bit and keep it. Adding 2 V gives 6 V, which is still below 6.7 V. Adding 1 V would overshoot. The retained bits are 110.",
+  "c1": "Expand F5 to 1111 0101. Regroup from the right as 011 110 101, giving 365₈. For the subtraction, negate 00010011 to get 11101101. Add to 11100111 and retain the low eight bits 11010100.",
+  "c2": "The units 6 + 7 produce 13, so write 3 and carry 1. The tens 1 + 8 + 1 produce 10, so write 0 and carry 1. Encode the digits of 103 as 0001 0000 0011.",
+  "c3": "The factor A requires A = 1. Then A′ + C forces C = 1. The factor B + C′ now requires B = 1. This row satisfies all remaining factors, leaving ABC.",
+  "c4": "A′C selects rows 001 and 011. BC′ selects rows 010 and 110. Thus the high inputs are D1, D2, D3 and D6. Keep the active-low enable low.",
+  "c5": "Solve 0.60 = (R1 + 10)/(R1 + 20) in kΩ to get R1 = 5 kΩ. Then C ≈ 1.44/[5000 × 25000] F = 0.01152 μF.",
+  "c6": "With both J and K high each flip-flop divides its clock frequency by two. Since 8 = 2³, connect three stages in sequence, using each Q to clock the following stage.",
+  "c7": "Decode the first excluded count, 13 = 1101₂. Bits 3, 2 and 0 are high together for the first time there. NAND pulls the asynchronous clear low immediately.",
+  "c8": "The three counters form a 12-bit range of 4096 states. Skip 4096 − 3600 = 496 states. Since 496 = 1 × 256 + 15 × 16, the preset is 1F0 in hexadecimal.",
+  "c9": "When Q = 0, the next value equals J and K is irrelevant. When Q = 1, the next value equals K′ and J is irrelevant. In the requested order this gives 0X, 1X, X1 and X0.",
+  "c10": "Double the highest frequency to obtain the 30 kHz boundary and select a rate above it. Four bits give 16 bins, so a flash converter needs 15 internal thresholds.",
+  "c11": "Read the BCD groups as decimal 97. Since 97 = 64 + 32 + 1, the binary value is 1100001. Expand octal 654 to 110 101 100, then regroup as 0001 1010 1100 to obtain 1AC.",
+  "c12": "The signed weights give −128 + 64 + 2 = −62. The BCD groups represent 83 and 27. Their sum is 110, whose three digits encode as 0001 0001 0000.",
+  "c13": "In the first expression D′ cancels every term containing D inside the parentheses, leaving BCD · BC = BCD. In the second, (BCD)′ covers every row except 111, and BD covers that last row.",
+  "c14": "The first factor requires A = 0. The remaining restrictions are B + C′ and B′ + C. Together they require equal B and C. The surviving rows 000 and 011 give A′B′C′ + A′BC.",
+  "c15": "Assign one product to each AND row. Read complements literally. Row 1 selects A, B, C′. Row 2 selects A′, B, C′. Row 3 selects A, B′, C. The fixed OR combines the rows.",
+  "c16": "Solve 0.70 = (R1 + 3)/(R1 + 6) in kΩ. This gives R1 = 4 kΩ. Then C ≈ 1.44/[8000 × 10000] F = 0.018 μF.",
+  "c17": "Initially Q = 0 so Q′ passes the first high pulse to CLKB. The falling edge toggles Q after that pulse. CLKA passes the next pulse. Repeating assigns odd pulses to B and even pulses to A.",
+  "c18": "At edge 4 the bit is already in Q0. Seven further shifts would reach Q7 at edge 11. Edges 8 and 9 are blocked, delaying arrival to edge 13.",
+  "c19": "The initial output is the rightmost bit. Each right shift reveals the next bit to its left. Read the six rightmost positions from right to left to obtain 1, 1, 0, 0, 0, 1.",
+  "c20": "One full cycle takes 8 × 12 × 12 = 1152 input counts. In the separate reset question, asynchronous means the low clear input takes effect immediately, even between clock edges."
+};
+    const deviceNotes = {
+  "FA": "Set the two input bits and carry-in. Read the low bit as S and the high bit as Cout.",
+  "CMP": "Compare two unsigned words. Bit 1 has weight two. Only one comparison is true at a time.",
+  "DEC": "Set EN high and choose a two-bit address. The selected output goes low.",
+  "DEMUX": "Select a destination with S1 and S0. Change D and track the selected output.",
+  "151": "Set EN′ low. Read CBA as a channel index and change that data bit. Y follows the selected bit and Y′ is its complement.",
+  "147": "Set one or more inputs low. The largest active index wins. Read the inverted four-bit code.",
+  "47": "Use weights 8, 4, 2 and 1 for DCBA. A low output lights a segment. Only decimal digits 0 to 9 are displayed.",
+  "PAL": "X1, X2 and X3 enable the products AB, A′C and BC′. Y is the OR of the enabled products.",
+  "Latch": "Raise E to let Q follow D. Lower E to retain the last value even when D changes.",
+  "74": "A rising edge samples D. A low PRE′ sets Q immediately. A low CLR′ clears Q immediately. Keep at least one control high.",
+  "112": "A falling edge samples JK. Use 00 to hold, 01 to clear, 10 to set and 11 to toggle. Keep PRE′ and CLR′ high for normal operation.",
+  "T": "Raise T and clock twice to complete one output cycle. Lower T to hold the current value.",
+  "164": "Each rising edge loads A AND B into Q0 and moves the old Q0 to Q1. A low CLR′ immediately clears all bits.",
+  "165": "Lower LD′ to load D7 through D0. Raise LD′ and keep INH low to shift SER into Q0. Read Q7 before each shift.",
+  "194": "Read QA through QD. Use S1S0 = 00 to hold, 01 to shift right with SR, 10 to shift left with SL and 11 to load ABCD.",
+  "195": "Lower LD′ to load ABCD on the rising edge. Otherwise the register shifts toward QD and the new QA equals J·QA′ + K′·QA.",
+  "Ring": "Raise Run to circulate the last bit to the first position. Count the edges until the original pattern returns.",
+  "Johnson": "Raise Run to feed the complement of the last bit back into the first position.",
+  "93": "Each falling edge advances the four-bit count. Raise both reset inputs to clear immediately. The display shows settled values.",
+  "163": "On each rising edge check synchronous clear first, then load. Counting requires both enables high. RCO indicates terminal carry.",
+  "190": "Keep CTEN′ low to count. Set DOWN high to count backwards. The count wraps between zero and nine.",
+  "FSM": "Q stores the previous input. Read Y = Q AND X before the edge. The edge then stores X in Q.",
+  "122": "Trigger a four-millisecond pulse. Advance time in steps of one millisecond. A new trigger restarts the interval.",
+  "121": "Trigger a four-millisecond pulse. A new trigger during the pulse is ignored.",
+  "555": "Adjust the two resistances and the capacitance. Compare the high time with the complete period shown along the time axis.",
+  "ADC": "Sweep the input voltage from 0 to just below 8 V. Count the thresholds reached and read the count as a three-bit code."
+};
+
     function esc(s) {
       return String(s == null ? '' : s)
         .replace(/&/g, '&amp;')
@@ -2123,7 +2528,7 @@ SOFTWARE.
     let highlightSecIdx = null;
     let returnState = null;
     let selectedModId = 'all';
-    let showZh = true;
+    let showZh = false;
     let deck = [];
     let currentIndex = 0;
     let answers = {};
@@ -2144,7 +2549,7 @@ SOFTWARE.
         activeTutorialId,
         selectedModId,
         currentIndex,
-        showZh
+        englishFirst: true, showZh
       });
       try {
         localStorage.setItem(STORAGE_KEY, payload);
@@ -2204,7 +2609,7 @@ SOFTWARE.
         if (TUTORIAL_MODULES.some(m => m.id === d.activeTutorialId)) activeTutorialId = d.activeTutorialId;
         if (d.selectedModId === 'all' || TUTORIAL_MODULES.some(m => m.id === d.selectedModId)) selectedModId = d.selectedModId;
         if (typeof d.currentIndex === 'number') currentIndex = d.currentIndex;
-        if (typeof d.showZh === 'boolean') showZh = d.showZh;
+        if (d.englishFirst && typeof d.showZh === 'boolean') showZh = d.showZh;
         return !migratedFromV2;
       } catch (e) {
         return false;
@@ -2487,7 +2892,7 @@ SOFTWARE.
       el('tutorialNavBar').innerHTML=TUTORIAL_MODULES.map(m=>{
         const current=m.id===activeTutorialId;
         return `<button class="chapter ${current?'on':''}" data-chapter="${m.id}"><small>${m.id.slice(2).padStart(2,'0')}</small>${chapterNames[m.id]}<i>${readModules.has(m.id)?'✓':current?'−':'+'}</i></button>`+
-          (current?basics.filter(u=>u.chapter===m.id).map(u=>`<button class="subunit ${mastered.has(u.id)?'done':''} ${u.id===lessonId?'active':''}" data-unit="${u.id}">${esc(u.title)}</button>`).join(''):'');
+          (current?basics.filter(u=>u.chapter===m.id).map(u=>`<button class="subunit ${mastered.has(u.id)?'done':''} ${u.id===lessonId?'active':''}" data-unit="${u.id}">${u.id} ${esc(englishUnits[basics.indexOf(u)][0])}</button>`).join(''):'');
       }).join('');
     }
 
@@ -2498,80 +2903,80 @@ SOFTWARE.
       const id=lessonId, group=Number(id.split('.')[0]);
       const labels=(names,values=bits,editable=true)=>'<div class="bits">'+values.map((v,i)=>{
         const value=`<b>${names[i]}</b>${v}`;
-        return editable?`<button type="button" data-bit="${i}" aria-label="切换${names[i]}，当前 ${v}" aria-pressed="${!!v}">${value}</button>`:`<span class="${v?'high':''}">${value}</span>`;
+        return editable?`<button type="button" data-bit="${i}" aria-label="Toggle ${names[i]}, now ${v}" aria-pressed="${!!v}">${value}</button>`:`<span class="${v?'high':''}">${value}</span>`;
       }).join('')+'</div>';
       const action=(name,val)=>`<button data-action="${val}">${name}</button>`;
-      let title='',hint='点数字切换',content='',result='',controls='';
+      let title='',hint='Tap to toggle',content='',result='',controls='';
       const [a,b,c]=bits;
       if(id==='1.1'){
-        title='两位的全部写法';
-        content=labels(['左位','右位']);
+        title='Two-bit words';
+        content=labels(['Left','Right']);
         const selected=bits.join('');
         content+='<div class="switches">'+['00','01','10','11'].map(v=>`<button aria-pressed="${selected===v}" data-pair="${v}">${v}</button>`).join('')+'</div>';
-        result=`现在是 <strong>${selected}</strong>。只改右边一位就得到 ${a}${1-b}。左右顺序有区别，所以 01 和 10 要分开数。`;
+        result=`Current word: <strong>${selected}</strong>. Toggle just the right bit to get ${a}${1-b}. Order matters, so 01 and 10 count separately.`;
       } else if(id==='1.2'){
-        title='一个周期有多长';hint='每格 1 毫秒';
+        title='Period';hint='1 ms per division';
         const w=count*32;
-        content=`<svg viewBox="0 0 344 141" role="img" aria-label="周期八毫秒，高电平${count}毫秒"><g fill="#255449" font-size="12"><text x="0" y="44">高</text><text x="0" y="101">低</text><text x="295" y="132">时间</text>${Array.from({length:9},(_,i)=>`<path d="M${40+32*i} 28v80" stroke="#aacfc0" stroke-dasharray="3 3"/><text x="${36+32*i}" y="119">${i}</text>`).join('')}</g><rect x="40" y="40" width="${w}" height="57" fill="#ffc682" opacity=".55"/><path d="M20 97H40V40h${w}V97H296V40H328" stroke="#086452" stroke-width="3" fill="none"/><text x="40" y="20" fill="#994619" font-size="13">高电平持续 ${count} 毫秒</text></svg>`;
-        controls=action('缩短一格','less')+action('延长一格','more');
-        result=`周期始终为 8 毫秒。高电平占 <strong>${count} ÷ 8 ＝ ${count*12.5}%</strong>。每秒仍重复 1000 ÷ 8＝125 次。`;
+        content=`<svg viewBox="0 0 344 141" role="img" aria-label="Period 8 ms, high for ${count}ms"><g fill="#255449" font-size="12"><text x="0" y="44">H</text><text x="0" y="101">L</text><text x="295" y="132">Time</text>${Array.from({length:9},(_,i)=>`<path d="M${40+32*i} 28v80" stroke="#aacfc0" stroke-dasharray="3 3"/><text x="${36+32*i}" y="119">${i}</text>`).join('')}</g><rect x="40" y="40" width="${w}" height="57" fill="#ffc682" opacity=".55"/><path d="M20 97H40V40h${w}V97H296V40H328" stroke="#086452" stroke-width="3" fill="none"/><text x="40" y="20" fill="#994619" font-size="13">High time: ${count} ms</text></svg>`;
+        controls=action('−1 ms','less')+action('+1 ms','more');
+        result=`Period = 8 ms. Duty cycle = <strong>${count} ÷ 8 = ${count*12.5}%</strong>. Frequency stays at 1000/8 = 125 Hz.`;
       } else if(group===2){
-        title='各位置对应的值';
-        content=labels(['值 8','值 4','值 2','值 1']);
-        result=`只加写着 1 的位置，<strong>${bits.map((v,i)=>v*(8>>i)).join(' ＋ ')} ＝ ${parseInt(bits.join(''),2)}</strong>。最右边一位的值最小。`;
+        title='Bit weights';
+        content=labels(['8','4','2','1']);
+        result=`Add the weights of the set bits. <strong>${bits.map((v,i)=>v*(8>>i)).join(' + ')} = ${parseInt(bits.join(''),2)}</strong>. The rightmost bit has the smallest weight.`;
       } else if(['4.8','4.9','4.10'].includes(id)){
-        title='三变量卡诺图';hint='点任意格读编号';
+        title='Karnaugh map';hint='Select a cell';
         const pos=id==='4.10';
         const value=j=>pos?1-((j>>1)&1):j%2;
         const pattern=count.toString(2).padStart(3,'0');
-        content='<p>行看 A，列看 B 和 C。小字 m 后面是格号，大字是该格的输出。绿色标出'+(pos?'输出为 0 的组。':'输出为 1 的组。')+'</p><div class="kmap"><span>A / BC</span><span>00</span><span>01</span><span>11</span><span>10</span>'+
+        content='<p>A labels the rows and BC labels the columns. Each cell shows the minterm index and output. Green marks a group of '+(pos?'zeros.':'ones.')+'</p><div class="kmap"><span>A / BC</span><span>00</span><span>01</span><span>11</span><span>10</span>'+
           [0,1].map(r=>`<span>${r}</span>`+[0,1,3,2].map(col=>{
             const j=4*r+col;
             return `<button data-cell="${j}" class="${value(j)!==Number(pos)?'mark':''}" aria-pressed="${count===j}"><small>m${j}</small><b>${value(j)}</b></button>`;
           }).join('')).join('')+'</div>';
-        result=`行 ${pattern[0]} 接上列 ${pattern.slice(1)}，得到 ${pattern}。格号为 ${4*Number(pattern[0])}＋${2*Number(pattern[1])}＋${pattern[2]}＝<strong>${count}</strong>，该格输出 ${value(count)}。 ${pos?'绿色格的 B 都为 1，要让输出为 0，所以写 B′。':'绿色格中只有 C 总为 1，改变 A、B 也不影响结果，因此输出等于 C。'}`;
+        result=`Row ${pattern[0]} and column ${pattern.slice(1)} give ${pattern}. Index = ${4*Number(pattern[0])}+${2*Number(pattern[1])}+${pattern[2]}=<strong>${count}</strong>. Output = ${value(count)}.  ${pos?'B stays high in the zero group, giving B′.':'Only C stays high throughout the group, so F = C.'}`;
       } else if(group===3 || group===4 || group===5){
-        const options={'3.1':['非 A',1-a],'3.2':['A 与 B',a&b],'3.3':['A 或 B',a|b],'3.4':['与非',1-(a&b)],'3.5':['或非',1-(a|b)],'3.6':['异或',a^b]};
-        const [rule,out]=options[id]||['先把 A 取反，再和 B 做与',(1-a)&b];
-        title=rule;content=labels(['输入 A','输入 B']);
-        result=`输入 ${bits.join('、')}，输出 <strong>${out}</strong>。`+({
-          '3.1':'取与输入相反的值。','3.2':'必须两个都为 1。','3.3':'只要有一个 1 就成立。','3.4':`先做与得到 ${a&b}，然后翻转。`,'3.5':`先做或得到 ${a|b}，然后翻转。`,'3.6':a===b?'两位相同。':'两位不同。'
-        }[id]||`A′ 是 ${1-a}，所以 A′B＝${1-a}·${b}＝${out}。`);
+        const options={'3.1':['NOT A',1-a],'3.2':['A AND B',a&b],'3.3':['A OR B',a|b],'3.4':['NAND',1-(a&b)],'3.5':['NOR',1-(a|b)],'3.6':['XOR',a^b]};
+        const [rule,out]=options[id]||['A′ AND B',(1-a)&b];
+        title=rule;content=labels(['Input A','Input B']);
+        result=`Input ${bits.join(', ')} → Output <strong>${out}</strong>. `+({
+          '3.1':'Invert the input.','3.2':'Both inputs must be high.','3.3':'One high input is enough.','3.4':`AND gives ${a&b}. Invert this result.`,'3.5':`OR gives ${a|b}. Invert this result.`,'3.6':a===b?'Equal inputs.':'Unequal inputs.'
+        }[id]||`A′ = ${1-a}, so A′B=${1-a}·${b}=${out}. `);
       } else if(id==='6.8'){
-        title='八路选一路 · 74HC151';hint='点下方三位改变编号';
+        title='74HC151';hint='Select a channel';
         const n=4*a+2*b+c;
         const data=[0,1,1,0,1,0,0,1];
-        content=`<p>芯片是封装好的电路，引脚是它的接线点。图中 D₀ 到 D₇ 是八个数据输入。选线 C、B、A 分别值 4、2、1。这里已允许芯片工作，取不反相的输出 Y。</p>
-          <svg viewBox="0 0 320 204" role="img" aria-label="数据输入 D${n} 的值 ${data[n]} 送到 Y">
+        content=`<p>A chip contains a circuit. Its pins connect the signals. Use C, B and A with weights 4, 2 and 1 to select one of the eight data inputs. Y is the noninverted output.</p>
+          <svg viewBox="0 0 320 204" role="img" aria-label="Data input D${n} value ${data[n]} goes to Y">
           <rect x="97" y="6" width="120" height="190" fill="#fff" stroke="#83ac9d" rx="8"/>
           ${data.map((v,j)=>`<g fill="${j===n?'#a63b08':'#36574f'}" font-size="13" font-weight="${j===n?800:500}"><text x="6" y="${28+j*22}">D${j} = ${v}</text><path d="M56 ${24+j*22}H105" stroke="currentColor" stroke-width="1.5"/><circle cx="105" cy="${24+j*22}" r="3" /></g>`).join('')}
           <path d="M56 ${24+n*22}H111L192 101H255" stroke="#cf571f" stroke-width="3" fill="none"/><text x="265" y="106" font-size="15" fill="#a63b08">Y = ${data[n]}</text></svg>`;
         content+=labels(['C × 4','B × 2','A × 1']);
-        result=`编号是 ${a*4}＋${b*2}＋${c}＝${n}。顺着橙线找到 D${n}，读出 <strong>Y＝${data[n]}</strong>。编号本身不会直接送到输出。`;
+        result=`Index = ${a*4}+${b*2}+${c}=${n}. Follow the highlighted path to D${n} and read <strong>Y=${data[n]}</strong>. Y carries the selected bit.`;
       } else if(group===6){
-        title='一列最多加三个 1';content=labels(['输入 A','输入 B','送来进位']);
+        title='Full adder';content=labels(['Input A','Input B','Carry in']);
         const sum=a+b+c;
-        result=`${a}＋${b}＋${c}＝${sum}。按二进制写作 <strong>${sum.toString(2).padStart(2,'0')}</strong>，向左送 ${sum>>1}，本位留下 ${sum%2}。`;
+        result=`${a}+${b}+${c}=${sum}. In binary this is <strong>${sum.toString(2).padStart(2,'0')}</strong>. Carry out = ${sum>>1}, sum = ${sum%2}. `;
       } else if(group===7){
-        title='在上升沿记录一位';hint='先改输入，再按时钟';
-        content=labels(['输入 D'])+labels(['已存 Q'],[op],false);
-        controls=action('产生一次上升沿 ↑','tick');
-        result=`已发生 ${count} 次上升沿。此刻存的是 <strong>${op}</strong>。下一次沿到来时将写入 ${a}。`;
+        title='D flip-flop';hint='Set D, then clock';
+        content=labels(['Input D'])+labels(['Stored Q'],[op],false);
+        controls=action('Rising edge ↑','tick');
+        result=`Rising edges: ${count}. Stored Q = <strong>${op}</strong>. The next edge will store ${a}. `;
       } else if(group===8){
-        title='四位右移';hint='新位从左边进入';content=labels(['左端','第二位','第三位','右端'],bits,false);
-        controls=action('送入 0','zero')+action('送入 1','one')+action('重置','reset');
-        result=count?`第 ${count} 拍，原右端的 ${op} 移出，新的四位是 <strong>${bits.join('')}</strong>。`:'先写下初始值 1010。选一个新值，观察另外三位去了哪里。';
+        title='Right shift';hint='Enter from left';content=labels(['Left','2nd','3rd','Right'],bits,false);
+        controls=action('Shift in 0','zero')+action('Shift in 1','one')+action('Reset','reset');
+        result=count?`Step ${count}. Outgoing bit = ${op}. New word = <strong>${bits.join('')}</strong>. `:'Start at 1010. Choose the incoming bit and track the three retained bits.';
       } else if(group===9){
-        title='三位循环计数';hint='每次走一步';
+        title='3-bit counter';hint='One step';
         const arr=count.toString(2).padStart(3,'0').split('').map(Number);
-        content=labels(['值 4','值 2','值 1'],arr,false);
-        controls=action('减一','minus')+action('加一','plus')+action('归零','reset');
-        result=`当前为 <strong>${count}</strong>，加一到 ${(count+1)%8}，减一到 ${(count+7)%8}。三位只能写八种状态，7 再加一回到 0。`;
+        content=labels(['4','2','1'],arr,false);
+        controls=action('−1','minus')+action('+1','plus')+action('Reset','reset');
+        result=`Current count = <strong>${count}</strong>. Increment to ${(count+1)%8} or decrement to ${(count+7)%8}. Three bits give eight states. Counting up from 7 returns to 0.`;
       } else {
-        title='从电压读出三位数字';hint='量程 0 到 8 伏';
+        title='3-bit ADC';hint='Range 0 to 8 V';
         content='<div class="scale">'+Array.from({length:8},(_,i)=>`<span class="${count===i?'hit':''}">${i}</span>`).join('')+'</div>';
-        controls=action('降低 1 伏','minus')+action('升高 1 伏','plus');
-        result=`输入 ${count}.5 伏落在 ${count} 到 ${count+1} 伏之间。区间从 0 编号，第 ${count} 号写成三位就是 <strong>${count.toString(2).padStart(3,'0')}</strong>。`;
+        controls=action('−1 V','minus')+action('+1 V','plus');
+        result=`Input ${count}.5 V lies between ${count} and ${count+1} V. Counting from zero, bin ${count} has code <strong>${count.toString(2).padStart(3,'0')}</strong>. `;
       }
       stage.innerHTML=`<div class="sheet"><div class="row"><strong>${title}</strong><small>${hint}</small></div>${content}${controls?'<div class="switches">'+controls+'</div>':''}</div><output aria-live="polite">${result}</output>`;
       const limit=(name,flag)=>{const btn=stage.querySelector('[data-action="'+name+'"]');if(btn)btn.disabled=flag;};
@@ -2617,37 +3022,38 @@ SOFTWARE.
       const i=basics.indexOf(u), prev=basics[i-1], next=basics[i+1];
       const p=primers.get(lessonId);
       const [term,explainEn,promptEn]=englishUnits[i];
+      const [intro,example,solution]=englishLessons[u.id];
       const review=highlightSecIdx!==null;
       chapterRail();
       el('backToQuizBtn').classList.toggle('hidden',!returnState);
       el('tutorialContent').innerHTML=`
         <article class="lesson" data-basic="${u.id}">
-          <div class="row"><div class="titles"><span class="lessonId">${u.id}</span>${chapterNames[mod.id]}<span id="lessonStat">${mastered.has(u.id)?'✓ 已通过':''}</span></div>
+          <div class="row"><div class="titles"><span class="lessonId">${u.id}</span>${chapterNames[mod.id]}<span id="lessonStat">${mastered.has(u.id)?'✓ Passed':''}</span></div>
             <select id="basicJump" aria-label="课程目录"><option value="">目录 ${i+1}/58</option>
-            ${TUTORIAL_MODULES.map(m=>`<optgroup label="第 ${m.id.slice(2)} 章　${chapterNames[m.id]}">${basics.filter(v=>v.chapter===m.id).map(v=>`<option value="${v.id}">${mastered.has(v.id)?'✓ ':''}${esc(v.title)}</option>`).join('')}</optgroup>`).join('')}</select>
+            ${TUTORIAL_MODULES.map(m=>`<optgroup label="第 ${m.id.slice(2)} 章　${chapterNames[m.id]}">${basics.filter(v=>v.chapter===m.id).map(v=>`<option value="${v.id}">${mastered.has(v.id)?'✓ ':''}${v.id} ${esc(englishUnits[basics.indexOf(v)][0])}</option>`).join('')}</optgroup>`).join('')}</select>
           </div>
-          <h1>${esc(p.name)}</h1><strong class="eng" lang="en">${esc(term)}</strong>
-          <p class="lead">${esc(p.intro)}</p>
-          <p>${esc(p.reading)}</p>
-          <div class="enNote" lang="en">${esc(explainEn)}</div>
-          ${byLesson[u.id]?`<div class="devices"><button data-device="${byLesson[u.id]}" class="mild">打开电路 · ${byLesson[u.id]} ↗</button><button data-dict="芯片" class="textLink">查器件说明</button></div>`:''}
+          <h1 lang="en">${esc(term)}</h1>
+          <p class="lead" lang="en">${intro}</p>
+          <p class="principle" lang="en">${esc(explainEn)}</p>
+          <details class="support" ${showZh?'open':''}><summary>中文讲解 · ${esc(p.name)}</summary>
+            <p>${esc(p.intro)}</p><p>${esc(p.reading)}</p><p>${esc(u.concept)}</p>
+            <button type="button" class="textLink" data-dict="全部">查符号与术语 ↗</button>
+          </details>
+          ${byLesson[u.id]?`<div class="devices"><button data-device="${byLesson[u.id]}" class="mild">Open circuit · ${byLesson[u.id]} ↗</button><button data-dict="芯片" class="textLink">芯片速查</button></div>`:''}
           ${demos.includes(u.id)?'<div id="stage" class="figure"></div>':''}
-          <div class="theory">
-            <div class="row"><h2>${esc(u.title.slice(u.id.length+1))}</h2><button class="textLink" data-dict="全部">查符号与术语 ↗</button></div>
-            <p>${esc(u.concept)}</p>
-          </div>
-          <div class="worked"><b>例题推导</b><p>${esc(u.example)}</p></div>
+          <div class="worked"><b>Worked example</b><p lang="en">${example}</p></div>
+          <details class="support" ${showZh?'open':''}><summary>中文例题 · ${esc(u.title.slice(u.id.length+1))}</summary><p>${esc(u.example)}</p></details>
           <form class="check">
-            <h2>独立做一题</h2>
+            <h2>Check yourself</h2>
             <label for="response" lang="en">${esc(promptEn)}</label>
-            <details ${showZh?'open':''}><summary>中文题意</summary>${esc(u.prompt)}</details>
-            <div class="row"><input id="response" placeholder="填写答案" required autocomplete="off" maxlength="60"><button type="submit">核对答案</button></div>
+            <details class="support" ${showZh?'open':''}><summary>中文题意</summary>${esc(u.prompt)}</details>
+            <div class="row"><input id="response" placeholder="Your answer" required autocomplete="off" maxlength="60"><button type="submit">Check</button></div>
             <output aria-live="polite"></output>
-            <details><summary>查看答案和推导</summary><p>${esc(u.answer)}　${esc(u.why)}</p></details>
+            <details class="solution"><summary>Show solution</summary><p lang="en"><b>${esc(u.answer)}</b> · ${solution}</p><details class="support" ${showZh?'open':''}><summary>中文解析</summary><p>${esc(u.why)}</p></details></details>
           </form>
           <div id="courseActions">
-            ${prev?`<button data-unit="${prev.id}">← 上一节</button>`:'<span></span>'}
-            ${next?`<button data-unit="${next.id}">下一节 · ${next.id} →</button>`:'<button data-mode="comprehensive">进入真题训练 →</button>'}
+            ${prev?`<button data-unit="${prev.id}">← Previous</button>`:'<span></span>'}
+            ${next?`<button data-unit="${next.id}">Next · ${next.id} →</button>`:'<button data-mode="comprehensive">进入真题训练 →</button>'}
           </div>
         </article>
         <details class="extra" ${review?'open':''}>
@@ -2676,13 +3082,13 @@ SOFTWARE.
       if (['1.2','7.6'].includes(unit.id)) typed=typed.replace(/%$/, '');
       const key=normalize(unit.answer);
       const ok=typed===key || (unit.id==='4.3' && typed==="BA'") || (/^-?[1-9]\d*$|^\d+\.\d+$/.test(key) && /^-?\d+(\.\d+)?$/.test(typed) && Number(typed)===Number(key));
-      box.querySelector('form output').textContent=ok?'✓ 正确。'+unit.why:'再算一次。'+unit.why.split('。')[0]+'。请按题目要求填写位数和格式。';
+      box.querySelector('form output').textContent=ok?'✓ Correct. '+englishLessons[unit.id][2]:'Try again. Check the bit order, sign and required format. Open the solution for a worked explanation.';
       if (!ok) return;
       mastered.add(unit.id);
       saveBasics();
-      el('lessonStat').textContent='✓ 已通过';
+      el('lessonStat').textContent='✓ Passed';
       chapterRail();
-      el('basicJump').options[basics.indexOf(unit)+1].textContent='✓ '+unit.title;
+      el('basicJump').options[basics.indexOf(unit)+1].textContent='✓ '+unit.id+' '+englishUnits[basics.indexOf(unit)][0];
     });
 
     function openTutorialModule(modId, secIdx = null) {
@@ -2883,10 +3289,10 @@ SOFTWARE.
 
       document.getElementById('studyGuidePanel').classList.add('hidden');
       document.getElementById('studyGuideBtn').textContent = '看本题图文讲解';
-      document.getElementById('qBadge').textContent = showZh ? q.module : (q.moduleEn || q.module);
+      document.getElementById('qBadge').textContent = showZh ? q.module : (q.moduleEn || 'Digital logic');
       document.getElementById('qModeTag').textContent = isRetryMode
         ? '错题强化 (Retry)'
-        : (currentMode === 'atomic' ? '基础练习' : '真题训练 (Exam A/B)');
+        : (currentMode === 'atomic' ? 'Practice' : 'Exam A/B');
       document.getElementById('qEn').textContent = q.en;
 
       el('qTerms').innerHTML=showZh?vocabulary([q.en,q.zh,q.visual].join(' '),q.modId):'';
@@ -2930,16 +3336,16 @@ SOFTWARE.
         fb.classList.remove('hidden');
         fb.className = `rounded-lg p-4 border space-y-2 text-sm ${ok ? 'tint-success' : 'tint-error'}`;
         document.getElementById('feedbackTitle').innerHTML = ok
-          ? '<span class="text-[var(--success)]">✓ 回答正确！Correct!</span>'
-          : '<span class="text-[var(--error)]">✗ 再看一眼解析！Not quite:</span>';
-        document.getElementById('feedbackExplain').textContent = q.explain;
-        document.getElementById('feedbackTrick').textContent = '💡 ' + q.trick;
+          ? '<span class="text-[var(--success)]">✓ Correct</span>'
+          : '<span class="text-[var(--error)]">✗ Review the solution</span>';
+        document.getElementById('feedbackExplain').textContent = answerNotes[q.id];
+        document.getElementById('feedbackTrick').textContent = showZh ? q.explain+' '+q.trick : '';
       } else {
         fb.classList.add('hidden');
       }
 
       document.getElementById('prevBtn').disabled = currentIndex === 0;
-      document.getElementById('nextBtn').textContent = currentIndex === deck.length - 1 ? '查看本轮成绩 →' : '下一题 →';
+      document.getElementById('nextBtn').textContent = currentIndex === deck.length - 1 ? 'Results →' : 'Next →';
       updateStats();
     }
 
@@ -3055,9 +3461,9 @@ SOFTWARE.
       if (!btn) return;
 
       if (btn.id === 'toggleLangBtn') {
-        showZh = !showZh; el('language').textContent=showZh?'中英对照':'英文题面';
-        btn.textContent = showZh ? '中英对照' : '英文题面';
-        if (currentMode === 'tutorial') { document.querySelector('.check details').open=showZh; }
+        showZh = !showZh; el('language').textContent=showZh?'English':'中文辅助';
+        btn.textContent = showZh ? 'English' : '中文辅助';
+        if (currentMode === 'tutorial') { document.querySelectorAll('.lesson .support').forEach(n=>n.open=showZh); }
         else { renderTopicFilters(); renderQuestion(); }
         saveProgress();
         return;
@@ -3238,10 +3644,10 @@ SOFTWARE.
       select.innerHTML=[...models].map(([id,m])=>`<option value="${id}">${m.label}</option>`).join('');
       function reset(){
         model=models.get(select.value);v=[...model.init].map(Number);q=model.initial;log=[];step=0;
-        el('spec').textContent=model.help;
+        el('spec').innerHTML='<span lang="en">'+(deviceNotes[model.id]||'Change each input and follow the highlighted truth-table row. The output is Y = '+gateDefs.find(row=>row[0]===model.id)[2]+'.')+'</span><details class="support" '+(showZh?'open':'')+'><summary>中文说明</summary>'+model.help+'</details>';
         const special=['555','ADC'].includes(model.id);
         el('simButtons').innerHTML=(special?(model.id==='555'?[['RA / kΩ',1,50,10],['RB / kΩ',1,50,10],['C / μF',1,20,2]]:[['Vin / V',0,7.99,2.5]]).map(([l,min,max,x])=>`<label>${l}<input type="range" aria-label="${l}" min="${min}" max="${max}" value="${x}" step="${max===7.99?0.01:1}"><output></output></label>`).join(''):model.pins.map((p,i)=>`<button data-pin="${i}" type="button">${p}</button>`).join(''))+
-          (model.edge?`<button id="clock" type="button">${model.edge==='1 ms'?'前进 1 ms':'时钟 Clock '+model.edge}</button>`:'')+'<button id="simReset" type="button">复位 Reset</button>';
+          (model.edge?`<button id="clock" type="button">${model.edge==='1 ms'?'Advance 1 ms':'时钟 Clock '+model.edge}</button>`:'')+'<button id="simReset" type="button">复位 Reset</button>';
       }
       function draw(tick=false){
         const {id,read,advance,pins}=model;
@@ -3250,7 +3656,7 @@ SOFTWARE.
         if(id==='555'){
           const [a,b,c]=sliders,H=.693*(a+b)*c,L=.693*b*c,t=H+L,w=144*H/t;
           svg.innerHTML=`<svg viewBox="0 0 320 134"><text x="16" y="18">OUT · 两个周期 / Two cycles</text><path d="M16 98V40h${w}V98H160V40h${w}V98H304" stroke="var(--primary)" stroke-width="3" fill="none"/><text x="16" y="120">0</text><text x="160" y="120" text-anchor="middle">${t.toFixed(1)} ms</text><text x="304" y="120" text-anchor="end">${(2*t).toFixed(1)} ms</text></svg>`;
-          caption.textContent='高 '+H.toFixed(2)+' ms　低 '+L.toFixed(2)+' ms　频率 '+(1000/t).toFixed(2)+' Hz　占空比 '+(100*H/t).toFixed(1)+'%';return;
+          caption.textContent='High '+H.toFixed(2)+' ms　Low '+L.toFixed(2)+' ms　Frequency '+(1000/t).toFixed(2)+' Hz　Duty cycle '+(100*H/t).toFixed(1)+'%';return;
         }
         if(id==='ADC'){
           const n=Math.floor(sliders[0]);
@@ -3311,9 +3717,9 @@ SOFTWARE.
     });
 
     const restored = loadProgress();
-    el('language').textContent=showZh?'中英对照':'英文题面';
+    el('language').textContent=showZh?'English':'中文辅助';
     el('language').onclick=()=>el('toggleLangBtn').click();
-    document.getElementById('toggleLangBtn').textContent = showZh ? '中英对照' : '英文题面';
+    document.getElementById('toggleLangBtn').textContent = showZh ? 'English' : '中文辅助';
     updateModeButtons();
     if (currentMode === 'tutorial') {
       document.getElementById('quizSection').classList.add('hidden');
