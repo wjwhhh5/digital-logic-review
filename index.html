@@ -92,7 +92,7 @@
           <span class="text-[var(--muted-foreground)] font-normal text-sm">| 图文零基础互动教程</span>
         </h1>
         <p class="text-xs text-[var(--muted-foreground)] mt-0.5 flex flex-wrap items-center gap-2">
-          <span>学习通 Ch.1–9 &amp; 12 · 每章配 SVG 图解 + 大白话讲解 + 42 题实战</span>
+          <span>学习通 Ch.1–9 &amp; 12 · 每章配 SVG 图解 + 大白话讲解 + 58 题实战</span>
           <span id="saveStatusBadge" class="px-1.5 py-0.5 rounded border border-[var(--border)] bg-[var(--card)] text-[var(--muted-foreground)]">进度自动保存</span>
         </p>
       </div>
@@ -117,7 +117,7 @@
       </button>
       <button id="modeAtomicBtn" type="button" data-mode="atomic"
         class="p-3 rounded-lg border text-left transition cursor-pointer">
-        <div class="text-sm font-semibold">🧩 2. 最小单元 (32题)</div>
+        <div class="text-sm font-semibold">🧩 2. 最小单元 (48题)</div>
         <div class="text-xs opacity-80 mt-0.5" id="atomicTabSub">单点与芯片速记 · 已做 0/32</div>
       </button>
       <button id="modeCompBtn" type="button" data-mode="comprehensive"
@@ -880,7 +880,7 @@
         sections: [
           {
             heading: '1.1–1.2 为什么要把世界变成 0 和 1？& 看懂数字脉冲波形',
-            story: '现实世界的声音、温度是连续变化的（Analog 模拟量），电线稍微受热电压就从 3.7V 飘成 3.4V，一飘就错。数字电路（Digital）干脆一刀切：高电压全算 1（HIGH），低电压全算 0（LOW）！这样哪怕电压抖一点，只要没跨过红线，数据永远不错。\n\n把 0 和 1 随时间画出来，就是一条起起伏伏的方波（Digital Waveform）。现实里电压不可能 0 秒瞬间跳上去，所以上升和下降都是斜坡，考试专门考下面图里这 4 个词：',
+            story: '拿一款规定输入不高于 0.8 V 算低、不低于 2 V 算高的芯片举例。3.7 V 降到 3.4 V，芯片仍读作 1。若降到 1.5 V，就落在两条界线之间，读数没有保证。换芯片要查它自己的电压范围。\n\n把 0 和 1 随时间画出来，就是一条起起伏伏的方波（Digital Waveform）。现实里电压不可能 0 秒瞬间跳上去，所以上升和下降都是斜坡，考试专门考下面图里这 4 个词：',
             diagramKey: 'waveform',
             steps: [
               'Period (周期 T)：波重复一次所花的时间（看图顶部黑线）；Frequency (频率 f) = 1 / T，单位 Hz（1 秒钟跳几次）。',
@@ -1640,6 +1640,31 @@
       }
     ];
 
+    // 自编练习追加到对应章节，保留旧题 ID 和章节索引。
+    const extraPractice = [
+      {"modId":"ch2","section":{"heading":"练习 1 · 小数点右边怎么算","story":"二进制小数点右边的前三位，分别值一半、四分之一、八分之一。","steps":["把 0.625 写成 5/8。","5/8 = 4/8 + 0/8 + 1/8，所以三位依次填 1、0、1。"],"example":"0.101₂ = 0.5 + 0.125。中间的 0 占着 1/4 的位置，不能删。"},"question":{"id":"a33","zh":"0.375 写成二进制是多少？","en":"Convert 0.375 to binary.","options":[{"zh":"0.110","en":"0.110"},{"zh":"0.011","en":"0.011"},{"zh":"0.101","en":"0.101"},{"zh":"0.010","en":"0.010"}],"answer":1,"explain":"0.375 是 3/8，拆成 2/8 和 1/8。第一位的 1/2 太大，先写 0，再写两个 1。","trick":"二进制小数点右边的前三位，分别值一半、四分之一、八分之一。"}},
+      {"modId":"ch2","section":{"heading":"练习 2 · 补码开头的 1 到底值多少","story":"先看题里有没有 two’s complement。同样一串数字，换个读法，答案就变了。","steps":["8 位补码 11110110，最左边的 1 值 −128。","后七位相加是 64+32+16+4+2=118。"],"example":"−128+118=−10。也可以先当无符号数读成 246，再减 256。"},"question":{"id":"a34","zh":"用 8 位补码读 10010011，十进制是多少？","en":"Read 10010011 as an 8-bit two’s complement integer.","options":[{"zh":"147","en":"147"},{"zh":"−19","en":"−19"},{"zh":"−109","en":"−109"},{"zh":"−108","en":"−108"}],"answer":2,"explain":"−128+16+2+1=−109。选 147 是按无符号数读了，选 −19 是把第一位单独当成负号了。","trick":"先看题里有没有 two’s complement。同样一串数字，换个读法，答案就变了。"}},
+      {"modId":"ch2","section":{"heading":"练习 3 · BCD 加完为什么要补 6","story":"BCD 每四位只放一个十进制数字。普通二进制数到 16 才进位，十进制数到 10 就得进位，两者差 6。","steps":["算 8+7，二进制得到 1111，已经超过 1001。","加 0110 得 1 0101。那个单独的 1 送到十位，个位留下 5。"],"example":"写成 0001 0101。即使低四位看起来小，只要这组加法已有进位，也要修正一次。"},"question":{"id":"a35","zh":"按 8421 BCD 算 29+38，结果是什么？","en":"Add 29 and 38 in 8421 BCD.","options":[{"zh":"0110 0111","en":"0110 0111"},{"zh":"0100 0011","en":"0100 0011"},{"zh":"0101 0111","en":"0101 0111"},{"zh":"0110 0001","en":"0110 0001"}],"answer":0,"explain":"9+8=17，二进制是 1 0001。低四位补 6 得 0111，十位算 2+3+1=6。0100 0011 是 67 的普通二进制。","trick":"BCD 每四位只放一个十进制数字。普通二进制数到 16 才进位，十进制数到 10 就得进位，两者差 6。"}},
+      {"modId":"ch3","section":{"heading":"练习 4 · 偶校验到底补几","story":"偶校验只数整串里有几个 1。补上的校验位也算在里面。","steps":["1011 里有三个 1。","再放一个 1 就有四个，已经是偶数。"],"example":"异或能帮你数奇偶，每遇到一个 1，结果就翻转一次。"},"question":{"id":"a36","zh":"110101 的偶校验位是多少？","en":"Which even parity bit must be appended to 110101?","options":[{"zh":"1","en":"1"},{"zh":"10","en":"10"},{"zh":"11","en":"11"},{"zh":"0","en":"0"}],"answer":3,"explain":"原串已有四个 1，补 0 就够了。校验位只有一位。","trick":"偶校验只数整串里有几个 1。补上的校验位也算在里面。"}},
+      {"modId":"ch4","section":{"heading":"练习 5 · 卡诺图最左和最右为什么能圈","story":"相邻的意思是只差一个变量。把列按 BC=00、01、11、10 排，首尾恰好只差 B。","steps":["F=Σm(0,2,4,6)，按 ABC 写成 000、010、100、110。","上下两行的首尾四格可以一起圈。A 和 B 都变过，只有 C 始终是 0。"],"example":"所以 F=C′。可以把图左右两边接起来看，斜对角仍然不能圈。"},"question":{"id":"a37","zh":"按 ABC 排，F=Σm(1,3,5,7) 化简后是什么？","en":"Simplify F(A,B,C)=Σm(1,3,5,7).","options":[{"zh":"A","en":"A"},{"zh":"B","en":"B"},{"zh":"C","en":"C"},{"zh":"C′","en":"C′"}],"answer":2,"explain":"001、011、101、111 的最后一位全是 1。A、B 各有 0 和 1，都消掉，只剩 C。","trick":"相邻的意思是只差一个变量。把列按 BC=00、01、11、10 排，首尾恰好只差 B。"}},
+      {"modId":"ch6","section":{"heading":"练习 6 · 两个半加器怎么接","story":"先算 A+B，再把进位输入 Cin 加进去。两个半加器各自都可能产生进位。","steps":["第一个输出中间和 X=A⊕B，进位 C1=AB。","第二个算 X+Cin，得到 S=X⊕Cin 和 C2=X·Cin。"],"example":"最后用或门把两个进位合起来。拿 A=B=1、Cin=0 试一下，第一个就已经进位了。"},"question":{"id":"a38","zh":"A=1、B=0、Cin=1，按 S、Cout 顺序写输出。","en":"For A=1, B=0, Cin=1, find (S, Cout).","options":[{"zh":"00","en":"00"},{"zh":"01","en":"01"},{"zh":"10","en":"10"},{"zh":"11","en":"11"}],"answer":1,"explain":"先算 1+0 得 1，再加 1 得二进制 10。个位 S=0，进位 Cout=1。题目先问 S，所以选 01。","trick":"先算 A+B，再把进位输入 Cin 加进去。两个半加器各自都可能产生进位。"}},
+      {"modId":"ch6","section":{"heading":"练习 7 · PAL 阵列的叉画在哪","story":"把每个乘积项分给一行。行里接到的信号都要为 1，这一行才输出 1。","steps":["要做 F=A′B+AC，第一行只接 A′ 和 B。","第二行只接 A 和 C。两行送进同一个或门。"],"example":"没出现的变量就空着。若同一行同时接 A 和 A′，它永远出不了 1。"},"question":{"id":"a39","zh":"PAL 的某行要实现 AB′C，应该接哪几列？","en":"Which PAL input lines implement AB′C in one product row?","options":[{"zh":"A′ B C","en":"A′ B C"},{"zh":"A B C","en":"A B C"},{"zh":"A B′ C′","en":"A B′ C′"},{"zh":"A B′ C","en":"A B′ C"}],"answer":3,"explain":"B 上有撇，选反相信号 B′。把 A=1、B=0、C=1 代入，三根线才同时为高。","trick":"把每个乘积项分给一行。行里接到的信号都要为 1，这一行才输出 1。"}},
+      {"modId":"ch6","section":{"heading":"练习 8 · 比较器从哪一位开始比","story":"把两个无符号二进制数上下对齐，从最高位往右看。遇到第一个不同的位，就能决定谁大。","steps":["比较 1000 和 0111。最高位一个是 1，一个是 0。","最高位值 8，右边三位全加起来最多 7，所以前者更大。"],"example":"输出顺序要跟题目走。如果依次问大于、等于、小于，就写 100。"},"question":{"id":"a40","zh":"无符号 A=1011，B=1100。按 A>B、A=B、A<B 的顺序写高有效输出。","en":"Compare unsigned A=1011 and B=1100. Give active-high outputs in the order greater, equal, less.","options":[{"zh":"100","en":"100"},{"zh":"010","en":"010"},{"zh":"111","en":"111"},{"zh":"001","en":"001"}],"answer":3,"explain":"最高位都是 1，继续看下一位，A 是 0、B 是 1。所以 A 小于 B，只有第三个输出为 1。","trick":"把两个无符号二进制数上下对齐，从最高位往右看。遇到第一个不同的位，就能决定谁大。"}},
+      {"modId":"ch7","section":{"heading":"练习 9 · 画波形先标哪几个时刻","story":"先看有没有异步清零，再找触发沿。上升沿触发的 D 触发器，只在时钟从 0 变 1 的那一刻记下 D。","steps":["假设 Q 起初为 0，前两个上升沿前的 D 分别是 1、0。","第一拍 Q 变 1。哪怕 D 在两拍之间变成 0，Q 也会等到第二拍才变 0。"],"example":"如果异步清零有效，Q 当场清零。清零解除后，等下一个有效沿再采样。这里忽略传播延迟。"},"question":{"id":"a41","zh":"上升沿 D 触发器初值为 0，三个上升沿采到 1、1、0，无清零。每拍后 Q 依次是多少？","en":"A rising-edge D flip-flop samples 1,1,0 with reset inactive. Give Q after each edge.","options":[{"zh":"110","en":"110"},{"zh":"011","en":"011"},{"zh":"101","en":"101"},{"zh":"100","en":"100"}],"answer":0,"explain":"每个上升沿直接抄 D。初值 0 在第一拍之前，题目只要三拍之后的值。","trick":"先看有没有异步清零，再找触发沿。上升沿触发的 D 触发器，只在时钟从 0 变 1 的那一刻记下 D。"}},
+      {"modId":"ch7","section":{"heading":"练习 10 · 555 的高电平为什么更长","story":"看标准无稳态接法，电容充电要经过两只电阻，放电只经过其中一只。","steps":["高电平时间约为 0.693(RA+RB)C，低电平时间约为 0.693RB·C。","若 RA=RB=10 kΩ、C=1 μF，高电平约 13.86 ms，低电平约 6.93 ms。"],"example":"一周期约 20.79 ms，频率约 48.1 Hz。算占空比时用高电平时间除以整个周期。"},"question":{"id":"a42","zh":"标准 555 无稳态电路中 RA=2RB，高电平占一个周期的多少？","en":"For a standard astable 555 with RA=2RB, find the HIGH duty cycle.","options":[{"zh":"50%","en":"50%"},{"zh":"60%","en":"60%"},{"zh":"75%","en":"75%"},{"zh":"67%","en":"67%"}],"answer":2,"explain":"设 RB 为一份。充电经过三份，放电经过一份，高电平占 3/(3+1)=75%。","trick":"看标准无稳态接法，电容充电要经过两只电阻，放电只经过其中一只。"}},
+      {"modId":"ch7","section":{"heading":"练习 11 · JK 的两个 1 为什么要看上一拍","story":"JK 同时为 1 代表翻转。原来是 0 就变 1，原来是 1 就变 0。","steps":["按 J、K 的顺序读。00 保持，10 置 1，01 清 0，11 翻转。","假设 Q 从 0 开始，先来 10，再来 11，最后来 00。"],"example":"第一拍置 1，第二拍翻成 0，第三拍保持 0。画出来就是 100。"},"question":{"id":"a43","zh":"初值 Q=1，无异步输入生效。三个有效沿的 JK 依次为 11、00、10。每拍后 Q 是多少？","en":"Initially Q=1. For JK inputs 11,00,10 at successive active edges with asynchronous controls inactive, give Q after each edge.","options":[{"zh":"001","en":"001"},{"zh":"101","en":"101"},{"zh":"011","en":"011"},{"zh":"110","en":"110"}],"answer":0,"explain":"第一拍翻转到 0，第二拍保持 0，第三拍置 1。把 00 理解成保持，就知道要沿用上一拍的结果。","trick":"JK 同时为 1 代表翻转。原来是 0 就变 1，原来是 1 就变 0。"}},
+      {"modId":"ch8","section":{"heading":"练习 12 · 74HC165 第一位从哪儿读","story":"先在纸上写 Q7 到 Q0。并行装载一结束，Q7 已经能读，别急着移位。","steps":["装入 10110000，Q7 现在是 1。令串行输入为 0，允许移位。","第一个有效时钟沿后变为 01100000，第二个后变为 11000000。"],"example":"算上装载瞬间就读到 1、0、1。只问两拍之后的输出序列，就写 0、1。"},"question":{"id":"a44","zh":"Q7…Q0 装入 01101000，允许移位，串入 0。只记录前三个有效沿之后的 Q7，得到什么？","en":"Load Q7…Q0=01101000 into a 74HC165. With shifting enabled and serial input 0, give Q7 after edges 1–3.","options":[{"zh":"011","en":"011"},{"zh":"110","en":"110"},{"zh":"101","en":"101"},{"zh":"000","en":"000"}],"answer":1,"explain":"依次读原来的 Q6、Q5、Q4，得到 1、1、0。011 把装载瞬间也算进去了。","trick":"先在纸上写 Q7 到 Q0。并行装载一结束，Q7 已经能读，别急着移位。"}},
+      {"modId":"ch9","section":{"heading":"练习 13 · 模 13 到底在哪个数清零","story":"从 0 开始数，0 到 12 已经有 13 个数了。13 是第一个不该稳定停留的数。","steps":["用四位二进制加计数器，按 Q3…Q0 写，12 是 1100，13 是 1101。","若异步清零低有效，课堂理想模型里可将 Q3、Q2、Q0 送入与非门，输出接清零端。"],"example":"第一次三个输入全为 1 就是 13。真实异步电路还要核对毛刺和清零脉宽。"},"question":{"id":"a45","zh":"从 0 开始的模 11 加计数器，首次触发异步清零的四位状态是？","en":"Which state first triggers asynchronous reset in a MOD-11 up counter starting at zero?","options":[{"zh":"1010","en":"1010"},{"zh":"1100","en":"1100"},{"zh":"1001","en":"1001"},{"zh":"1011","en":"1011"}],"answer":3,"explain":"保留 0 到 10。10 的编码 1010 要完整保留，下一步出现 11 即 1011 才清零。","trick":"从 0 开始数，0 到 12 已经有 13 个数了。13 是第一个不该稳定停留的数。"}},
+      {"modId":"ch9","section":{"heading":"练习 14 · 同步计数器设计，先写一张表","story":"设计 00→01→10→00。把两个触发器的输出叫 A、B，A 在左。要求误入 11 也能回到 00。","steps":["① 画状态环，另画 11→00。② 三个正常状态需要两位，选两个共用时钟的 D 触发器。","③ 列现态和次态，00→01，01→10，10→00，11→00。④ D 的输入就是下一拍想要的值，所以 DA、DB 直接抄箭头右边。"],"example":"⑤ DA 只在 01 时为 1，得到 A′B。DB 只在 00 时为 1，得到 A′B′。⑥ A 取反后分别与 B、B′ 相与，接到两个 D 端。两只共用时钟。代入 11，两个 D 都为 0，能回到起点。"},"question":{"id":"a46","zh":"改成 00→10→01→00，11→00。哪组 DA、DB 正确？","en":"For 00→10→01→00 and 11→00, find (DA, DB) using D flip-flops.","options":[{"zh":"A′B′ 和 AB′","en":"A′B′, AB′"},{"zh":"AB′ 和 A′B′","en":"AB′, A′B′"},{"zh":"A′B 和 AB′","en":"A′B, AB′"},{"zh":"A′B′ 和 A′B","en":"A′B′, A′B"}],"answer":0,"explain":"先看箭头右边的高位。只有从 00 出发才到 10，所以 DA=A′B′。只有从 10 出发才到 01，所以 DB=AB′。","trick":"设计 00→01→10→00。把两个触发器的输出叫 A、B，A 在左。要求误入 11 也能回到 00。"}},
+      {"modId":"ch9","section":{"heading":"练习 15 · 分频预置数为什么要倒着算","story":"想象计数器只往上走，到顶溢出时立刻重装起点。问预置数，就是问从哪里出发，走指定步数刚好溢出。","steps":["先用小数字试。四位计数器从 13 出发，依次停在 13、14、15，第三拍溢出。","所以起点等于总状态数减去要走的步数。三片十六进制计数器串起来共有 4096 个状态。"],"example":"做 3600 分频，起点是 4096−3600=496，即 1F0₁₆。高到低写 0001 1111 0000。填芯片引脚要按图上的位权排列。"},"question":{"id":"a47","zh":"8 位加计数器溢出时立即重装，做 100 分频。预置数的十进制值是多少？","en":"An 8-bit up counter reloads immediately on overflow. Find the decimal preset for divide-by-100.","options":[{"zh":"100","en":"100"},{"zh":"155","en":"155"},{"zh":"156","en":"156"},{"zh":"157","en":"157"}],"answer":2,"explain":"8 位有 256 个状态。从 156 到 255，连头带尾共 255−156+1=100 个。用最大值 255 去减会少算一个。","trick":"想象计数器只往上走，到顶溢出时立刻重装起点。问预置数，就是问从哪里出发，走指定步数刚好溢出。"}},
+      {"modId":"ch12","section":{"heading":"练习 16 · 逐次逼近 ADC 怎么试数","story":"把每一位当成一块砝码，从最重的开始试。试出来的电压超过输入就撤掉这一块。","steps":["理想 3 位单极性 ADC，参考电压 8 V，每格 1 V。输入 5.3 V。","先试 100 即 4 V，保留。再试 110 即 6 V，太大，撤掉中间位。"],"example":"最后试 101 即 5 V，保留。结果是 101。这里采用每个区间下端对应的编码。"},"question":{"id":"a48","zh":"同样的 ADC 输入 6.7 V，输出什么？","en":"An ideal 3-bit unipolar SAR ADC has a 1 V step and truncates. Find the code for 6.7 V.","options":[{"zh":"101","en":"101"},{"zh":"110","en":"110"},{"zh":"111","en":"111"},{"zh":"100","en":"100"}],"answer":1,"explain":"先试 4 V，再试 6 V，都保留。7 V 超过输入，末位清零。最终是 110。","trick":"把每一位当成一块砝码，从最重的开始试。试出来的电压超过输入就撤掉这一块。"}}
+    ];
+    for (const {modId, section, question} of extraPractice) {
+      const mod = TUTORIAL_MODULES.find(m => m.id === modId);
+      const secIdx = mod.sections.push(section) - 1;
+      ATOMIC_QUESTIONS.push({...question, modId, secIdx, module: mod.shortTitle, moduleEn: mod.shortEn});
+    }
+
     const COMPREHENSIVE_QUESTIONS = [
       {
         id: 'c1', modId: 'ch2', secIdx: 0, module: '真题实战 · Exam A Q3 & Q5', moduleEn: 'Exam A Q3 & Q5',
@@ -2344,7 +2369,7 @@
         (wrongSet.size > 0 ? `错题本还有 ${wrongSet.size} 题，点“只重练错题”立刻清零！` : '错题本已全部清零，考场稳了！');
       document.getElementById('summaryRetryWrongBtn').classList.toggle('hidden', wrongSet.size === 0);
       document.getElementById('summarySwitchBtn').textContent =
-        currentMode === 'comprehensive' ? '去刷最小单元 (32题)' : '去刷真题综合 (10题)';
+        currentMode === 'comprehensive' ? '去刷最小单元 (48题)' : '去刷真题综合 (10题)';
     }
 
     document.addEventListener('click', (e) => {
