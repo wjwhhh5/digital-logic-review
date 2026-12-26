@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>2026 Digital Logic Interactive Tutorial | 学习通目录对齐版</title>
+  <title>2026 Digital Logic Visual Interactive Tutorial | 图文零基础互动教程</title>
   <script src="https://www.gstatic.com/antigravity/web/dev/tailwindcss.min.js"></script>
   <style>
     :root {
@@ -18,6 +18,7 @@
       --secondary-foreground: #1e293b;
       --success: #16a34a;
       --error: #dc2626;
+      --warning: #d97706;
     }
     @media (prefers-color-scheme: dark) {
       :root {
@@ -32,6 +33,7 @@
         --secondary-foreground: #e2e8f0;
         --success: #22c55e;
         --error: #ef4444;
+        --warning: #f59e0b;
       }
     }
   </style>
@@ -51,6 +53,10 @@
       background-color: color-mix(in srgb, var(--error) 14%, transparent);
       border-color: var(--error);
     }
+    .tint-warn {
+      background-color: color-mix(in srgb, var(--warning) 15%, transparent);
+      border-color: var(--warning);
+    }
     .pill-correct {
       background-color: color-mix(in srgb, var(--success) 20%, transparent);
       border-color: var(--success);
@@ -69,6 +75,11 @@
       background-color: color-mix(in srgb, var(--primary) 15%, transparent);
       color: var(--primary);
     }
+    .svg-box svg {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
   </style>
 </head>
 <body class="bg-[var(--background)] text-[var(--foreground)] antialiased m-0 p-0">
@@ -77,11 +88,11 @@
     <header class="flex flex-wrap items-center justify-between gap-3 pb-3 border-b border-[var(--border)]">
       <div>
         <h1 class="text-lg font-bold tracking-tight text-[var(--foreground)]">
-          Digital Logic Interactive Tutorial
-          <span class="text-[var(--muted-foreground)] font-normal text-sm">| 学习通 Ch.1–9 &amp; 12 同步版</span>
+          Digital Logic Visual Tutorial
+          <span class="text-[var(--muted-foreground)] font-normal text-sm">| 图文零基础互动教程</span>
         </h1>
         <p class="text-xs text-[var(--muted-foreground)] mt-0.5 flex flex-wrap items-center gap-2">
-          <span>Floyd 英文闭卷 · 9 章零基础教程 + 32 微题 + 10 真题综合 · 覆盖 11 颗常考芯片</span>
+          <span>学习通 Ch.1–9 &amp; 12 · 每章配 SVG 图解 + 大白话讲解 + 42 题实战</span>
           <span id="saveStatusBadge" class="px-1.5 py-0.5 rounded border border-[var(--border)] bg-[var(--card)] text-[var(--muted-foreground)]">进度自动保存</span>
         </p>
       </div>
@@ -101,8 +112,8 @@
     <nav class="grid grid-cols-1 sm:grid-cols-3 gap-2">
       <button id="modeTutorialBtn" type="button" data-mode="tutorial"
         class="p-3 rounded-lg border text-left transition cursor-pointer">
-        <div class="text-sm font-semibold">📚 1. 学习通章节教程</div>
-        <div class="text-xs opacity-80 mt-0.5" id="tutorialTabSub">Ch.1–9 &amp; 12 · 已学 0/9</div>
+        <div class="text-sm font-semibold">🎨 1. 图文零基础教程</div>
+        <div class="text-xs opacity-80 mt-0.5" id="tutorialTabSub">9 章 SVG 图解 · 已学 0/9</div>
       </button>
       <button id="modeAtomicBtn" type="button" data-mode="atomic"
         class="p-3 rounded-lg border text-left transition cursor-pointer">
@@ -116,7 +127,7 @@
       </button>
     </nav>
 
-    <!-- Built-in Tutorial View -->
+    <!-- Built-in Visual Tutorial View -->
     <section id="tutorialView" class="space-y-4">
       <div class="flex flex-wrap items-center justify-between gap-2">
         <div id="tutorialNavBar" class="flex items-center gap-1.5 overflow-x-auto pb-1 text-xs"></div>
@@ -155,7 +166,7 @@
       <!-- Empty Retry State -->
       <section id="emptyStateCard" class="hidden bg-[var(--card)] border border-[var(--border)] rounded-xl p-6 text-center space-y-3">
         <div class="text-xl font-bold text-[var(--success)]">🎉 错题本已全部清零！</div>
-        <p class="text-sm text-[var(--muted-foreground)]">所有曾经做错的题都已经攻克，可以继续刷其他章节或挑战真题综合实战。</p>
+        <p class="text-sm text-[var(--muted-foreground)]">所有做错的题都已经攻克，继续刷其他章节或真题综合实战吧。</p>
         <div class="flex justify-center gap-2 pt-1">
           <button type="button" data-mode="atomic" class="px-4 py-2 rounded-md text-xs font-semibold bg-[var(--primary)] text-[var(--primary-foreground)] hover:opacity-90 cursor-pointer">回最小单元</button>
           <button type="button" data-mode="comprehensive" class="px-4 py-2 rounded-md text-xs font-medium border border-[var(--border)] text-[var(--foreground)] hover:opacity-80 cursor-pointer">刷真题综合</button>
@@ -175,12 +186,12 @@
             </button>
             <button id="studyGuideBtn" type="button"
               class="inline-flex items-center gap-1 px-2.5 py-1 rounded-md text-xs font-medium border tint-primary text-[var(--primary)] transition cursor-pointer">
-              📖 看本题知识点讲解
+              🎨 看本题图文讲解
             </button>
           </div>
         </div>
 
-        <!-- Inline Targeted Knowledge Point Panel -->
+        <!-- Inline Targeted Visual Knowledge Panel -->
         <div id="studyGuidePanel" class="hidden rounded-lg p-4 bg-[var(--background)] border tint-primary space-y-2.5 text-xs">
           <div class="flex flex-wrap items-center justify-between gap-2">
             <span id="guideTitle" class="font-bold text-sm text-[var(--foreground)]"></span>
@@ -230,7 +241,7 @@
           <button id="summaryReviewBtn" type="button" class="px-4 py-2 rounded-md text-xs font-medium border border-[var(--border)] text-[var(--foreground)] hover:opacity-80 cursor-pointer">回看题目</button>
           <button id="summaryResetBtn" type="button" class="px-4 py-2 rounded-md text-xs font-semibold bg-[var(--primary)] text-[var(--primary-foreground)] hover:opacity-90 cursor-pointer">重做本组</button>
           <button id="summaryRetryWrongBtn" type="button" class="hidden px-4 py-2 rounded-md text-xs font-semibold bg-[var(--error)] text-white hover:opacity-90 cursor-pointer">只重练错题</button>
-          <button id="summarySwitchBtn" type="button" class="px-4 py-2 rounded-md text-xs font-medium border border-[var(--border)] text-[var(--foreground)] hover:opacity-80 cursor-pointer">切换另一种刷题模式</button>
+          <button id="summarySwitchBtn" type="button" class="px-4 py-2 rounded-md text-xs font-medium border border-[var(--border)] text-[var(--foreground)] hover:opacity-80 cursor-pointer">切换刷题模式</button>
         </div>
       </section>
     </div>
@@ -246,24 +257,638 @@
         .replace(/'/g, '&#39;');
     }
 
-    // 9 Chapters aligned 1-to-1 with Xuexitong directory (Ch.1–9 + Ch.12)
+    // =========================================================================
+    // CUSTOM THEME-ADAPTIVE SVG DIAGRAMS (One crisp diagram per key section!)
+    // =========================================================================
+    const DIAGRAMS = {
+      waveform: `
+        <svg viewBox="0 0 640 210" xmlns="http://www.w3.org/2000/svg">
+          <rect x="0" y="0" width="640" height="210" rx="8" fill="var(--card)" stroke="var(--border)" />
+          <!-- Reference voltage lines -->
+          <line x1="65" y1="45" x2="610" y2="45" stroke="var(--border)" stroke-dasharray="4 4"/>
+          <line x1="65" y1="55" x2="610" y2="55" stroke="var(--muted-foreground)" stroke-dasharray="2 3" opacity="0.5"/>
+          <line x1="65" y1="95" x2="610" y2="95" stroke="var(--primary)" stroke-dasharray="3 3" opacity="0.6"/>
+          <line x1="65" y1="135" x2="610" y2="135" stroke="var(--muted-foreground)" stroke-dasharray="2 3" opacity="0.5"/>
+          <line x1="65" y1="145" x2="610" y2="145" stroke="var(--border)" stroke-dasharray="4 4"/>
+          <text x="14" y="49" font-size="12" fill="var(--muted-foreground)">100%</text>
+          <text x="20" y="60" font-size="11" fill="var(--muted-foreground)">90%</text>
+          <text x="20" y="99" font-size="12" font-weight="bold" fill="var(--primary)">50%</text>
+          <text x="20" y="139" font-size="11" fill="var(--muted-foreground)">10%</text>
+          <text x="28" y="150" font-size="12" fill="var(--muted-foreground)">0%</text>
+          <!-- Realistic non-ideal pulse wave -->
+          <polyline points="70,145 120,145 150,45 270,45 300,145 450,145 480,45 595,45"
+            fill="none" stroke="var(--primary)" stroke-width="3" stroke-linejoin="round"/>
+          <!-- tr bracket -->
+          <line x1="123" y1="135" x2="123" y2="175" stroke="var(--success)" stroke-width="1.5" stroke-dasharray="2 2"/>
+          <line x1="147" y1="55" x2="147" y2="175" stroke="var(--success)" stroke-width="1.5" stroke-dasharray="2 2"/>
+          <line x1="123" y1="170" x2="147" y2="170" stroke="var(--success)" stroke-width="2"/>
+          <text x="108" y="192" font-size="12" font-weight="bold" fill="var(--success)">tr (10→90%)</text>
+          <!-- tf bracket -->
+          <line x1="273" y1="55" x2="273" y2="175" stroke="var(--error)" stroke-width="1.5" stroke-dasharray="2 2"/>
+          <line x1="297" y1="135" x2="297" y2="175" stroke="var(--error)" stroke-width="1.5" stroke-dasharray="2 2"/>
+          <line x1="273" y1="170" x2="297" y2="170" stroke="var(--error)" stroke-width="2"/>
+          <text x="255" y="192" font-size="12" font-weight="bold" fill="var(--error)">tf (90→10%)</text>
+          <!-- tW bracket at 50% -->
+          <circle cx="135" cy="95" r="4" fill="var(--primary)"/>
+          <circle cx="285" cy="95" r="4" fill="var(--primary)"/>
+          <line x1="135" y1="95" x2="285" y2="95" stroke="var(--foreground)" stroke-width="2"/>
+          <text x="172" y="86" font-size="12" font-weight="bold" fill="var(--foreground)">tW 脉宽 (50%)</text>
+          <!-- Period T bracket -->
+          <line x1="135" y1="22" x2="135" y2="95" stroke="var(--foreground)" stroke-width="1.2" stroke-dasharray="3 3"/>
+          <line x1="465" y1="22" x2="465" y2="95" stroke="var(--foreground)" stroke-width="1.2" stroke-dasharray="3 3"/>
+          <line x1="135" y1="24" x2="465" y2="24" stroke="var(--foreground)" stroke-width="2"/>
+          <text x="242" y="18" font-size="12" font-weight="bold" fill="var(--foreground)">T 周期 (Period) → f = 1/T</text>
+          <text x="475" y="192" font-size="12" font-weight="bold" fill="var(--primary)">占空比 D = tW / T</text>
+        </svg>`,
+
+      hexOctBridge: `
+        <svg viewBox="0 0 640 220" xmlns="http://www.w3.org/2000/svg">
+          <rect x="0" y="0" width="640" height="220" rx="8" fill="var(--card)" stroke="var(--border)"/>
+          <text x="20" y="26" font-size="13" font-weight="bold" fill="var(--foreground)">真题 Exam A Q3 图解：十六进制 F5₁₆ → 八进制 365₈（用二进制做桥！）</text>
+          <!-- Step 1: Hex boxes -->
+          <rect x="130" y="40" width="150" height="34" rx="6" fill="var(--background)" stroke="var(--primary)" stroke-width="2"/>
+          <text x="205" y="62" text-anchor="middle" font-size="14" font-weight="bold" fill="var(--primary)">F (15 = 8+4+2+1)</text>
+          <rect x="330" y="40" width="150" height="34" rx="6" fill="var(--background)" stroke="var(--success)" stroke-width="2"/>
+          <text x="405" y="62" text-anchor="middle" font-size="14" font-weight="bold" fill="var(--success)">5 (4+1)</text>
+          <!-- Arrows down -->
+          <text x="205" y="92" text-anchor="middle" font-size="12" fill="var(--muted-foreground)">↓ 拆成 4 位二进制</text>
+          <text x="405" y="92" text-anchor="middle" font-size="12" fill="var(--muted-foreground)">↓ 拆成 4 位二进制</text>
+          <!-- Step 2: 9-bit binary boxes (with padded 0) -->
+          <g font-family="monospace" font-size="15" font-weight="bold" text-anchor="middle">
+            <rect x="75" y="102" width="46" height="32" rx="4" fill="var(--background)" stroke="var(--error)" stroke-dasharray="3 2"/><text x="98" y="123" fill="var(--error)">0</text>
+            <rect x="125" y="102" width="46" height="32" rx="4" fill="var(--background)" stroke="var(--primary)"/><text x="148" y="123" fill="var(--foreground)">1</text>
+            <rect x="175" y="102" width="46" height="32" rx="4" fill="var(--background)" stroke="var(--primary)"/><text x="198" y="123" fill="var(--foreground)">1</text>
+            <!-- Divider 1 -->
+            <line x1="230" y1="98" x2="230" y2="142" stroke="var(--error)" stroke-width="2" stroke-dasharray="3 2"/>
+            <rect x="240" y="102" width="46" height="32" rx="4" fill="var(--background)" stroke="var(--primary)"/><text x="263" y="123" fill="var(--foreground)">1</text>
+            <rect x="290" y="102" width="46" height="32" rx="4" fill="var(--background)" stroke="var(--primary)"/><text x="313" y="123" fill="var(--foreground)">1</text>
+            <rect x="340" y="102" width="46" height="32" rx="4" fill="var(--background)" stroke="var(--success)"/><text x="363" y="123" fill="var(--foreground)">0</text>
+            <!-- Divider 2 -->
+            <line x1="395" y1="98" x2="395" y2="142" stroke="var(--error)" stroke-width="2" stroke-dasharray="3 2"/>
+            <rect x="405" y="102" width="46" height="32" rx="4" fill="var(--background)" stroke="var(--success)"/><text x="428" y="123" fill="var(--foreground)">1</text>
+            <rect x="455" y="102" width="46" height="32" rx="4" fill="var(--background)" stroke="var(--success)"/><text x="478" y="123" fill="var(--foreground)">0</text>
+            <rect x="505" y="102" width="46" height="32" rx="4" fill="var(--background)" stroke="var(--success)"/><text x="528" y="123" fill="var(--foreground)">1</text>
+          </g>
+          <text x="56" y="122" font-size="11" fill="var(--error)">补0</text>
+          <text x="313" y="156" text-anchor="middle" font-size="12" fill="var(--muted-foreground)">从最右边起，每 3 位切一刀（按权重 4-2-1 读出每组）↓</text>
+          <!-- Step 3: Octal result -->
+          <rect x="95" y="168" width="110" height="36" rx="6" fill="var(--background)" stroke="var(--primary)" stroke-width="2"/>
+          <text x="150" y="191" text-anchor="middle" font-size="14" font-weight="bold" fill="var(--primary)">0+2+1 = 3</text>
+          <rect x="260" y="168" width="110" height="36" rx="6" fill="var(--background)" stroke="var(--primary)" stroke-width="2"/>
+          <text x="315" y="191" text-anchor="middle" font-size="14" font-weight="bold" fill="var(--primary)">4+2+0 = 6</text>
+          <rect x="425" y="168" width="110" height="36" rx="6" fill="var(--background)" stroke="var(--primary)" stroke-width="2"/>
+          <text x="480" y="191" text-anchor="middle" font-size="14" font-weight="bold" fill="var(--primary)">4+0+1 = 5</text>
+        </svg>`,
+
+      twosComp: `
+        <svg viewBox="0 0 640 185" xmlns="http://www.w3.org/2000/svg">
+          <rect x="0" y="0" width="640" height="185" rx="8" fill="var(--card)" stroke="var(--border)"/>
+          <text x="20" y="26" font-size="13" font-weight="bold" fill="var(--foreground)">8 位 2's 补码 3 秒读值法（Exam A Q4：10010011 = ?）</text>
+          <text x="20" y="45" font-size="12" fill="var(--muted-foreground)">唯一诀窍：把最左边（MSB）的身价改成负数 -128，后面 7 位照常正数加！</text>
+          <!-- 8 weight cells -->
+          <g text-anchor="middle" font-family="monospace">
+            <!-- MSB -->
+            <rect x="24" y="60" width="70" height="30" rx="4" fill="var(--error)" opacity="0.2" stroke="var(--error)" stroke-width="2"/>
+            <text x="59" y="80" font-size="13" font-weight="bold" fill="var(--error)">-128</text>
+            <rect x="24" y="94" width="70" height="36" rx="4" fill="var(--background)" stroke="var(--error)" stroke-width="2"/>
+            <text x="59" y="118" font-size="18" font-weight="bold" fill="var(--error)">1</text>
+            <!-- 64 -->
+            <rect x="100" y="60" width="64" height="30" rx="4" fill="var(--background)" stroke="var(--border)"/><text x="132" y="80" font-size="12" fill="var(--muted-foreground)">+64</text>
+            <rect x="100" y="94" width="64" height="36" rx="4" fill="var(--background)" stroke="var(--border)"/><text x="132" y="118" font-size="18" fill="var(--muted-foreground)">0</text>
+            <!-- 32 -->
+            <rect x="170" y="60" width="64" height="30" rx="4" fill="var(--background)" stroke="var(--border)"/><text x="202" y="80" font-size="12" fill="var(--muted-foreground)">+32</text>
+            <rect x="170" y="94" width="64" height="36" rx="4" fill="var(--background)" stroke="var(--border)"/><text x="202" y="118" font-size="18" fill="var(--muted-foreground)">0</text>
+            <!-- 16 -->
+            <rect x="240" y="60" width="64" height="30" rx="4" fill="var(--success)" opacity="0.2" stroke="var(--success)"/><text x="272" y="80" font-size="12" font-weight="bold" fill="var(--success)">+16</text>
+            <rect x="240" y="94" width="64" height="36" rx="4" fill="var(--background)" stroke="var(--success)" stroke-width="2"/><text x="272" y="118" font-size="18" font-weight="bold" fill="var(--success)">1</text>
+            <!-- 8 -->
+            <rect x="310" y="60" width="64" height="30" rx="4" fill="var(--background)" stroke="var(--border)"/><text x="342" y="80" font-size="12" fill="var(--muted-foreground)">+8</text>
+            <rect x="310" y="94" width="64" height="36" rx="4" fill="var(--background)" stroke="var(--border)"/><text x="342" y="118" font-size="18" fill="var(--muted-foreground)">0</text>
+            <!-- 4 -->
+            <rect x="380" y="60" width="64" height="30" rx="4" fill="var(--background)" stroke="var(--border)"/><text x="412" y="80" font-size="12" fill="var(--muted-foreground)">+4</text>
+            <rect x="380" y="94" width="64" height="36" rx="4" fill="var(--background)" stroke="var(--border)"/><text x="412" y="118" font-size="18" fill="var(--muted-foreground)">0</text>
+            <!-- 2 -->
+            <rect x="450" y="60" width="64" height="30" rx="4" fill="var(--success)" opacity="0.2" stroke="var(--success)"/><text x="482" y="80" font-size="12" font-weight="bold" fill="var(--success)">+2</text>
+            <rect x="450" y="94" width="64" height="36" rx="4" fill="var(--background)" stroke="var(--success)" stroke-width="2"/><text x="482" y="118" font-size="18" font-weight="bold" fill="var(--success)">1</text>
+            <!-- 1 -->
+            <rect x="520" y="60" width="64" height="30" rx="4" fill="var(--success)" opacity="0.2" stroke="var(--success)"/><text x="552" y="80" font-size="12" font-weight="bold" fill="var(--success)">+1</text>
+            <rect x="520" y="94" width="64" height="36" rx="4" fill="var(--background)" stroke="var(--success)" stroke-width="2"/><text x="552" y="118" font-size="18" font-weight="bold" fill="var(--success)">1</text>
+          </g>
+          <text x="320" y="162" text-anchor="middle" font-size="15" font-weight="bold" fill="var(--foreground)">把亮着“1”的格子加起来： -128 + 16 + 2 + 1 = -109 !</text>
+        </svg>`,
+
+      grayBcd: `
+        <svg viewBox="0 0 640 190" xmlns="http://www.w3.org/2000/svg">
+          <rect x="0" y="0" width="640" height="190" rx="8" fill="var(--card)" stroke="var(--border)"/>
+          <text x="20" y="25" font-size="13" font-weight="bold" fill="var(--foreground)">Binary → Gray 异或连线图（学习通作业 1 错题：101101 → 111011）</text>
+          <!-- Top Binary row -->
+          <text x="20" y="67" font-size="12" font-weight="bold" fill="var(--primary)">Binary:</text>
+          <g font-family="monospace" font-size="16" font-weight="bold" text-anchor="middle">
+            <rect x="95" y="45" width="52" height="34" rx="5" fill="var(--background)" stroke="var(--primary)" stroke-width="2"/><text x="121" y="68" fill="var(--primary)">1</text>
+            <rect x="180" y="45" width="52" height="34" rx="5" fill="var(--background)" stroke="var(--primary)"/><text x="206" y="68" fill="var(--foreground)">0</text>
+            <rect x="265" y="45" width="52" height="34" rx="5" fill="var(--background)" stroke="var(--primary)"/><text x="291" y="68" fill="var(--foreground)">1</text>
+            <rect x="350" y="45" width="52" height="34" rx="5" fill="var(--background)" stroke="var(--primary)"/><text x="376" y="68" fill="var(--foreground)">1</text>
+            <rect x="435" y="45" width="52" height="34" rx="5" fill="var(--background)" stroke="var(--primary)"/><text x="461" y="68" fill="var(--foreground)">0</text>
+            <rect x="520" y="45" width="52" height="34" rx="5" fill="var(--background)" stroke="var(--primary)"/><text x="546" y="68" fill="var(--foreground)">1</text>
+          </g>
+          <!-- XOR arrows -->
+          <g font-size="12" text-anchor="middle" fill="var(--success)" font-weight="bold">
+            <text x="121" y="106">照抄 ↓</text>
+            <text x="206" y="106">1⊕0 ↓</text>
+            <text x="291" y="106">0⊕1 ↓</text>
+            <text x="376" y="106">1⊕1 ↓</text>
+            <text x="461" y="106">1⊕0 ↓</text>
+            <text x="546" y="106">0⊕1 ↓</text>
+          </g>
+          <!-- Bottom Gray row -->
+          <text x="20" y="147" font-size="12" font-weight="bold" fill="var(--success)">Gray:</text>
+          <g font-family="monospace" font-size="16" font-weight="bold" text-anchor="middle">
+            <rect x="95" y="122" width="52" height="34" rx="5" fill="var(--background)" stroke="var(--success)" stroke-width="2"/><text x="121" y="145" fill="var(--success)">1</text>
+            <rect x="180" y="122" width="52" height="34" rx="5" fill="var(--background)" stroke="var(--success)" stroke-width="2"/><text x="206" y="145" fill="var(--success)">1</text>
+            <rect x="265" y="122" width="52" height="34" rx="5" fill="var(--background)" stroke="var(--success)" stroke-width="2"/><text x="291" y="145" fill="var(--success)">1</text>
+            <rect x="350" y="122" width="52" height="34" rx="5" fill="var(--background)" stroke="var(--success)" stroke-width="2"/><text x="376" y="145" fill="var(--success)">0</text>
+            <rect x="435" y="122" width="52" height="34" rx="5" fill="var(--background)" stroke="var(--success)" stroke-width="2"/><text x="461" y="145" fill="var(--success)">1</text>
+            <rect x="520" y="122" width="52" height="34" rx="5" fill="var(--background)" stroke="var(--success)" stroke-width="2"/><text x="546" y="145" fill="var(--success)">1</text>
+          </g>
+          <text x="320" y="177" text-anchor="middle" font-size="12" fill="var(--muted-foreground)">规则：异或 ⊕ 就是“不同为 1，相同为 0”！每次拿上面紧挨着的两个原 Binary 比就行。</text>
+        </svg>`,
+
+      logicGates: `
+        <svg viewBox="0 0 640 250" xmlns="http://www.w3.org/2000/svg">
+          <rect x="0" y="0" width="640" height="250" rx="8" fill="var(--card)" stroke="var(--border)"/>
+          <text x="20" y="25" font-size="13" font-weight="bold" fill="var(--foreground)">Floyd 英文试卷 7 大逻辑门标准符号（记住：输出端有圆圈 ○ = 取反！）</text>
+          <!-- Row 1: NOT, AND, OR, NAND -->
+          <!-- NOT -->
+          <g transform="translate(20,42)">
+            <line x1="0" y1="28" x2="22" y2="28" stroke="var(--foreground)" stroke-width="2"/>
+            <polygon points="22,8 22,48 64,28" fill="var(--background)" stroke="var(--primary)" stroke-width="2.2"/>
+            <circle cx="70" cy="28" r="5" fill="var(--background)" stroke="var(--error)" stroke-width="2.2"/>
+            <line x1="75" y1="28" x2="96" y2="28" stroke="var(--foreground)" stroke-width="2"/>
+            <text x="48" y="68" text-anchor="middle" font-size="12" font-weight="bold" fill="var(--foreground)">NOT (A')</text>
+            <text x="48" y="83" text-anchor="middle" font-size="11" fill="var(--muted-foreground)">0变1, 1变0</text>
+          </g>
+          <!-- AND -->
+          <g transform="translate(165,42)">
+            <line x1="0" y1="18" x2="22" y2="18" stroke="var(--foreground)" stroke-width="2"/>
+            <line x1="0" y1="38" x2="22" y2="38" stroke="var(--foreground)" stroke-width="2"/>
+            <path d="M22,8 L52,8 A20,20 0 0,1 52,48 L22,48 Z" fill="var(--background)" stroke="var(--primary)" stroke-width="2.2"/>
+            <line x1="72" y1="28" x2="96" y2="28" stroke="var(--foreground)" stroke-width="2"/>
+            <text x="48" y="68" text-anchor="middle" font-size="12" font-weight="bold" fill="var(--foreground)">AND (A·B)</text>
+            <text x="48" y="83" text-anchor="middle" font-size="11" fill="var(--muted-foreground)">像字母D · 全1才1</text>
+          </g>
+          <!-- OR -->
+          <g transform="translate(320,42)">
+            <line x1="0" y1="18" x2="27" y2="18" stroke="var(--foreground)" stroke-width="2"/>
+            <line x1="0" y1="38" x2="27" y2="38" stroke="var(--foreground)" stroke-width="2"/>
+            <path d="M20,8 Q34,28 20,48 L46,48 Q68,48 78,28 Q68,8 46,8 Z" fill="var(--background)" stroke="var(--primary)" stroke-width="2.2"/>
+            <line x1="78" y1="28" x2="100" y2="28" stroke="var(--foreground)" stroke-width="2"/>
+            <text x="50" y="68" text-anchor="middle" font-size="12" font-weight="bold" fill="var(--foreground)">OR (A+B)</text>
+            <text x="50" y="83" text-anchor="middle" font-size="11" fill="var(--muted-foreground)">火箭头 · 有1就1</text>
+          </g>
+          <!-- NAND -->
+          <g transform="translate(475,42)">
+            <line x1="0" y1="18" x2="22" y2="18" stroke="var(--foreground)" stroke-width="2"/>
+            <line x1="0" y1="38" x2="22" y2="38" stroke="var(--foreground)" stroke-width="2"/>
+            <path d="M22,8 L52,8 A20,20 0 0,1 52,48 L22,48 Z" fill="var(--background)" stroke="var(--success)" stroke-width="2.2"/>
+            <circle cx="78" cy="28" r="5" fill="var(--background)" stroke="var(--error)" stroke-width="2.2"/>
+            <line x1="83" y1="28" x2="104" y2="28" stroke="var(--foreground)" stroke-width="2"/>
+            <text x="52" y="68" text-anchor="middle" font-size="12" font-weight="bold" fill="var(--success)">NAND ★万能门</text>
+            <text x="52" y="83" text-anchor="middle" font-size="11" fill="var(--muted-foreground)">有0就1 (D+○)</text>
+          </g>
+          <!-- Row 2: NOR, XOR, XNOR -->
+          <!-- NOR -->
+          <g transform="translate(75,148)">
+            <line x1="0" y1="18" x2="27" y2="18" stroke="var(--foreground)" stroke-width="2"/>
+            <line x1="0" y1="38" x2="27" y2="38" stroke="var(--foreground)" stroke-width="2"/>
+            <path d="M20,8 Q34,28 20,48 L46,48 Q68,48 78,28 Q68,8 46,8 Z" fill="var(--background)" stroke="var(--success)" stroke-width="2.2"/>
+            <circle cx="84" cy="28" r="5" fill="var(--background)" stroke="var(--error)" stroke-width="2.2"/>
+            <line x1="89" y1="28" x2="110" y2="28" stroke="var(--foreground)" stroke-width="2"/>
+            <text x="55" y="68" text-anchor="middle" font-size="12" font-weight="bold" fill="var(--success)">NOR ★万能门</text>
+            <text x="55" y="83" text-anchor="middle" font-size="11" fill="var(--muted-foreground)">有1就0 (火箭+○)</text>
+          </g>
+          <!-- XOR -->
+          <g transform="translate(260,148)">
+            <line x1="0" y1="18" x2="24" y2="18" stroke="var(--foreground)" stroke-width="2"/>
+            <line x1="0" y1="38" x2="24" y2="38" stroke="var(--foreground)" stroke-width="2"/>
+            <path d="M16,8 Q30,28 16,48" fill="none" stroke="var(--primary)" stroke-width="2.2"/>
+            <path d="M24,8 Q38,28 24,48 L50,48 Q72,48 82,28 Q72,8 50,8 Z" fill="var(--background)" stroke="var(--primary)" stroke-width="2.2"/>
+            <line x1="82" y1="28" x2="104" y2="28" stroke="var(--foreground)" stroke-width="2"/>
+            <text x="55" y="68" text-anchor="middle" font-size="12" font-weight="bold" fill="var(--foreground)">XOR (A ⊕ B)</text>
+            <text x="55" y="83" text-anchor="middle" font-size="11" fill="var(--muted-foreground)">双弧屁股 · 不同为1</text>
+          </g>
+          <!-- XNOR -->
+          <g transform="translate(445,148)">
+            <line x1="0" y1="18" x2="24" y2="18" stroke="var(--foreground)" stroke-width="2"/>
+            <line x1="0" y1="38" x2="24" y2="38" stroke="var(--foreground)" stroke-width="2"/>
+            <path d="M16,8 Q30,28 16,48" fill="none" stroke="var(--primary)" stroke-width="2.2"/>
+            <path d="M24,8 Q38,28 24,48 L50,48 Q72,48 82,28 Q72,8 50,8 Z" fill="var(--background)" stroke="var(--primary)" stroke-width="2.2"/>
+            <circle cx="88" cy="28" r="5" fill="var(--background)" stroke="var(--error)" stroke-width="2.2"/>
+            <line x1="93" y1="28" x2="112" y2="28" stroke="var(--foreground)" stroke-width="2"/>
+            <text x="58" y="68" text-anchor="middle" font-size="12" font-weight="bold" fill="var(--foreground)">XNOR (A ⊙ B)</text>
+            <text x="58" y="83" text-anchor="middle" font-size="11" fill="var(--muted-foreground)">双弧+○ · 相同为1</text>
+          </g>
+        </svg>`,
+
+      kmapWrap: `
+        <svg viewBox="0 0 640 225" xmlns="http://www.w3.org/2000/svg">
+          <rect x="0" y="0" width="640" height="225" rx="8" fill="var(--card)" stroke="var(--border)"/>
+          <text x="18" y="24" font-size="13" font-weight="bold" fill="var(--foreground)">左：4 变量卡诺图格雷码顺序 + 四角穿墙  |  右：真题 Exam A II.4 “0 杀手”秒杀法</text>
+          <!-- Left: 4x4 K-Map -->
+          <g transform="translate(22,38)" font-family="monospace" font-size="12" text-anchor="middle">
+            <text x="26" y="16" font-weight="bold" fill="var(--muted-foreground)">AB\\CD</text>
+            <text x="72" y="16" font-weight="bold" fill="var(--primary)">00</text>
+            <text x="118" y="16" font-weight="bold" fill="var(--primary)">01</text>
+            <text x="164" y="16" font-weight="bold" fill="var(--error)">11</text>
+            <text x="210" y="16" font-weight="bold" fill="var(--error)">10</text>
+            <!-- Rows -->
+            <text x="26" y="45" font-weight="bold" fill="var(--primary)">00</text>
+            <text x="26" y="81" font-weight="bold" fill="var(--primary)">01</text>
+            <text x="26" y="117" font-weight="bold" fill="var(--error)">11</text>
+            <text x="26" y="153" font-weight="bold" fill="var(--error)">10</text>
+            <!-- Grid -->
+            <rect x="49" y="24" width="184" height="144" fill="var(--background)" stroke="var(--border)" stroke-width="1.5"/>
+            <line x1="95" y1="24" x2="95" y2="168" stroke="var(--border)"/>
+            <line x1="141" y1="24" x2="141" y2="168" stroke="var(--border)"/>
+            <line x1="187" y1="24" x2="187" y2="168" stroke="var(--border)"/>
+            <line x1="49" y1="60" x2="233" y2="60" stroke="var(--border)"/>
+            <line x1="49" y1="96" x2="233" y2="96" stroke="var(--border)"/>
+            <line x1="49" y1="132" x2="233" y2="132" stroke="var(--border)"/>
+            <!-- 4 corner highlight -->
+            <rect x="52" y="27" width="40" height="30" rx="6" fill="var(--success)" opacity="0.22" stroke="var(--success)" stroke-dasharray="3 2"/>
+            <rect x="190" y="27" width="40" height="30" rx="6" fill="var(--success)" opacity="0.22" stroke="var(--success)" stroke-dasharray="3 2"/>
+            <rect x="52" y="135" width="40" height="30" rx="6" fill="var(--success)" opacity="0.22" stroke="var(--success)" stroke-dasharray="3 2"/>
+            <rect x="190" y="135" width="40" height="30" rx="6" fill="var(--success)" opacity="0.22" stroke="var(--success)" stroke-dasharray="3 2"/>
+            <!-- Numbers -->
+            <text x="72" y="46" font-weight="bold" fill="var(--success)">0</text><text x="118" y="46" fill="var(--foreground)">1</text><text x="164" y="46" fill="var(--foreground)">3</text><text x="210" y="46" font-weight="bold" fill="var(--success)">2</text>
+            <text x="72" y="82" fill="var(--foreground)">4</text><text x="118" y="82" fill="var(--foreground)">5</text><text x="164" y="82" fill="var(--foreground)">7</text><text x="210" y="82" fill="var(--foreground)">6</text>
+            <text x="72" y="118" fill="var(--foreground)">12</text><text x="118" y="118" fill="var(--foreground)">13</text><text x="164" y="118" fill="var(--foreground)">15</text><text x="210" y="118" fill="var(--foreground)">14</text>
+            <text x="72" y="154" font-weight="bold" fill="var(--success)">8</text><text x="118" y="154" fill="var(--foreground)">9</text><text x="164" y="154" fill="var(--foreground)">11</text><text x="210" y="154" font-weight="bold" fill="var(--success)">10</text>
+            <text x="141" y="182" font-size="11" fill="var(--success)">绿色四角 0,2,8,10 穿墙合圈 = B'D'</text>
+          </g>
+          <!-- Right: Exam A II.4 0-Killer -->
+          <g transform="translate(310,42)" font-family="monospace" font-size="12" text-anchor="middle">
+            <text x="150" y="12" font-size="12" font-weight="bold" fill="var(--foreground)">F = A(B+C')(A'+C)... 标0后仅111存活!</text>
+            <text x="30" y="38" fill="var(--muted-foreground)">A\\BC</text>
+            <text x="85" y="38" fill="var(--primary)">00</text><text x="140" y="38" fill="var(--primary)">01</text><text x="195" y="38" fill="var(--primary)">11</text><text x="250" y="38" fill="var(--primary)">10</text>
+            <text x="30" y="72" fill="var(--primary)">0</text><text x="30" y="116" fill="var(--primary)">1</text>
+            <rect x="58" y="46" width="220" height="90" fill="var(--background)" stroke="var(--border)" stroke-width="1.5"/>
+            <line x1="113" y1="46" x2="113" y2="136" stroke="var(--border)"/><line x1="168" y1="46" x2="168" y2="136" stroke="var(--border)"/><line x1="223" y1="46" x2="223" y2="136" stroke="var(--border)"/>
+            <line x1="58" y1="91" x2="278" y2="91" stroke="var(--border)"/>
+            <!-- Killed 0 cells -->
+            <rect x="60" y="48" width="216" height="41" fill="var(--error)" opacity="0.14"/>
+            <rect x="60" y="93" width="106" height="41" fill="var(--error)" opacity="0.14"/>
+            <rect x="225" y="93" width="51" height="41" fill="var(--error)" opacity="0.14"/>
+            <!-- Surviving 1 cell -->
+            <rect x="171" y="94" width="49" height="39" rx="6" fill="var(--success)" opacity="0.25" stroke="var(--success)" stroke-width="2.2"/>
+            <text x="85" y="73" fill="var(--error)">0</text><text x="140" y="73" fill="var(--error)">0</text><text x="195" y="73" fill="var(--error)">0</text><text x="250" y="73" fill="var(--error)">0</text>
+            <text x="85" y="118" fill="var(--error)">0</text><text x="140" y="118" fill="var(--error)">0</text><text x="195" y="119" font-size="16" font-weight="bold" fill="var(--success)">1</text><text x="250" y="118" fill="var(--error)">0</text>
+            <text x="165" y="158" font-size="12" font-weight="bold" fill="var(--success)">仅 111 存活 ⇒ Min SOP = ABC!</text>
+            <text x="165" y="175" font-size="11" fill="var(--muted-foreground)">红格全被 POS 括号杀成 0</text>
+          </g>
+        </svg>`,
+
+      fullAdder: `
+        <svg viewBox="0 0 640 190" xmlns="http://www.w3.org/2000/svg">
+          <rect x="0" y="0" width="640" height="190" rx="8" fill="var(--card)" stroke="var(--border)"/>
+          <text x="20" y="25" font-size="13" font-weight="bold" fill="var(--foreground)">真题 Exam A III.3：1 个全加器 (FA) = 2 个半加器 (HA) + 1 个或门 (OR)</text>
+          <!-- Inputs -->
+          <text x="22" y="65" font-size="13" font-weight="bold" fill="var(--primary)">A</text>
+          <text x="22" y="95" font-size="13" font-weight="bold" fill="var(--primary)">B</text>
+          <text x="16" y="140" font-size="13" font-weight="bold" fill="var(--success)">Cin</text>
+          <line x1="40" y1="60" x2="100" y2="60" stroke="var(--foreground)" stroke-width="2"/>
+          <line x1="40" y1="90" x2="100" y2="90" stroke="var(--foreground)" stroke-width="2"/>
+          <!-- HA1 -->
+          <rect x="100" y="44" width="105" height="64" rx="6" fill="var(--background)" stroke="var(--primary)" stroke-width="2.2"/>
+          <text x="152" y="72" text-anchor="middle" font-size="13" font-weight="bold" fill="var(--primary)">HA 1</text>
+          <text x="152" y="92" text-anchor="middle" font-size="11" fill="var(--muted-foreground)">先算 A + B</text>
+          <!-- HA1 outputs -->
+          <line x1="205" y1="62" x2="290" y2="62" stroke="var(--foreground)" stroke-width="2"/>
+          <text x="247" y="55" text-anchor="middle" font-size="11" fill="var(--muted-foreground)">S1 (A⊕B)</text>
+          <polyline points="205,92 240,92 240,152 465,152" fill="none" stroke="var(--error)" stroke-width="2"/>
+          <text x="345" y="168" text-anchor="middle" font-size="11" fill="var(--error)">C1 = A·B (第1个进位)</text>
+          <!-- Cin to HA2 -->
+          <polyline points="46,136 258,136 258,92 290,92" fill="none" stroke="var(--success)" stroke-width="2"/>
+          <!-- HA2 -->
+          <rect x="290" y="44" width="115" height="64" rx="6" fill="var(--background)" stroke="var(--primary)" stroke-width="2.2"/>
+          <text x="347" y="72" text-anchor="middle" font-size="13" font-weight="bold" fill="var(--primary)">HA 2</text>
+          <text x="347" y="92" text-anchor="middle" font-size="11" fill="var(--muted-foreground)">再加 Cin</text>
+          <!-- Final Sum -->
+          <line x1="405" y1="62" x2="575" y2="62" stroke="var(--primary)" stroke-width="2.5"/>
+          <text x="582" y="66" font-size="13" font-weight="bold" fill="var(--primary)">Σ (Sum)</text>
+          <!-- C2 to OR -->
+          <polyline points="405,92 435,92 435,126 465,126" fill="none" stroke="var(--error)" stroke-width="2"/>
+          <!-- OR gate -->
+          <path d="M460,115 Q474,139 460,163 L490,163 Q514,163 526,139 Q514,115 490,115 Z" fill="var(--background)" stroke="var(--error)" stroke-width="2.2"/>
+          <text x="492" y="143" text-anchor="middle" font-size="12" font-weight="bold" fill="var(--error)">OR</text>
+          <line x1="526" y1="139" x2="575" y2="139" stroke="var(--error)" stroke-width="2.5"/>
+          <text x="582" y="143" font-size="13" font-weight="bold" fill="var(--error)">Cout</text>
+        </svg>`,
+
+      sevenSegMux: `
+        <svg viewBox="0 0 640 230" xmlns="http://www.w3.org/2000/svg">
+          <rect x="0" y="0" width="640" height="230" rx="8" fill="var(--card)" stroke="var(--border)"/>
+          <text x="18" y="24" font-size="13" font-weight="bold" fill="var(--foreground)">左：74HC47 七段数码管 a–g 分布  |  右：74HC151 (8选1 MUX) 实现 Y = A'C + BC'</text>
+          <!-- Left: 7-Segment Display -->
+          <g transform="translate(55,42)">
+            <rect x="0" y="0" width="136" height="170" rx="10" fill="var(--background)" stroke="var(--border)" stroke-width="1.5"/>
+            <!-- a -->
+            <polygon points="34,20 102,20 94,30 42,30" fill="var(--primary)"/>
+            <text x="68" y="16" text-anchor="middle" font-size="12" font-weight="bold" fill="var(--primary)">a (顶)</text>
+            <!-- b -->
+            <polygon points="104,24 104,78 94,70 94,32" fill="var(--primary)"/>
+            <text x="118" y="56" text-anchor="middle" font-size="12" font-weight="bold" fill="var(--primary)">b</text>
+            <!-- c -->
+            <polygon points="104,88 104,142 94,134 94,96" fill="var(--primary)"/>
+            <text x="118" y="120" text-anchor="middle" font-size="12" font-weight="bold" fill="var(--primary)">c</text>
+            <!-- d -->
+            <polygon points="34,146 102,146 94,136 42,136" fill="var(--primary)"/>
+            <text x="68" y="162" text-anchor="middle" font-size="12" font-weight="bold" fill="var(--primary)">d (底)</text>
+            <!-- e -->
+            <polygon points="32,88 32,142 42,134 42,96" fill="var(--primary)"/>
+            <text x="18" y="120" text-anchor="middle" font-size="12" font-weight="bold" fill="var(--primary)">e</text>
+            <!-- f -->
+            <polygon points="32,24 32,78 42,70 42,32" fill="var(--primary)"/>
+            <text x="18" y="56" text-anchor="middle" font-size="12" font-weight="bold" fill="var(--primary)">f</text>
+            <!-- g (highlighted red as classic fault) -->
+            <polygon points="36,83 44,77 92,77 100,83 92,89 44,89" fill="var(--error)"/>
+            <text x="68" y="74" text-anchor="middle" font-size="12" font-weight="bold" fill="var(--error)">g (中横)</text>
+          </g>
+          <!-- Right: 74HC151 MUX -->
+          <g transform="translate(260,38)" font-family="monospace" font-size="11">
+            <rect x="95" y="8" width="135" height="148" rx="6" fill="var(--background)" stroke="var(--primary)" stroke-width="2"/>
+            <text x="162" y="75" text-anchor="middle" font-size="13" font-weight="bold" fill="var(--primary)">74HC151</text>
+            <text x="162" y="92" text-anchor="middle" font-size="11" fill="var(--muted-foreground)">8-to-1 MUX</text>
+            <!-- Inputs D0-D7 -->
+            <text x="102" y="24" fill="var(--muted-foreground)">D0</text><line x1="60" y1="20" x2="95" y2="20" stroke="var(--muted-foreground)" stroke-width="1.5"/><text x="12" y="24" fill="var(--muted-foreground)">GND (0)</text>
+            <text x="102" y="42" fill="var(--success)" font-weight="bold">D1</text><line x1="60" y1="38" x2="95" y2="38" stroke="var(--success)" stroke-width="2"/><text x="10" y="42" fill="var(--success)" font-weight="bold">+5V (1)</text>
+            <text x="102" y="60" fill="var(--success)" font-weight="bold">D2</text><line x1="60" y1="56" x2="95" y2="56" stroke="var(--success)" stroke-width="2"/><text x="10" y="60" fill="var(--success)" font-weight="bold">+5V (1)</text>
+            <text x="102" y="78" fill="var(--success)" font-weight="bold">D3</text><line x1="60" y1="74" x2="95" y2="74" stroke="var(--success)" stroke-width="2"/><text x="10" y="78" fill="var(--success)" font-weight="bold">+5V (1)</text>
+            <text x="102" y="96" fill="var(--muted-foreground)">D4</text><line x1="60" y1="92" x2="95" y2="92" stroke="var(--muted-foreground)" stroke-width="1.5"/><text x="12" y="96" fill="var(--muted-foreground)">GND (0)</text>
+            <text x="102" y="114" fill="var(--muted-foreground)">D5</text><line x1="60" y1="110" x2="95" y2="110" stroke="var(--muted-foreground)" stroke-width="1.5"/><text x="12" y="114" fill="var(--muted-foreground)">GND (0)</text>
+            <text x="102" y="132" fill="var(--success)" font-weight="bold">D6</text><line x1="60" y1="128" x2="95" y2="128" stroke="var(--success)" stroke-width="2"/><text x="10" y="132" fill="var(--success)" font-weight="bold">+5V (1)</text>
+            <text x="102" y="150" fill="var(--muted-foreground)">D7</text><line x1="60" y1="146" x2="95" y2="146" stroke="var(--muted-foreground)" stroke-width="1.5"/><text x="12" y="150" fill="var(--muted-foreground)">GND (0)</text>
+            <!-- Output Y -->
+            <line x1="230" y1="80" x2="285" y2="80" stroke="var(--primary)" stroke-width="2.5"/>
+            <text x="292" y="84" font-size="13" font-weight="bold" fill="var(--primary)">Y</text>
+            <!-- Select lines at bottom -->
+            <line x1="125" y1="156" x2="125" y2="174" stroke="var(--primary)" stroke-width="2"/><text x="125" y="186" text-anchor="middle" font-weight="bold" fill="var(--primary)">S2=A</text>
+            <line x1="162" y1="156" x2="162" y2="174" stroke="var(--primary)" stroke-width="2"/><text x="162" y="186" text-anchor="middle" font-weight="bold" fill="var(--primary)">S1=B</text>
+            <line x1="199" y1="156" x2="199" y2="174" stroke="var(--primary)" stroke-width="2"/><text x="199" y="186" text-anchor="middle" font-weight="bold" fill="var(--primary)">S0=C</text>
+            <text x="292" y="148" text-anchor="middle" fill="var(--error)" font-weight="bold">EN' 接 GND!</text>
+          </g>
+        </svg>`,
+
+      latchVsEdge: `
+        <svg viewBox="0 0 640 215" xmlns="http://www.w3.org/2000/svg">
+          <rect x="0" y="0" width="640" height="215" rx="8" fill="var(--card)" stroke="var(--border)"/>
+          <text x="18" y="23" font-size="13" font-weight="bold" fill="var(--foreground)">一图秒懂：电平触发（锁存器）vs 上升沿触发（D 触发器）</text>
+          <!-- CLK -->
+          <text x="16" y="60" font-size="12" font-weight="bold" fill="var(--foreground)">CLK</text>
+          <polyline points="85,70 150,70 150,40 330,40 330,70 460,70 460,40 595,40" fill="none" stroke="var(--foreground)" stroke-width="2"/>
+          <!-- Rising edge markers -->
+          <line x1="150" y1="36" x2="150" y2="196" stroke="var(--primary)" stroke-dasharray="3 3" stroke-width="1.5"/>
+          <line x1="460" y1="36" x2="460" y2="196" stroke="var(--primary)" stroke-dasharray="3 3" stroke-width="1.5"/>
+          <text x="150" y="34" text-anchor="middle" font-size="11" font-weight="bold" fill="var(--primary)">↑拍照1</text>
+          <text x="460" y="34" text-anchor="middle" font-size="11" font-weight="bold" fill="var(--primary)">↑拍照2</text>
+          <!-- D input (wiggles while CLK=1!) -->
+          <text x="16" y="106" font-size="12" font-weight="bold" fill="var(--muted-foreground)">输入 D</text>
+          <polyline points="85,115 130,115 130,85 210,85 210,115 265,115 265,85 380,85 380,115 595,115" fill="none" stroke="var(--muted-foreground)" stroke-width="2.2"/>
+          <text x="238" y="103" text-anchor="middle" font-size="11" fill="var(--error)">抖动!</text>
+          <!-- Latch Q (follows wiggle during CLK=1!) -->
+          <text x="12" y="150" font-size="11" font-weight="bold" fill="var(--error)">锁存器 Q</text>
+          <polyline points="85,158 150,158 150,128 210,128 210,158 265,158 265,128 595,128" fill="none" stroke="var(--error)" stroke-width="2.4"/>
+          <text x="395" y="148" font-size="11" fill="var(--error)">高电平期间跟着抖!</text>
+          <!-- Edge FF Q (only changes at ↑!) -->
+          <text x="12" y="192" font-size="11" font-weight="bold" fill="var(--success)">触发器 Q</text>
+          <polyline points="85,198 150,198 150,170 460,170 460,198 595,198" fill="none" stroke="var(--success)" stroke-width="2.6"/>
+          <text x="305" y="189" text-anchor="middle" font-size="11" font-weight="bold" fill="var(--success)">完全无视中间抖动，只在 ↑ 瞬间变!</text>
+        </svg>`,
+
+      timer555: `
+        <svg viewBox="0 0 640 215" xmlns="http://www.w3.org/2000/svg">
+          <rect x="0" y="0" width="640" height="215" rx="8" fill="var(--card)" stroke="var(--border)"/>
+          <text x="18" y="24" font-size="13" font-weight="bold" fill="var(--foreground)">555 多谐振荡器充放电路径图（一眼懂为什么占空比永远 &gt; 50%！）</text>
+          <!-- Vcc -->
+          <line x1="90" y1="42" x2="310" y2="42" stroke="var(--foreground)" stroke-width="2"/>
+          <text x="58" y="46" font-size="12" font-weight="bold" fill="var(--error)">+Vcc</text>
+          <!-- R1 -->
+          <line x1="120" y1="42" x2="120" y2="58" stroke="var(--foreground)" stroke-width="2"/>
+          <rect x="106" y="58" width="28" height="36" rx="3" fill="var(--background)" stroke="var(--error)" stroke-width="2"/>
+          <text x="120" y="80" text-anchor="middle" font-size="11" font-weight="bold" fill="var(--error)">R1</text>
+          <!-- Pin 7 node -->
+          <line x1="120" y1="94" x2="120" y2="112" stroke="var(--foreground)" stroke-width="2"/>
+          <circle cx="120" cy="103" r="3.5" fill="var(--foreground)"/>
+          <line x1="120" y1="103" x2="220" y2="103" stroke="var(--primary)" stroke-width="2"/>
+          <text x="170" y="98" text-anchor="middle" font-size="11" fill="var(--primary)">Pin 7 (DISCH)</text>
+          <!-- R2 -->
+          <rect x="106" y="112" width="28" height="36" rx="3" fill="var(--background)" stroke="var(--primary)" stroke-width="2"/>
+          <text x="120" y="134" text-anchor="middle" font-size="11" font-weight="bold" fill="var(--primary)">R2</text>
+          <!-- Pin 6/2 node & C1 -->
+          <line x1="120" y1="148" x2="120" y2="170" stroke="var(--foreground)" stroke-width="2"/>
+          <circle cx="120" cy="158" r="3.5" fill="var(--foreground)"/>
+          <line x1="120" y1="158" x2="220" y2="158" stroke="var(--foreground)" stroke-width="1.8"/>
+          <text x="170" y="153" text-anchor="middle" font-size="11" fill="var(--muted-foreground)">Pin 6 &amp; 2</text>
+          <!-- Capacitor C1 -->
+          <line x1="104" y1="170" x2="136" y2="170" stroke="var(--success)" stroke-width="3"/>
+          <line x1="104" y1="178" x2="136" y2="178" stroke="var(--success)" stroke-width="3"/>
+          <text x="86" y="179" font-size="12" font-weight="bold" fill="var(--success)">C1</text>
+          <line x1="120" y1="178" x2="120" y2="196" stroke="var(--foreground)" stroke-width="2"/>
+          <line x1="106" y1="196" x2="134" y2="196" stroke="var(--foreground)" stroke-width="2"/>
+          <!-- 555 IC block -->
+          <rect x="220" y="64" width="110" height="118" rx="6" fill="var(--background)" stroke="var(--foreground)" stroke-width="2"/>
+          <text x="275" y="118" text-anchor="middle" font-size="16" font-weight="bold" fill="var(--foreground)">555</text>
+          <text x="275" y="136" text-anchor="middle" font-size="11" fill="var(--muted-foreground)">Timer IC</text>
+          <line x1="275" y1="42" x2="275" y2="64" stroke="var(--foreground)" stroke-width="1.8"/>
+          <text x="292" y="57" font-size="10" fill="var(--muted-foreground)">8,4</text>
+          <line x1="330" y1="120" x2="375" y2="120" stroke="var(--success)" stroke-width="2.4"/>
+          <text x="352" y="113" text-anchor="middle" font-size="11" font-weight="bold" fill="var(--success)">OUT (3)</text>
+          <!-- Right side explanation boxes -->
+          <rect x="390" y="48" width="232" height="66" rx="6" fill="var(--background)" stroke="var(--error)"/>
+          <text x="402" y="68" font-size="12" font-weight="bold" fill="var(--error)">🔴 充电 (OUT=HIGH)</text>
+          <text x="402" y="86" font-size="12" fill="var(--foreground)">电流必须走 R1 + R2</text>
+          <text x="402" y="104" font-size="12" font-family="monospace" fill="var(--error)">tH = 0.7(R1 + R2)C1</text>
+          <rect x="390" y="126" width="232" height="66" rx="6" fill="var(--background)" stroke="var(--primary)"/>
+          <text x="402" y="146" font-size="12" font-weight="bold" fill="var(--primary)">🔵 放电 (OUT=LOW)</text>
+          <text x="402" y="164" font-size="12" fill="var(--foreground)">Pin 7 接地，只走 R2!</text>
+          <text x="402" y="182" font-size="12" font-family="monospace" fill="var(--primary)">tL = 0.7 · R2 · C1 (永远&lt;tH)</text>
+        </svg>`,
+
+      shiftReg: `
+        <svg viewBox="0 0 640 195" xmlns="http://www.w3.org/2000/svg">
+          <rect x="0" y="0" width="640" height="195" rx="8" fill="var(--card)" stroke="var(--border)"/>
+          <text x="18" y="24" font-size="13" font-weight="bold" fill="var(--foreground)">4 位移位寄存器“传送带” + Ring (Q绕回=n态) vs Johnson (Q'绕回=2n态)</text>
+          <!-- Feedback paths on top -->
+          <polyline points="560,82 585,82 585,42 75,42 75,82 100,82" fill="none" stroke="var(--success)" stroke-width="2" stroke-dasharray="5 3"/>
+          <text x="330" y="38" text-anchor="middle" font-size="11" font-weight="bold" fill="var(--success)">Ring Counter：把 Q3 直接绕回 D0（状态数 = n）</text>
+          <!-- 4 D Flip-Flops -->
+          <g font-family="monospace" font-size="12">
+            <!-- FF0 -->
+            <rect x="100" y="64" width="84" height="68" rx="6" fill="var(--background)" stroke="var(--primary)" stroke-width="2"/>
+            <text x="112" y="86" fill="var(--foreground)">D0</text><text x="164" y="86" fill="var(--primary)" font-weight="bold">Q0</text>
+            <text x="142" y="124" text-anchor="middle" font-size="11" fill="var(--muted-foreground)">▷CLK</text>
+            <!-- Wire 0->1 -->
+            <line x1="184" y1="82" x2="226" y2="82" stroke="var(--primary)" stroke-width="2.2"/>
+            <!-- FF1 -->
+            <rect x="226" y="64" width="84" height="68" rx="6" fill="var(--background)" stroke="var(--primary)" stroke-width="2"/>
+            <text x="238" y="86" fill="var(--foreground)">D1</text><text x="290" y="86" fill="var(--primary)" font-weight="bold">Q1</text>
+            <text x="268" y="124" text-anchor="middle" font-size="11" fill="var(--muted-foreground)">▷CLK</text>
+            <!-- Wire 1->2 -->
+            <line x1="310" y1="82" x2="352" y2="82" stroke="var(--primary)" stroke-width="2.2"/>
+            <!-- FF2 -->
+            <rect x="352" y="64" width="84" height="68" rx="6" fill="var(--background)" stroke="var(--primary)" stroke-width="2"/>
+            <text x="364" y="86" fill="var(--foreground)">D2</text><text x="416" y="86" fill="var(--primary)" font-weight="bold">Q2</text>
+            <text x="394" y="124" text-anchor="middle" font-size="11" fill="var(--muted-foreground)">▷CLK</text>
+            <!-- Wire 2->3 -->
+            <line x1="436" y1="82" x2="478" y2="82" stroke="var(--primary)" stroke-width="2.2"/>
+            <!-- FF3 -->
+            <rect x="478" y="64" width="84" height="68" rx="6" fill="var(--background)" stroke="var(--primary)" stroke-width="2"/>
+            <text x="490" y="86" fill="var(--foreground)">D3</text><text x="540" y="86" fill="var(--primary)" font-weight="bold">Q3</text>
+            <text x="538" y="114" fill="var(--error)" font-weight="bold">Q3'</text>
+            <text x="518" y="124" text-anchor="middle" font-size="11" fill="var(--muted-foreground)">▷CLK</text>
+          </g>
+          <!-- Serial In -->
+          <line x1="38" y1="82" x2="100" y2="82" stroke="var(--primary)" stroke-width="2.2"/>
+          <text x="16" y="86" font-size="12" font-weight="bold" fill="var(--primary)">SI</text>
+          <!-- Shared CLK bus -->
+          <line x1="60" y1="152" x2="520" y2="152" stroke="var(--foreground)" stroke-width="2"/>
+          <line x1="142" y1="132" x2="142" y2="152" stroke="var(--foreground)" stroke-width="1.8"/>
+          <line x1="268" y1="132" x2="268" y2="152" stroke="var(--foreground)" stroke-width="1.8"/>
+          <line x1="394" y1="132" x2="394" y2="152" stroke="var(--foreground)" stroke-width="1.8"/>
+          <line x1="518" y1="132" x2="518" y2="152" stroke="var(--foreground)" stroke-width="1.8"/>
+          <text x="20" y="156" font-size="12" font-weight="bold" fill="var(--foreground)">CLK</text>
+          <!-- Johnson feedback on bottom -->
+          <polyline points="562,110 605,110 605,174 62,174 62,92 100,92" fill="none" stroke="var(--error)" stroke-width="2" stroke-dasharray="5 3"/>
+          <text x="330" y="189" text-anchor="middle" font-size="11" font-weight="bold" fill="var(--error)">Johnson Counter：把 Q3' 反着绕回 D0（状态数 = 2n，翻倍！）</text>
+        </svg>`,
+
+      countersFsm: `
+        <svg viewBox="0 0 640 235" xmlns="http://www.w3.org/2000/svg">
+          <rect x="0" y="0" width="640" height="235" rx="8" fill="var(--card)" stroke="var(--border)"/>
+          <text x="18" y="23" font-size="13" font-weight="bold" fill="var(--foreground)">上：Mod-13 异步清零接线 (13 = 1101)  |  下：Moore (圆圈输出) vs Mealy (箭头输出)</text>
+          <!-- Top: Mod-13 Async Counter -->
+          <g transform="translate(18,34)" font-family="monospace" font-size="11">
+            <!-- 4 FFs -->
+            <rect x="35" y="10" width="68" height="44" rx="5" fill="var(--background)" stroke="var(--primary)" stroke-width="1.8"/><text x="69" y="36" text-anchor="middle" font-weight="bold" fill="var(--primary)">Q0 (1)</text>
+            <rect x="135" y="10" width="68" height="44" rx="5" fill="var(--background)" stroke="var(--border)" stroke-width="1.5"/><text x="169" y="36" text-anchor="middle" fill="var(--muted-foreground)">Q1 (0)</text>
+            <rect x="235" y="10" width="68" height="44" rx="5" fill="var(--background)" stroke="var(--primary)" stroke-width="1.8"/><text x="269" y="36" text-anchor="middle" font-weight="bold" fill="var(--primary)">Q2 (1)</text>
+            <rect x="335" y="10" width="68" height="44" rx="5" fill="var(--background)" stroke="var(--primary)" stroke-width="1.8"/><text x="369" y="36" text-anchor="middle" font-weight="bold" fill="var(--primary)">Q3 (1)</text>
+            <!-- Ripple CLK links -->
+            <line x1="0" y1="32" x2="35" y2="32" stroke="var(--foreground)" stroke-width="2"/><text x="2" y="26" font-size="10" fill="var(--foreground)">CLK</text>
+            <line x1="103" y1="32" x2="135" y2="32" stroke="var(--foreground)" stroke-width="1.8"/>
+            <line x1="203" y1="32" x2="235" y2="32" stroke="var(--foreground)" stroke-width="1.8"/>
+            <line x1="303" y1="32" x2="335" y2="32" stroke="var(--foreground)" stroke-width="1.8"/>
+            <!-- Q0, Q2, Q3 to NAND -->
+            <polyline points="69,10 69,0 460,0 460,18 485,18" fill="none" stroke="var(--error)" stroke-width="1.8"/>
+            <polyline points="269,10 269,4 452,4 452,32 485,32" fill="none" stroke="var(--error)" stroke-width="1.8"/>
+            <polyline points="369,10 369,8 444,8 444,46 485,46" fill="none" stroke="var(--error)" stroke-width="1.8"/>
+            <!-- NAND gate -->
+            <path d="M485,10 L515,10 A22,22 0 0,1 515,54 L485,54 Z" fill="var(--background)" stroke="var(--error)" stroke-width="2.2"/>
+            <circle cx="543" cy="32" r="5" fill="var(--background)" stroke="var(--error)" stroke-width="2.2"/>
+            <text x="506" y="36" text-anchor="middle" font-size="10" font-weight="bold" fill="var(--error)">NAND</text>
+            <!-- CLR' bus back to all FFs -->
+            <polyline points="548,32 585,32 585,72 69,72 69,54" fill="none" stroke="var(--error)" stroke-width="2"/>
+            <line x1="169" y1="54" x2="169" y2="72" stroke="var(--error)" stroke-width="1.8"/>
+            <line x1="269" y1="54" x2="269" y2="72" stroke="var(--error)" stroke-width="1.8"/>
+            <line x1="369" y1="54" x2="369" y2="72" stroke="var(--error)" stroke-width="1.8"/>
+            <text x="315" y="88" text-anchor="middle" font-size="11" font-weight="bold" fill="var(--error)">刚跳到 13 (Q3=1,Q2=1,Q0=1) → NAND 输出 0 瞬间拉低全部 CLR' 归零！</text>
+          </g>
+          <!-- Divider -->
+          <line x1="16" y1="134" x2="624" y2="134" stroke="var(--border)" stroke-dasharray="4 3"/>
+          <!-- Bottom Left: Moore -->
+          <g transform="translate(26,144)">
+            <text x="125" y="14" text-anchor="middle" font-size="12" font-weight="bold" fill="var(--primary)">Moore 型：输出写在圆圈里</text>
+            <circle cx="55" cy="52" r="26" fill="var(--background)" stroke="var(--primary)" stroke-width="2"/>
+            <text x="55" y="48" text-anchor="middle" font-size="12" font-weight="bold" fill="var(--foreground)">S0</text>
+            <text x="55" y="64" text-anchor="middle" font-size="11" fill="var(--primary)">Out=0</text>
+            <line x1="81" y1="52" x2="168" y2="52" stroke="var(--foreground)" stroke-width="2"/>
+            <polygon points="168,47 178,52 168,57" fill="var(--foreground)"/>
+            <text x="128" y="44" text-anchor="middle" font-size="11" fill="var(--muted-foreground)">In = 1</text>
+            <circle cx="204" cy="52" r="26" fill="var(--background)" stroke="var(--primary)" stroke-width="2"/>
+            <text x="204" y="48" text-anchor="middle" font-size="12" font-weight="bold" fill="var(--foreground)">S1</text>
+            <text x="204" y="64" text-anchor="middle" font-size="11" fill="var(--primary)">Out=1</text>
+          </g>
+          <!-- Bottom Right: Mealy -->
+          <g transform="translate(335,144)">
+            <text x="135" y="14" text-anchor="middle" font-size="12" font-weight="bold" fill="var(--success)">Mealy 型：输出写在箭头上 (输入/输出)</text>
+            <circle cx="55" cy="52" r="24" fill="var(--background)" stroke="var(--success)" stroke-width="2"/>
+            <text x="55" y="56" text-anchor="middle" font-size="13" font-weight="bold" fill="var(--foreground)">S0</text>
+            <line x1="79" y1="52" x2="180" y2="52" stroke="var(--foreground)" stroke-width="2"/>
+            <polygon points="180,47 190,52 180,57" fill="var(--foreground)"/>
+            <text x="134" y="44" text-anchor="middle" font-size="12" font-weight="bold" fill="var(--success)">In=1 / Out=1</text>
+            <circle cx="214" cy="52" r="24" fill="var(--background)" stroke="var(--success)" stroke-width="2"/>
+            <text x="214" y="56" text-anchor="middle" font-size="13" font-weight="bold" fill="var(--foreground)">S1</text>
+          </g>
+        </svg>`,
+
+      adcVisual: `
+        <svg viewBox="0 0 640 205" xmlns="http://www.w3.org/2000/svg">
+          <rect x="0" y="0" width="640" height="205" rx="8" fill="var(--card)" stroke="var(--border)"/>
+          <text x="18" y="23" font-size="13" font-weight="bold" fill="var(--foreground)">左：模拟波 → 采样保持阶梯波 (f_sample &gt; 2 f_max)  |  右：Flash ADC 并行比较梯子</text>
+          <!-- Left: Analog + Stairstep -->
+          <g transform="translate(22,40)">
+            <line x1="10" y1="130" x2="275" y2="130" stroke="var(--border)" stroke-width="1.5"/>
+            <line x1="10" y1="15" x2="10" y2="130" stroke="var(--border)" stroke-width="1.5"/>
+            <!-- Smooth analog wave -->
+            <path d="M15,120 Q85,10 155,70 T268,45" fill="none" stroke="var(--muted-foreground)" stroke-width="2" stroke-dasharray="4 3"/>
+            <!-- Stairstep sample & hold -->
+            <polyline points="15,120 50,120 50,76 85,76 85,48 120,48 120,60 155,60 155,86 190,86 190,94 225,94 225,74 265,74"
+              fill="none" stroke="var(--primary)" stroke-width="2.6"/>
+            <!-- Sample dots -->
+            <circle cx="50" cy="76" r="3.5" fill="var(--error)"/>
+            <circle cx="85" cy="48" r="3.5" fill="var(--error)"/>
+            <circle cx="120" cy="60" r="3.5" fill="var(--error)"/>
+            <circle cx="155" cy="86" r="3.5" fill="var(--error)"/>
+            <circle cx="190" cy="94" r="3.5" fill="var(--error)"/>
+            <circle cx="225" cy="74" r="3.5" fill="var(--error)"/>
+            <text x="142" y="150" text-anchor="middle" font-size="11" fill="var(--primary)">虚线=模拟波 · 实线=阶梯波 · 红点=采样点</text>
+          </g>
+          <!-- Right: Flash ADC -->
+          <g transform="translate(335,38)" font-size="11">
+            <rect x="6" y="10" width="76" height="122" rx="6" fill="var(--background)" stroke="var(--border)"/>
+            <text x="44" y="34" text-anchor="middle" font-weight="bold" fill="var(--foreground)">VREF</text>
+            <text x="44" y="62" text-anchor="middle" fill="var(--muted-foreground)">电阻分压</text>
+            <text x="44" y="80" text-anchor="middle" fill="var(--muted-foreground)">阶梯电压</text>
+            <text x="44" y="114" text-anchor="middle" font-weight="bold" fill="var(--foreground)">GND</text>
+            <!-- Comparators -->
+            <polygon points="108,16 108,42 142,29" fill="var(--background)" stroke="var(--primary)" stroke-width="2"/>
+            <polygon points="108,54 108,80 142,67" fill="var(--background)" stroke="var(--primary)" stroke-width="2"/>
+            <polygon points="108,98 108,124 142,111" fill="var(--background)" stroke="var(--primary)" stroke-width="2"/>
+            <line x1="82" y1="29" x2="108" y2="29" stroke="var(--foreground)" stroke-width="1.5"/>
+            <line x1="82" y1="67" x2="108" y2="67" stroke="var(--foreground)" stroke-width="1.5"/>
+            <line x1="82" y1="111" x2="108" y2="111" stroke="var(--foreground)" stroke-width="1.5"/>
+            <text x="125" y="92" text-anchor="middle" font-weight="bold" fill="var(--muted-foreground)">⋮</text>
+            <!-- Priority Encoder -->
+            <rect x="172" y="16" width="102" height="108" rx="6" fill="var(--background)" stroke="var(--success)" stroke-width="2"/>
+            <text x="223" y="64" text-anchor="middle" font-weight="bold" fill="var(--success)">Priority</text>
+            <text x="223" y="80" text-anchor="middle" font-weight="bold" fill="var(--success)">Encoder</text>
+            <text x="223" y="98" text-anchor="middle" fill="var(--muted-foreground)">输出 n 位数字</text>
+            <line x1="142" y1="29" x2="172" y2="29" stroke="var(--primary)" stroke-width="1.8"/>
+            <line x1="142" y1="67" x2="172" y2="67" stroke="var(--primary)" stroke-width="1.8"/>
+            <line x1="142" y1="111" x2="172" y2="111" stroke="var(--primary)" stroke-width="1.8"/>
+            <text x="145" y="150" text-anchor="middle" font-weight="bold" fill="var(--error)">n 位 Flash 需 2ⁿ - 1 个比较器（3位=7个，最快！）</text>
+          </g>
+        </svg>`
+    };
+
+    // 9 Chapters aligned 1-to-1 with Xuexitong directory (Ch.1–9 + Ch.12), WITH diagrams + plain-language stories!
     const TUTORIAL_MODULES = [
       {
         id: 'ch1',
         shortTitle: 'Ch.1 绪论/波形',
         shortEn: 'Ch.1 Intro & Waveforms',
-        title: 'Chapter 1: Introductory Concepts / 绪论 (1.1–1.2)',
+        title: 'Chapter 1: Introductory Concepts / 绪论与数字波形 (1.1–1.2)',
         sections: [
           {
-            heading: '1.1–1.2 Digital vs. Analog & Digital Waveforms / 数字量、逻辑电平与波形参数',
-            concept: '自然界的温度、声音是连续变化的模拟量（Analog）；数字电路只认离散的 0（LOW）和 1（HIGH），抗干扰极强！数字脉冲波形有 4 个必考英文参数。',
+            heading: '1.1–1.2 为什么要把世界变成 0 和 1？& 看懂数字脉冲波形',
+            story: '现实世界的声音、温度是连续变化的（Analog 模拟量），电线稍微受热电压就从 3.7V 飘成 3.4V，一飘就错。数字电路（Digital）干脆一刀切：高电压全算 1（HIGH），低电压全算 0（LOW）！这样哪怕电压抖一点，只要没跨过红线，数据永远不错。\n\n把 0 和 1 随时间画出来，就是一条起起伏伏的方波（Digital Waveform）。现实里电压不可能 0 秒瞬间跳上去，所以上升和下降都是斜坡，考试专门考下面图里这 4 个词：',
+            diagramKey: 'waveform',
             steps: [
-              'Period (周期 T)：一个完整重复周期的时间；Frequency (频率 f) = 1 / T（单位 Hz）。',
-              'Pulse Width (脉宽 tW)：单个脉冲高电平持续的时间（50% 幅度处测量）。',
-              'Duty Cycle (占空比 D) = (tW / T) × 100%（高电平占整个周期的百分比！）。',
-              'Rise Time (上升时间 tr)：从幅度的 10% 上升到 90% 的时间；Fall Time (下降时间 tf)：从 90% 下降到 10% 的时间。'
+              'Period (周期 T)：波重复一次所花的时间（看图顶部黑线）；Frequency (频率 f) = 1 / T，单位 Hz（1 秒钟跳几次）。',
+              'Pulse Width (脉宽 tW)：高电平持续的宽度，注意是在 50% 高度处量（图中间蓝色圆点之间）。',
+              'Duty Cycle (占空比 D) = (tW / T) × 100%：通俗说就是“高电平占整个周期的百分之几”。',
+              'Rise Time (tr，绿线)：从 10% 爬到 90% 的时间；Fall Time (tf，红线)：从 90% 掉到 10% 的时间（别记成 0% 到 100%！）。'
             ],
-            example: '【波形速算例】若脉冲周期 T = 10 ms，脉宽 tW = 2 ms：\n• Frequency f = 1 / (10 × 10⁻³ s) = 100 Hz；\n• Duty Cycle D = (2 ms / 10 ms) × 100% = 20%！'
+            example: '【一步步算给你看】题目给 T = 10 ms，tW = 2 ms：\n• Step 1 算频率：先把 ms 换算成秒 → 10 ms = 0.01 s → f = 1 / 0.01 = 100 Hz。\n• Step 2 算占空比：D = (2 ms / 10 ms) × 100% = 20%（单位一样直接约掉！）。'
           }
         ]
       },
@@ -274,38 +899,41 @@
         title: 'Chapter 2: Number Systems, Operations, and Codes / 数制与码制 (2.1–2.8)',
         sections: [
           {
-            heading: '2.1–2.2 & 2.5–2.6 Base Conversions / 进制互转（整数 · 小数 · Hex ↔ Octal）',
-            concept: '二进制（Binary）每个位置都有固定身价（Positional Weight）：小数点左从右往左 128, 64, 32, 16, 8, 4, 2, 1；小数点右从左往右 0.5, 0.25, 0.125, 0.0625。',
+            heading: '2.1–2.2 & 2.5–2.6 进制转换：为什么 Hex↔Octal 要用二进制当桥？',
+            story: '我们平时用十进制（逢 10 进 1），每个位置有身价：百位 100、十位 10、个位 1。二进制（Binary）一模一样，只是逢 2 进 1，所以从右往左每个位置的身价每次翻倍：1, 2, 4, 8, 16, 32, 64, 128；小数点右边每次减半：0.5, 0.25, 0.125, 0.0625。\n\n可一串 11110101 人眼根本看不过来！于是工程师发明了两个“压缩包”：把 3 位二进制打包成 1 个八进制（Octal，0~7），把 4 位二进制打包成 1 个十六进制（Hex，0~9 和 A=10..F=15）。所以 Hex 和 Octal 互转，只要“拆包成二进制 → 重新按新长度打包”，10 秒搞定！',
+            diagramKey: 'hexOctBridge',
             steps: [
-              'Binary → Decimal：把所有为 1 的位置身价相加。',
-              'Decimal 整数 → Binary：反复除以 2 取余，商为 0 停，余数从下往上读。',
-              'Decimal 小数 → Binary：反复乘以 2，取走整数部分（0 或 1），从上往下读。',
-              'Hex ↔ Octal（永远用 Binary 做桥）：1 位 Hex = 4 位 Binary（8-4-2-1，A=10..F=15）；1 位 Octal = 3 位 Binary（4-2-1）。'
+              'Binary → Decimal（最简单）：把所有写着“1”的格子身价加起来。例：10110₂ = 16 + 4 + 2 = 22₁₀。',
+              'Decimal 整数 → Binary：“除以 2 取余数”，一直除到商为 0，然后从下往上倒着读余数。',
+              'Decimal 小数 → Binary（Exam A Q1）：“乘以 2 取走整数部分”，然后从上往下顺着读！',
+              'Hex ↔ Octal（看上图！）：① 每个 Hex 拆成 4 位 Binary；② 从最右边起每 3 位切一刀（最左不够补 0）；③ 按 4-2-1 读出八进制！'
             ],
-            example: '【真题 Exam A Q1】0.625₁₀ → Binary：\n0.625×2=1.25(取1) → 0.25×2=0.50(取0) → 0.50×2=1.00(取1) ⇒ 0.101₂。\n【真题 Exam A Q3】F5₁₆ → Octal：\nF(15)=1111, 5=0101 → 11110101 → 右起 3 位切开 011|110|101 ⇒ 365₈！'
+            example: '【Exam A Q1 慢动作】0.625₁₀ 转二进制：\n0.625 × 2 = 1.25 → 拿走 1，剩 0.25\n0.25 × 2 = 0.50 → 拿走 0，剩 0.50\n0.50 × 2 = 1.00 → 拿走 1，剩 0 停！\n从上往下读 ⇒ 0.101₂！（验算：0.5 + 0.125 = 0.625）'
           },
           {
-            heading: '2.3–2.4 1\'s & 2\'s Complement, Signed Subtraction & Overflow / 反码、补码与溢出',
-            concept: '计算机没有负号“-”，用 2\'s Complement（补码）统一表示负数，并把所有减法变成加法！',
+            heading: '2.3–2.4 2\'s 补码：怎么用“纯加法”算减法？怎么 3 秒读出负数？',
+            story: '芯片里只有 0 和 1，没有负号“-”。科学家发明了 2\'s Complement（补码）：把一个正数“全部取反再加 1”就变成它的相反数（负数）！神奇的地方在于：从此计算机根本不需要“减法器”，算 A - B 只要算 A + (-B)，并且读一个 8 位补码的值超简单——看下面这张图！',
+            diagramKey: 'twosComp',
             steps: [
-              '求 2\'s 补码（笨办法绝不错）：① 所有位 0↔1 取反（1\'s 反码）；② 最右边 +1。',
-              '求 2\'s 补码（3 秒快招）：从最右往左找，碰到第一个“1”为止全部照抄，它左边全部取反！',
-              '一眼读出 8 位补码十进制：把最左边 MSB 的权重改成 -128，其余位按正权重相加（若考 1\'s 反码，算完再 +1）。',
-              '补码减法 A - B：先求 B 的 2\'s 补码，再算 A + (B 的补码)，扔掉最左多出的第 9 位进位！',
-              '溢出（Overflow）：8 位范围 -128 ~ +127。只有两个同号数相加（正+正变负，或负+负变正）才可能溢出！'
+              '怎么求 2\'s 补码（通用两步法）：① 所有 0 变 1、1 变 0（得 1\'s 反码）；② 最右边 +1。例：1111 取反得 0000，加 1 得 0001（绝不是 0000！）。',
+              '求 2\'s 补码 3 秒快招：从最右边往左扫，碰到第一个“1”为止照抄，它左边全取反！例：00010011 → 11101101。',
+              '怎么读 8 位补码的值（看上图！）：最左红格算 -128，其余绿格算正数，全加起来！若考 1\'s 反码，算完再 +1。',
+              '怎么做减法 A - B：先求出 B 的 2\'s 补码，然后 A + (B 的补码)，如果最左多出第 9 位进位，直接扔掉！',
+              '溢出（Overflow）：8 位只能装 -128 ~ +127。只有“正+正变成负”或“负+负变成正”（同号相加）才会溢出！'
             ],
-            example: '【高频判断】1111 的 2\'s 补码 = 0001（绝不是 0000！）。\n【Exam A Q4】10010011 (2\'s comp) = -128 + 16 + 2 + 1 = -109。\n【Exam A Q5】11100111 - 00010011 = 11100111 + 11101101 = (1)11010100 ⇒ 11010100。'
+            example: '【Exam A Q5 慢动作】11100111 - 00010011：\nStep 1 求 B(00010011) 的补码 → 右起保留最后的 1，左边全翻得 11101101。\nStep 2 竖式相加：11100111 + 11101101 = (1)11010100。\nStep 3 扔掉括号里的第 9 位进位 ⇒ 11010100！'
           },
           {
-            heading: '2.7–2.8 8421 BCD (+6 Correction), Gray Code & Parity / BCD、格雷码与校验',
-            concept: 'BCD 把十进制的每一位单独拆成 4 位二进制（0000~1001），1010~1111 是 6 个无效禁区。Gray Code 是相邻只翻 1 位的无权码。',
+            heading: '2.7–2.8 BCD 码（为什么 +6？）& 格雷码（为什么只翻 1 位？）& 奇偶校验',
+            story: '电子表/计算器要显示十进制 0~9，所以发明了 BCD 码：把十进制每一位拆开，单独写 4 位二进制（如 16 → 0001 0110）。因为 4 位二进制有 16 个数，BCD 只用 0~9，多出来的 10~15（1010~1111）是 6 个“无效禁区”——每次相加踩进禁区，就加 6（0110）直接跳过去！\n\n另外，机械转盘从 7(0111) 转到 8(1000) 时 4 位一起翻，容易读出错数；于是发明了 Gray Code（格雷码），每次只翻 1 位！怎么把二进制变格雷码？看下面连线图：',
+            diagramKey: 'grayBcd',
             steps: [
-              'BCD 加法：按 4 位一组相加；只要某组和 > 9（1010~1111）或产生进位，就立刻给该组加 0110 (+6) 跳过禁区！',
-              'Binary → Gray：最高位 MSB 照抄，后面相邻两位原 Binary 两两异或（Gᵢ = Bᵢ₊₁ ⊕ Bᵢ）。',
-              'Gray → Binary：最高位 MSB 照抄，用刚算出的前一位新 Binary 异或当前 Gray（Bᵢ = Bᵢ₊₁ ⊕ Gᵢ）。',
-              'Even Parity（偶校验）：数 1 的个数，已有偶数个 1 填 0，奇数个 1 填 1。'
+              'BCD 加法规则：每 4 位单独相加；只要和 > 9 (1010~1111) 或向高位产生进位，就给这 4 位加 0110 (+6)！',
+              'Binary → Gray（看上图！）：最高位照抄；后面每一格 = 上面相邻两个原 Binary 做异或（不同写 1，相同写 0）。',
+              'Gray → Binary（反方向）：最高位照抄；后面每一格 = 你刚算出来的前一位 Binary 异或当前 Gray。',
+              'Even Parity（偶校验）：数一下数据里有几个“1”，已经是偶数就填 0，是奇数就填 1 凑成偶数！'
             ],
-            example: '【Exam A Q6】0001 0110 + 1000 0111 (16+87)：\n• 个位 0110+0111=1101(13>9) → +0110 = 1 0011（留 0011 进 1）；\n• 十位 0001+1000+1=1010(10>9) → +0110 = 1 0000 ⇒ 0001 0000 0011 (103)！\n【学习通作业 1 复盘】Binary 101101 → Gray：1, 1⊕0=1, 0⊕1=1, 1⊕1=0, 1⊕0=1, 0⊕1=1 ⇒ 111011！'
+            example: '【Exam A Q6 慢动作】0001 0110 + 1000 0111（十进制就是 16 + 87 = 103）：\n• 个位：0110(6) + 0111(7) = 1101(13 > 9 踩禁区！) → + 0110 = 1 0011（留 0011，向十位进 1）。\n• 十位：0001(1) + 1000(8) + 进位1 = 1010(10 > 9 又踩禁区！) → + 0110 = 1 0000（留 0000，百位进 0001）。\n⇒ 0001 0000 0011（正好是 1-0-3）！'
           }
         ]
       },
@@ -313,17 +941,18 @@
         id: 'ch3',
         shortTitle: 'Ch.3 逻辑门',
         shortEn: 'Ch.3 Logic Gates',
-        title: 'Chapter 3: Logic Gates / 逻辑门 (3.1–3.6)',
+        title: 'Chapter 3: Logic Gates / 7 大逻辑门符号与规则 (3.1–3.6)',
         sections: [
           {
-            heading: '3.1–3.6 Seven Basic Gates & Universal Gates / 七大逻辑门与万能门',
-            concept: '所有数字电路都由 7 种基本逻辑门搭成。Floyd 英文试卷采用欧美特征符号（输出端多一个小圆圈 ○ 代表取反 Active-LOW）。',
+            heading: '3.1–3.6 认识搭建数字世界的 7 块乐高积木',
+            story: '学会了用 0 和 1 表示数字后，接下来就要拿电路“积木”去算它们——这就是逻辑门（Logic Gates）。试卷上全部用的是欧美特征符号，你只要看下面的图记住“长相 + 小圆圈 ○ 就是取反”，一辈子都不会认错！',
+            diagramKey: 'logicGates',
             steps: [
-              '基础三巨头：NOT (反相器, A\')；AND (字母 D, 全 1 才 1, A·B)；OR (火箭头, 有 1 就 1, A+B)。',
-              '万能门（Universal Gates）：NAND (D+○, 有 0 就 1) 和 NOR (火箭+○, 有 1 就 0) — 单用其中一种就能拼出其他所有逻辑门！',
-              '找不同双胞胎：XOR (双弧火箭头, ⊕, 不同为 1 — 不进位加法)；XNOR (双弧+○, ⊙, 相同为 1 — 1 位比较器判等)。'
+              '基础三巨头：NOT（三角+圆圈，唱反调）；AND（像字母 D，全 1 才 1）；OR（像火箭头，有 1 就 1）。',
+              '两个万能门（Universal Gates，芯片里最常用！）：NAND（D+圆圈，有 0 就 1）和 NOR（火箭+圆圈，有 1 就 0）——单用其中一种就能拼出其他所有门！',
+              '找不同双胞胎：XOR（双弧火箭，不同为 1，用来做加法）；XNOR（双弧+圆圈，相同为 1，用来比相等）。'
             ],
-            example: '【万能门变形】把 NAND 两输入短接在一起 = NOT 门！\n把 Y = AB + CD 加两次非并断内层杠：Y = ((AB)\' · (CD)\')\' → 仅用 3 个 2 输入 NAND 门即可实现！'
+            example: '【万能门为什么万能？】\n把 NAND 的两个输入腿并在一起接 A → 输出 (A·A)\' = A\'，瞬间变 NOT 门！\n把 Y = AB + CD 头上加两条横线，断掉里面那条：Y = ((AB)\' · (CD)\')\' → 只用 3 个 NAND 门搞定！'
           }
         ]
       },
@@ -331,40 +960,41 @@
         id: 'ch4',
         shortTitle: 'Ch.4 布尔与卡诺图',
         shortEn: 'Ch.4 Boolean & K-Map',
-        title: 'Chapter 4: Boolean Algebra and Logic Simplification / 布尔代数与逻辑简化 (4.1–4.10)',
+        title: 'Chapter 4: Boolean Algebra & Karnaugh Maps / 布尔代数与卡诺图 (4.1–4.10)',
         sections: [
           {
-            heading: '4.1–4.5 Core Boolean Rules & DeMorgan / 4 条必会化简规则与德·摩根定律',
-            concept: '数电里字母只能取 0 或 1，掌握 4 条核心规则就能搞定 90% 的代数化简题。',
+            heading: '4.1–4.5 布尔代数化简：把 30 个门瘦身成 3 个门',
+            story: '照着真值表直接搭电路往往要买几十个门，又贵又慢。布尔代数就是“电路瘦身术”——因为变量只能是 0 或 1，诞生了几条神奇的消元公式：',
             steps: [
-              '吸收律（Absorption）：A + AB = A。',
-              '消元律（Elimination, MVP）：A + A\'B = A + B（把 A=0 和 A=1 代入即证）。',
-              '反分配律（Distributive）：(A+B)(A+C) = A + BC。',
-              '德·摩根定律（DeMorgan — 断杠变号）：(X·Y)\' = X\' + Y\'；(X + Y)\' = X\' · Y\'。'
+              '吸收律（Absorption）：A + AB = A（只要 A=1 整体就已经是 1 了，后面的 AB 多余，直接吃掉！）。',
+              '消元律（Elimination, 最常用 MVP）：A + A\'B = A + B（试代入：A=1 时两边都是 1；A=0 时 A\' 变 1，两边都是 B！所以 A\' 永远多余！）。',
+              '反分配律：(A+B)(A+C) = A + BC（普通数学不行，数电里加号也能对乘号分配）。',
+              '德·摩根定律（断杠变号）：(X·Y)\' = X\' + Y\'；(X + Y)\' = X\' · Y\'（把头顶横线砍断，乘号加号互换！）。'
             ],
-            example: '【Exam A II.1】化简 BCD[BC + D\'(CD + BD)]：\n展开 = BCD·BC + BCD·D\'(C + B) → 因 D·D\'=0 后半消失 → 重叠律得 BCD！'
+            example: '【Exam A II.1 慢动作】化简 BCD[BC + D\'(CD + BD)]：\n• Step 1 乘进去展开：= BCD·BC + BCD·D\'(C + B)。\n• Step 2 看后半段里藏着 D·D\'！因为一个数和它的反相乘永远 = 0，整坨后半直接蒸发！\n• Step 3 前半段 BCD·BC 里重复的 B·B=B、C·C=C 合并 ⇒ 答案 BCD！'
           },
           {
-            heading: '4.6–4.8 SOP vs. POS, K-Map Order & Don\'t-Cares / 卡诺图与极性规则',
-            concept: '卡诺图按格雷码把只差 1 位的项摆成邻居，圈 2ᵏ 格自动消元。SOP 和 POS 极性完全相反！',
+            heading: '4.6–4.8 卡诺图顺序、穿墙圈法 & SOP vs POS 极性',
+            story: '硬算公式容易错，卡诺图（K-Map）直接把“只差 1 位的邻居”摆在纸面上挨着！为什么行列要写成 00, 01, 11, 10（后两个对调）？因为普通二进制 01 到 10 一下子变了 2 位，合不起来；按格雷码排，不仅相邻只差 1 位，连最左卷回最右、最上卷回最下、四个角卷起来也只差 1 位（卡诺图其实是个甜甜圈！）。看下面左图：',
+            diagramKey: 'kmapWrap',
             steps: [
-              '行列顺序永远按格雷码：00, 01, 11, 10（前两正常，后两对调）。上下、左右、四个角均可穿墙合并！',
-              '约束项（Don\'t-Care, X）：百搭牌——能拉大圈就圈，绝不为 X 多画一个圈。',
-              'SOP（Sum-of-Products，圈 1）：1 写原变量 (A)，0 写反变量 (A\')。',
-              'POS（Product-of-Sums，圈 0，极性相反！）：0 写原变量 (A)，1 写反变量 (A\')！'
+              '圈图铁律：圈里只能有 1, 2, 4, 8, 16 个格；圈越大消掉的变量越多；约束项 X 是百搭牌（能拉大圈就用，绝不为 X 多画圈）。',
+              'SOP（Sum-of-Products，圈 1）：看圈里没变的变量——是 1 写原字母 (A)，是 0 写反字母 (A\')，乘起来再把各圈相加。',
+              'POS（Product-of-Sums，圈 0，⚠️ 极性彻底反过来！）：是 0 写原字母 (A)，是 1 写反字母 (A\')，加在括号里再相乘！',
+              '为什么 POS 反着写？因为括号里是加法，要让它等于 0 必须里面每一项都为 0，所以 1 必须取反才能变 0！'
             ],
-            example: '【POS 极性例】真值表输出为 0 的一行 ABC = 010 ⇒ (A + B\' + C)！'
+            example: '【POS 写法示范】真值表里输出为 0 的一行 ABC = 010：\nA=0 → 写 A；B=1 → 写 B\'；C=0 → 写 C ⇒ 括号写成 (A + B\' + C)！'
           },
           {
-            heading: '4.9–4.10 K-Map Minimization & Exam Twist (POS → Minimum SOP) / 卡诺图化简大招',
-            concept: '试卷压轴化简最爱考：给你一个 POS 表达式，让你用 K-Map 求 Minimum SOP。千万别硬拆括号！',
+            heading: '4.9–4.10 真题大招：题目给 POS，如何不展开括号直接求 Minimum SOP？',
+            story: '看上面右图！如果试卷给你一长串括号相乘的 POS，让你用卡诺图求最简 SOP，硬拆括号会算 10 分钟还算错！用“0 杀手”思维 30 秒秒杀：因为整条式子是乘法，只要任何一个括号等于 0，结果就一定是 0！',
             steps: [
-              'Step 1：画空的 K-Map（3 变量共 8 格）。',
-              'Step 2：把 POS 里每个括号当“0 杀手”——找出让它等于 0 的格子填 0（缺的变量 0 和 1 两边都填 0）。',
-              'Step 3：所有括号标完 0 后，剩下的空格全填 1！',
-              'Step 4：按 SOP 规则圈存活的 1，立刻得出 Minimum SOP！'
+              'Step 1：画一张空的卡诺图（3 变量共 8 格）。',
+              'Step 2：逐个看 POS 的每个括号，把让它变成 0 的格子全涂上 0（缺的字母 0 和 1 两边都要涂 0）。',
+              'Step 3：所有括号涂完 0 后，剩下的空白格子一定全是 1！',
+              'Step 4：按 SOP 圈这些剩下的 1，秒出答案！'
             ],
-            example: '【Exam A II.4】F = A(B+C\')(A\'+C)(A+B\'+C)(A\'+B+C\')：\nA=0 杀 000~011；(B+C\')=0 杀 001,101；(A\'+C)=0 杀 100,110。\n8 格死 7 格，只剩 111 存活 ⇒ Minimum SOP = ABC！'
+            example: '【对照上面右图看 Exam A II.4】F = A(B+C\')(A\'+C)(A+B\'+C)(A\'+B+C\')：\n• 项 A=0 → 把 A=0 整行 4 格全涂 0；\n• 项 (B+C\')=0（即 B=0, C=1）→ 涂死 001 和 101；\n• 项 (A\'+C)=0（即 A=1, C=0）→ 涂死 100 和 110；\n8 格死掉 7 格，只剩 111 亮绿灯填 1 ⇒ Minimum SOP = ABC！'
           }
         ]
       },
@@ -375,36 +1005,37 @@
         title: 'Chapter 5–6: Functions of Combinational Logic / 组合逻辑电路 (6.1–6.10)',
         sections: [
           {
-            heading: '6.1–6.3 Adders: HA, FA, Ripple-Carry & Look-Ahead Carry / 加法器全家族',
-            concept: '组合逻辑没有记忆，输出只由当前输入决定。用全加器串联做多位加法，用超前进位（CLA）消除进位等待。',
+            heading: '6.1–6.3 教电路做加法：半加器(HA) → 全加器(FA) → 超前进位(CLA)',
+            story: '计算机怎么算 1 + 1 = 10？先搭半加器（Half-Adder）：本位和就是异或 A ⊕ B，进位就是与 A·B。但它只有 2 只手（A, B），接不住低位甩过来的进位 Cin！所以拿 2 个半加器 + 1 个或门拼出全加器（Full-Adder），看下图连线一眼秒懂：',
+            diagramKey: 'fullAdder',
             steps: [
-              'Half-Adder (HA)：加 2 位 A, B → Σ = A ⊕ B，Cout = A · B。',
-              'Full-Adder (FA)：加 3 位 A, B, Cin → 组装公式：1 FA = 2 HA + 1 OR gate。',
-              'Parallel Ripple-Carry Adder：多片 FA 串联（Cout → 下级 Cin），最低位 Cin 接 GND (0)。',
-              'Look-Ahead Carry (CLA)：Cg = A·B（产生），Cp = A + B（或 A⊕B，传递），Cout = Cg + Cp·Cin，层层代入可并行算出所有进位！'
+              '1 FA = 2 HA + 1 OR gate（Exam A III.3 原题！）：HA1 先算 A+B，HA2 再把结果加上 Cin，最后用 OR 门把两进位合起来。',
+              '串行并行加法器（Ripple-Carry）：把多个 FA 首尾相连（低位 Cout 接高位 Cin，最低位 Cin 接 GND 0）。缺点：像多米诺骨牌，高位要干等低位进位传过来！',
+              '超前进位（Look-Ahead Carry, CLA）：不等低位！提前算好两个信号——Cg = A·B（本位 1+1 自己生进位）和 Cp = A+B（帮低位传进位），公式 Cout = Cg + Cp·Cin，把低位层层代入就能所有进位同一瞬间算完！'
             ],
-            example: '【Exam A III.3】画 Full Adder：HA1 算 A+B，HA2 把 HA1 的和与 Cin 相加得最终 Σ，两进位进 1 个 OR 门得 Cout。'
+            example: '【为什么代入就不用等？】\nC1 = G0 + P0·C0；C2 = G1 + P1·C1。\n把 C1 直接塞进 C2 里：C2 = G1 + P1·G0 + P1·P0·C0 —— C1 彻底消失，直接靠输入一步算出！'
           },
           {
-            heading: '6.4–6.7 Comparators, Decoders (74HC47), Encoders (74HC147) & Code Converters',
-            concept: '比较器比大小、译码器“少变多”、编码器“多变少”（带优先级防多键冲突）。',
+            heading: '6.4–6.7 比较器、74HC47 七段数码管排障 & 74HC147 优先编码器',
+            story: '学会加法后，再教电路三项生活技能：比大小（Comparator，从最高位 MSB 往低位比）、把二进制变成数字显示在屏幕上（74HC47 七段数码管，看下图左边）、以及把人类按键翻回二进制（74HC147 优先编码器，同时按两键时编号大的赢）。',
+            diagramKey: 'sevenSegMux',
             steps: [
-              'Magnitude Comparator：从最高位 MSB 往 LSB 逐位比。⚠️ 必看引脚编号（试卷常把 0 画在顶、3 在底！）。',
-              '74HC47 BCD-to-7-Segment：外圈顺时针 a(顶)→b(右上)→c(右下)→d(底)→e(左下)→f(左上)，正中一横是 g（8 变 0 = 缺 g 段）。',
-              '74HC147 Priority Encoder（10-4 BCD 优先编码器）：输入和输出都是低电平有效（Active-LOW），同时按多个键时编号大的优先！'
+              'Comparator（Exam A Q8 陷阱）：从 MSB 往 LSB 比。⚠️ 考试图纸经常把脚号 0(LSB) 画在最上面、3(MSB) 画在最下面，一定先看脚号再读数！',
+              '74HC47 七段数码管（看上图左！）：从顶顺时针外圈是 a → b(右上) → c(右下) → d(底) → e(左下) → f(左上)，正中间一横是 g。',
+              '74HC147（10-4 优先编码器）：输入输出都是低电平有效（0 算按下），多键同按时数字大的优先！'
             ],
-            example: '【Exam A Q9】74HC47 输入 1000(8) 却显示 0 → 缺中间横杠 ⇒ g 段故障！\n【Exam A Q8】读取比较器务必按脚号 A3A2A1A0 = 0110(6) vs B3B2B1B0 = 0011(3) ⇒ A > B (100)。'
+            example: '【Exam A Q9 侦探排障】看上图左边的数码管：\n• 输入 1000（十进制 8），应该全亮，结果屏幕显示成“0” → 少了正中间红色横杠 ⇒ g 段坏了！\n• 输入 0110（十进制 6），本不该亮右上 b 段，却亮成了“8” ⇒ b 段故障！'
           },
           {
-            heading: '6.8–6.10 MUX (74HC151), DEMUX, PAL/PLD (ATF16V8B) & Parity Checker',
-            concept: 'MUX（数据选择器）是“多选一”，DEMUX（数据分配器）是“一分多”；PAL/PLD 是可编程与或阵列。',
+            heading: '6.8–6.10 万能开关 74HC151 (MUX)、DEMUX 分配器与 PAL 阵列',
+            story: '不想每次换个逻辑公式就重新买一堆与门或门焊板子？用 74HC151（8 选 1 MUX）！把它想象成“8 档旋转开关”：下面 S2 S1 S0 选到第几档，就把对应的 Di 直接接到输出 Y（看上面右图！）。而 DEMUX 方向正好相反，是“1 路输入分给多路输出”。',
             steps: [
-              '74HC151 (8-to-1 MUX) 实现 Y(A,B,C)：① A,B,C 接 S2,S1,S0，EN\' 接 LOW；② 展开 3 变量最小项；③ 存在的最小项对应 Di 接 HIGH (+5V)，其余接 LOW (GND)！',
-              'DEMUX (Demultiplexer / 分配器)：把 1 路数据按选择线 S 的地址，送到 2ⁿ 路输出中的指定某 1 路（和 MUX 方向正好相反！）。',
-              'PAL / PLD (如学习通芯片 ATF16V8B)：可编程 AND 阵列 + 固定 OR 门，按 SOP 乘积项在交叉点打 X。',
-              'Parity Generator/Checker：由 XOR 门树构成——奇数个 1 输出 1，偶数个 1 输出 0。'
+              '用 74HC151 实现任意 3 变量函数 Y(A,B,C)（Exam B III.2，对照上图右！）：\n  ① 把 A, B, C 接到 S2, S1, S0，把使能端 EN\' 接地（LOW 才开机！）；\n  ② 把 Y 展开成 3 变量最小项（缺的字母补齐）；\n  ③ 出现的最小项对应 Di 接 +5V (HIGH)，没出现的接 GND (LOW)！',
+              'DEMUX (Ch.6.9)：MUX 是“多选一（Many-to-1）”，DEMUX 是“一分多（1-to-Many）”。',
+              'PAL / PLD (如 ATF16V8B)：可编程与门阵列 + 固定或门，按 SOP 乘积项在交叉点打 X 即可。',
+              'Parity Checker：一棵 XOR 门树，输入奇数个 1 输出 1，偶数个 1 输出 0。'
             ],
-            example: '【Exam B III.2】74HC151 实现 Y = A\'C + BC\'：\n展开最小项 Σm(1, 2, 3, 6) ⇒ D1, D2, D3, D6 接 HIGH (+5V)，D0, D4, D5, D7 及 EN\' 接 LOW (GND)！'
+            example: '【Exam B III.2 慢动作】实现 Y = A\'C + BC\'：\n• A\'C 缺 B → 补上 B\' 和 B：A\'B\'C (001=1) 和 A\'BC (011=3)；\n• BC\' 缺 A → 补上 A\' 和 A：A\'BC\' (010=2) 和 ABC\' (110=6)；\n⇒ 看上图右：D1, D2, D3, D6 接 +5V (HIGH)，D0, D4, D5, D7 和 EN\' 接 GND (LOW)！'
           }
         ]
       },
@@ -412,28 +1043,31 @@
         id: 'ch7',
         shortTitle: 'Ch.7 触发器/555',
         shortEn: 'Ch.7 FFs & Timers',
-        title: 'Chapter 7: Latches, Flip-Flops, and Timers / 锁存器、触发器与定时器 (7.1–7.6)',
+        title: 'Chapter 7: Latches, Flip-Flops, and Timers / 锁存器、触发器与 555 (7.1–7.6)',
         sections: [
           {
-            heading: '7.1–7.4 Latches, Edge-Triggered FFs (74HC74 / 74HC112) & Timing / 锁存、触发与时序',
-            concept: '两门交叉反馈锁住 1 bit 记忆。Latch 电平敏感（开窗透明），Flip-Flop 边沿触发（快门抓拍）。',
+            heading: '7.1–7.4 怎么让电路“长脑子记东西”？锁存器 vs 边沿触发器波形对比',
+            story: '前面所有电路都是“金鱼记忆”，松手输出就没了。把两个门首尾交叉连在一起，互相咬住就能锁住 1 bit——这就是锁存器（Latch）。但锁存器是“开着的窗户”（电平触发）：只要时钟高电平门开着，外面信号一抖，输出 Q 就跟着乱晃！\n\n于是进化出边沿触发器（Flip-Flop）——像“相机快门”，只在时钟从 0→1（上升沿 ↑，符号 ▷）或 1→0（下降沿 ↓，符号 ○▷）那一瞬间拍照，其他时间门全锁死！看下面波形对比图，一眼彻底分清：',
+            diagramKey: 'latchVsEdge',
             steps: [
-              '74HC74（上升沿 ↑ D FF）：Qₙ₊₁ = D；74HC112（学习通必考芯片：双下降沿 ↓ J-K FF）：00 保持、01 清 0、10 置 1、11 翻转。',
-              '异步优先端 PRE\' / CLR\'：低有效、最高优先级、无视 CLK（PRE\'=0 立刻 Q=1；CLR\'=0 立刻 Q=0）。',
-              '时序参数：Set-up time (ts) 时钟沿前提前稳住；Hold time (th) 沿后继续稳住；Propagation delay (tPLH / tPHL)。',
-              '分频应用（Frequency Division）：每个翻转 FF (J=K=HIGH) 实现 ÷2 分频，n 个串联实现 ÷2ⁿ 分频！'
+              '74HC74（上升沿 ↑ D FF）：拍照瞬间来啥存啥（Qₙ₊₁ = D）。',
+              '74HC112（双下降沿 ↓ J-K FF）：00 保持、01 清 0、10 置 1、11 翻转（Toggle）——没有禁用态！',
+              '异步插队按钮 PRE\' 和 CLR\'：低电平有效、最高优先级、完全无视 CLK！PRE\'=0 立刻 Q=1，CLR\'=0 立刻 Q=0。',
+              '拍照时序规矩：快门前提前站好叫 Set-up time (ts)；快门后稳住别动叫 Hold time (th)。',
+              '分频妙用：把 JK 接成 J=K=HIGH（每拍必翻），频率直接减半（÷2）；3 个串联就是 ÷8（Exam B III.4）！'
             ],
-            example: '【Exam B III.4】用下降沿 J-K FF (74HC112) 搭 Divide-by-8：\n2³ = 8 → 3 个 FF 全部 J=K=HIGH，前一级 Q 接下一级 ↓ CLK！'
+            example: '【看上图验证】中间 D 抖了两次：\n• 红线（锁存器 Q）：因为当时 CLK=1 窗户开着，红线完全跟着 D 上下乱跳！\n• 绿线（边沿触发器 Q）：只在 ↑拍照1 和 ↑拍照2 两根蓝虚线处变一次，中间抖动全无视！'
           },
           {
-            heading: '7.5–7.6 One-Shots (74LS122 / 555) & 555 Astable Oscillator / 单稳态与 555 多谐',
-            concept: '单稳态（One-Shot）触发一次给一个固定宽度的脉冲；555 多谐（Astable）自己连续产生方波时钟！',
+            heading: '7.5–7.6 给电路装一颗“心脏”：74LS122 单稳态 & 555 定时器（必考 5 分！）',
+            story: '触发器需要稳定的时钟脉冲才能齐步走，谁来产生脉冲？555 定时器！看下面电路图，一眼就能看懂它最经典的考题——为什么标准 555 多谐振荡器的占空比永远大于 50%？',
+            diagramKey: 'timer555',
             steps: [
-              '74LS122（学习通必考芯片：可重复触发单稳态 Retriggerable One-Shot）：脉宽 tW ≈ 0.7 Rext Cext（触发脉冲还在有效期内再来一次触发，会重新计时拉长脉冲！）。',
-              '555 Monostable（单稳态）：脉宽 tW = 1.1 R1 C1。',
-              '555 Astable（多谐振荡器，必考 5 分！）：充电经 R1+R2，放电只经 R2 → 标准占空比永远 > 50%！\n  f = 1.44 / ((R1 + 2R2)C1)，D = (R1 + R2) / (R1 + 2R2) × 100%。'
+              '看上图红蓝路径：充电（输出高电平 tH）必须经过 R1 + R2；放电（输出低电平 tL）经 Pin 7 接地，只经过 R2！因为 R1+R2 永远大于 R2，所以 tH 永远比 tL 长，占空比 D 永远 > 50%！',
+              '555 多谐必背公式：f = 1.44 / ((R1 + 2R2)C1)，D = (R1 + R2) / (R1 + 2R2) × 100%。',
+              '单稳态（One-Shot，按一次给一个定宽脉冲）：555 单稳 tW = 1.1 R1 C1；学习通芯片 74LS122（可重复触发单稳态）tW ≈ 0.7 Rext Cext！'
             ],
-            example: '【Exam A III.1】设计 f = 5 kHz, D = 60% 的 555：\nStep 1：(R1+R2)/(R1+2R2)=0.6 ⇒ R1 = 0.5R2；\nStep 2：取 R2 = 10 kΩ ⇒ R1 = 5 kΩ；\nStep 3：C1 = 1.44 / (5000 × 25000) = 0.0115 μF！'
+            example: '【Exam A III.1 5 分真题一步不跳】设计 f = 5 kHz, D = 60% 的 555：\n• Step 1 用占空比求 R1/R2 比例：(R1+R2)/(R1+2R2) = 0.6 → 交叉乘：R1+R2 = 0.6R1+1.2R2 → 0.4R1 = 0.2R2 → R1 = 0.5R2。\n• Step 2 任选好算的电阻：取 R2 = 10 kΩ ⇒ R1 = 5 kΩ！\n• Step 3 代进频率公式算 C1：R1+2R2 = 5k+20k = 25,000 Ω ⇒ C1 = 1.44 / (5000 × 25000) = 0.0115 μF！'
           }
         ]
       },
@@ -441,28 +1075,29 @@
         id: 'ch8',
         shortTitle: 'Ch.8 移位寄存器',
         shortEn: 'Ch.8 Shift Registers',
-        title: 'Chapter 8: Shift Registers / 移位寄存器 (8.1–8.4)',
+        title: 'Chapter 8: Shift Registers / 移位寄存器与 4 颗芯片 (8.1–8.4)',
         sections: [
           {
-            heading: '8.1–8.3 Data I/Os & Core Chips (74HC164 / 165 / 194 / 195) / 移位模式与 4 颗芯片',
-            concept: '把 n 个 D 触发器串成传送带（前级 Q 接下级 D，共用 CLK）。学习通芯片清单里重点考 4 颗芯片！',
+            heading: '8.1–8.3 把触发器连成“数据传送带” & 4 颗常考芯片速记',
+            story: '1 个 D 触发器存 1 位，把 4 个 D 触发器像下面这样“前一个 Q 接后一个 D、共用同一个 CLK”串成一排，就变成了一条传送带：时钟每响一下，里面所有 0 和 1 集体往右挪一格！',
+            diagramKey: 'shiftReg',
             steps: [
-              '4 种模式：SISO（时间延迟 td = n·T）、SIPO（串转并）、PISO（并转串）、PIPO（并行暂存）。',
-              '74HC164（8-bit SIPO）：异步低有效 CLR\'，↑ 右移，串行入口是 A·B（两脚相与）！',
-              '74HC165（8-bit PISO，Exam A IV.2）：SH/LD\'=0 异步加载 D0–D7；SH/LD\'=1 且 CLK INH=0 时 ↑ 右移；CLK INH=1 时钟冻结！',
-              '74HC194（4-bit 双向通用移位寄存器）：异步 CLR\'=0；↑ 时看 S1S0：00 保持、01 右移、10 左移、11 并行加载！',
-              '74HC195（4-bit 通用移位寄存器）：SH/LD\'=0 同步并行加载，SH/LD\'=1 时右移（J, K\' 喂给 Q0）。'
+              '4 种进出方式（S=串行排队，P=并行同时）：SISO（信号延迟 td = n·T）、SIPO（串转并）、PISO（并转串）、PIPO（并行暂存）。',
+              '74HC164（8-bit SIPO，Exam B IV.2）：串行入口是 A·B（两个输入先相与再送进 Q0）。',
+              '74HC165（8-bit PISO，Exam A IV.2）：SH/LD\'=0 异步立刻装入 D0–D7；SH/LD\'=1 且 CLK INH=0 时右移；CLK INH=1 时钟冻结不动！',
+              '74HC194（4-bit 双向通用）：CLR\'=0 异步清零；↑ 时看 S1S0：00 停（保持）、01 右移、10 左移、11 装（并行加载）！',
+              '74HC195（4-bit 通用）：SH/LD\'=0 同步并行加载，SH/LD\'=1 右移（J, K\' 喂给 Q0）。'
             ],
-            example: '【74HC194 模式口诀】S1S0：00 停、01 右、10 左、11 装（加载）！\n【74HC165 波形秘诀】每个时钟沿先在草稿纸写一行 8 位 Q7..Q0，再把最左的 Q7 抄成波形！'
+            example: '【74HC165 画波形图防错大招】\n千万别凭空画 Q7！在草稿纸上列一张表，每个时钟沿写一行 8 位 Q7..Q0，每次把新 SER 塞最右边、整体左移一格，最后把最左一列 Q7 抄成波形，100% 满分！'
           },
           {
-            heading: '8.4 Shift Register Counters (Ring & Johnson) / 环形与约翰逊计数器',
-            concept: '把移位寄存器的尾巴绕回头部，就能变成免逻辑门的移位计数器！',
+            heading: '8.4 把传送带首尾相连：Ring 环形 vs Johnson 约翰逊计数器',
+            story: '看上面图里的两条虚线反馈！如果把传送带最右边的输出直接绕回最左边 D0，就能不加任何逻辑门做成循环计数器：',
             steps: [
-              'Ring Counter（环形计数器）：最后一级 Q 直接接回 D0 → n 级有 n 个状态（Mod-n）。',
-              'Johnson Counter（约翰逊 / 扭环形计数器）：最后一级 Q\' 反着接回 D0 → n 级有 2n 个状态（Mod-2n，状态翻倍！）。'
+              '绿虚线 — Ring Counter（环形）：把 Q3 直接接回 D0。放一个 1 绕圈传：1000 → 0100 → 0010 → 0001 → 1000，n 级正好 n 个状态！',
+              '红虚线 — Johnson Counter（约翰逊/扭环形）：把取反的 Q3\' 绕回 D0！从 0000 开始（此时 Q3\'=1），所以先一格格填满 1，填满后 Q3\'=0 再一格格填满 0，n 级拥有 2n 个状态（翻倍）！'
             ],
-            example: '【4 级对比】Ring：1000→0100→0010→0001（4 态 = n）。\nJohnson：0000→1000→1100→1110→1111→0111→0011→0001（8 态 = 2n）。'
+            example: '【4 级 Johnson 完整 8 态】\n0000 → 1000 → 1100 → 1110 → 1111 → 0111 → 0011 → 0001 → 回到 0000（共 2×4 = 8 态）！'
           }
         ]
       },
@@ -470,37 +1105,39 @@
         id: 'ch9',
         shortTitle: 'Ch.9 计数器/FSM',
         shortEn: 'Ch.9 Counters & FSM',
-        title: 'Chapter 9: Counters / 计数器 (9.1–9.8)',
+        title: 'Chapter 9: Counters & Finite State Machines / 计数器与状态机 (9.1–9.8)',
         sections: [
           {
-            heading: '9.1 Finite State Machines (Moore vs. Mealy) / 有限状态机',
-            concept: '有限状态机（FSM）只有有限个状态，时钟沿根据现态和输入决定下一态。',
+            heading: '9.1 有限状态机 FSM：一图认清 Moore 型 vs Mealy 型',
+            story: '计数器本质上就是最简单的有限状态机（FSM）。考试判断 Moore 和 Mealy 只有一句话——看下面图底部的对比，眼睛一扫就分清：',
+            diagramKey: 'countersFsm',
             steps: [
-              'Moore Machine（摩尔型）：输出只取决于现态（Present State），状态图里写在圆圈内，抗毛刺强。',
-              'Mealy Machine（米利型）：输出取决于现态 + 当前输入（Present State + Input），写在转移箭头上，响应快、状态更少。'
+              'Moore Machine（左下蓝图）：输出只看当前状态（Present State），所以输出写在圆圈里面（如 S0 / Out=0）。优点：抗干扰稳。',
+              'Mealy Machine（右下绿图）：输出看当前状态 + 当前输入，所以写在转移箭头上（格式：输入/输出，如 In=1 / Out=1）。优点：响应快、状态更少。'
             ],
-            example: '【认图口诀】输出在圆圈里（S0/0）= Moore；输出在箭头上（1/0）= Mealy！'
+            example: '【英文判断题必背】\nMoore = output depends ONLY on present state (圆圈内)；Mealy = present state AND inputs (箭头上)！'
           },
           {
-            heading: '9.2 & 9.6–9.7 Async Counters (74HC93), Mod-N & Cascaded Preset / 异步计数与级联',
-            concept: '异步（行波）计数器逐级传递时钟，延迟累加 tp(tot) = n·tp ⇒ f_max = 1/(n·tp)；译码瞬间会产生毛刺（Decoding Glitch），靠选通（Strobing）消除。',
+            heading: '9.2 & 9.6–9.7 异步计数器 (74HC93)、Mod-N 截断与级联预置分频',
+            story: '异步计数器只有第 1 级接主时钟，后面每级拿前一级的 Q 当时钟（像多米诺骨牌），所以延迟会累加：总延迟 = n·tp ⇒ 最高频率 f_max = 1/(n·tp)！怎么把 4 位异步计数器（本来数 0~15）截断成 Mod-13（只数 0~12）？看上面顶部电路图！',
             steps: [
-              '74HC93（学习通芯片：4-bit 异步二进制计数器）：内部拆成 ÷2 和 ÷8 两段，把 Q0 接到 CLK1 就拼成 4 位 MOD-16；R0(1)·R0(2) 为 1 时异步清零！',
-              '异步清零做 Mod-N（Exam A III.2）：把 N 写成二进制，把所有为 1 的 Q 脚接进 NAND 门连到异步 CLR\'！',
-              '级联总模数 = N1 × N2 × ...（Exam B Q10：8×12×12 = 1152）。',
-              '级联预置分频（k 片 MOD-16 做 M 分频）：预置数 = 16ᵏ - M（转成 Hex，看清图纸 LSD/MSD！）。'
+              '异步清零做 Mod-N（看上图顶部！）：把 N（做 Mod-13 就看 13！）写成二进制 1101，把所有为 1 的脚（Q3, Q2, Q0）接进 NAND 门，输出连到全部异步 CLR\'！刚跳到 13 那一纳秒瞬间清回 0000！',
+              '74HC93（4-bit 异步二进制芯片）：内部拆成 ÷2 和 ÷8 两段，Q0 接 CLK1 拼成 4 位 MOD-16。',
+              '级联总模数 = N1 × N2 × ...（Exam B Q10：8 × 12 × 12 = 1152）。',
+              '级联预置分频（k 片 MOD-16 做 M 分频）：总容量 16ᵏ，每次溢出预置数 = 16ᵏ - M（转 Hex，并看清图纸哪边是 LSD/MSD！）。'
             ],
-            example: '【Exam A III.2】Mod-13：13 = 1101₂ → Q3, Q2, Q0 进 NAND 门连异步 CLR\'！\n【Exam A Q10】3 片 MOD-16 做 3600 分频：4096 - 3600 = 496₁₀ = 1F0₁₆！'
+            example: '【Exam A Q10 一步不跳】3 片 MOD-16 做 3600 分频：\nStep 1 总状态 = 16 × 16 × 16 = 4096；\nStep 2 起始预置数 = 4096 - 3600 = 496₁₀；\nStep 3 转十六进制：496÷16 = 31 余 0；31÷16 = 1 余 15(F)；1÷16 = 0 余 1 ⇒ 从下往上读 1F0₁₆！'
           },
           {
-            heading: '9.3–9.5 Sync Chips (74HC163 / 74HC190) & 14-Pt 6-Step Design / 同步芯片与 14 分大题',
-            concept: '同步计数器所有触发器共用同一个主 CLK，所有位同时翻转、无累加延迟！',
+            heading: '9.3–9.5 同步芯片 (74HC163 / 190) & 14 分压轴大题 6 步设计',
+            story: '同步计数器把所有触发器的 CLK 全部并在一起接同一个主时钟，彻底消灭多米诺延迟！期末 14 分压轴大题就是给你一个怪顺序状态圆圈，让你严格按 6 步设计同步计数器：',
             steps: [
-              '74HC163（学习通芯片：4-bit 同步二进制计数器，MOD-16）：同步清零 CLR\'、同步预置 LOAD\'（必须等 ↑ 才生效！）。',
-              '74HC190（学习通芯片：4-bit 同步十进制 BCD 可逆计数器，0~9 Up/Down）：D/U\' 控制加减，异步 LOAD\'。',
-              '14 分压轴 6 步法：① State Diagram → ② Next-State Table → ③ Transition Table (JK: 0→0填0X, 0→1填1X, 1→0填X1, 1→1填X0；D 直接 D=Q*) → ④ K-Maps (未用填 X) → ⑤ Logic Expressions → ⑥ Implementation (全接同一 CLK！)。'
+              '两颗必考同步芯片：74HC163（4-bit 同步二进制，清零/置数都要等 ↑ 才生效）；74HC190（4-bit 同步十进制 BCD 加减可逆计数器）。',
+              'Step 1–2：抄状态图（State Diagram）→ 列现态 Q2Q1Q0 对应次态 Q2*Q1*Q0*（Next-State Table）。',
+              'Step 3（核心不死背！JK 激励表）：从 0 出发看 J（0→0 填 0X，0→1 填 1X）；从 1 出发看 K 取反（1→0 填 X1，1→1 填 X0）！若题目允许用 D FF 更省事：直接 D = Q*！',
+              'Step 4–6：给每个输入画 K-Map（未用状态全填 X）→ 写最简式 → 画电路（所有触发器必须共用同一根主 CLK！）。'
             ],
-            example: '【JK 激励表口诀】0 出发看 J（0→0: 0X，0→1: 1X）；1 出发看 K 取反（1→0: X1，1→1: X0）！'
+            example: '【JK 激励表 5 秒推出来】\n记住 JK 功能：00保持、01清0、10置1、11翻转。\n• 0 → 1：能用“置1(10)”或“翻转(11)” → J 必须是 1，K 随便 ⇒ 1X！\n• 1 → 0：能用“清0(01)”或“翻转(11)” → J 随便，K 必须是 1 ⇒ X1！'
           }
         ]
       },
@@ -508,26 +1145,27 @@
         id: 'ch12',
         shortTitle: 'Ch.12 ADC 转换',
         shortEn: 'Ch.12 A/D Conversion',
-        title: 'Chapter 12: Analog-to-Digital Conversion / 模数转换 (ADC)',
+        title: 'Chapter 12: Analog-to-Digital Conversion / 模数转换 ADC',
         sections: [
           {
-            heading: '12.1 Nyquist Sampling & Sample-and-Hold / 防混叠与采样保持',
-            concept: '模拟波转数字需经过 Filter → Sample → Hold（变成阶梯波）→ Quantize & Encode。',
+            heading: '12.1 怎么让数字大脑听懂现实世界的声音？采样定理与阶梯波',
+            story: '麦克风收到的声音是光滑的模拟曲线（下图左虚线）。想把它存成 0 和 1，必须先按固定时间“咔嚓拍照”（采样），再把每个点拉平冻结成“阶梯波”（Sample-and-Hold，蓝实线）。如果拍照太慢，高速旋转的车轮看起来像倒转——这就是混叠（Aliasing）！',
+            diagramKey: 'adcVisual',
             steps: [
-              'Nyquist Sampling Theorem（防混叠 Aliasing）：采样频率必须严格大于模拟信号最高频率的 2 倍，即 f_sample > 2 · f_a(max)。',
-              'Sample-and-Hold：把瞬时采样冻结成阶梯波（stairstep waveform），方便后端稳定量化。'
+              'Nyquist Sampling Theorem（防混叠铁律）：采样频率必须严格大于模拟信号最高频率的 2 倍，即 f_sample > 2 · f_a(max)！',
+              'Sample-and-Hold：把每个采样点电压锁平，形成阶梯波（stairstep waveform），让后端 ADC 有稳定时间慢慢量高度。'
             ],
-            example: '【计算例】最高频率 15 kHz 的模拟信号 ⇒ 防混叠采样频率必须严格 > 30 kHz！'
+            example: '【速算例】模拟声音最高频率为 15 kHz ⇒ 防混叠采样频率必须严格 > 2 × 15 = 30 kHz！'
           },
           {
-            heading: '12.2 Three Classic ADCs (Flash / SAR / Dual-Slope) / 三种经典 ADC 对比',
-            concept: 'Resolution（分辨率）取决于位数 n，位数越多越精确。考试必考三种 ADC 的性能对比。',
+            heading: '12.2 三种经典 ADC 性格大比拼（看上面右图！）',
+            story: '阶梯波准备好了，怎么量出每个台阶对应几号二进制？工程师造了三种性格迥异的 ADC：',
             steps: [
-              'Flash (Simultaneous / 并行型)：需要 2ⁿ - 1 个比较器（3 位要 7 个，4 位要 15 个）→ 速度最快，硬件随位数翻倍。',
-              'SAR (Successive-Approximation / 逐次逼近型)：从 MSB 到 LSB 二分查找，恰好 n 个时钟周期 → 速度与成本最均衡。',
-              'Dual-Slope (双积分型)：先用 Vin 积分充电，再用 -VREF 恒流放电计数 → 最慢，但抗噪与精度最高（数字万用表核心）。'
+              'Flash ADC（并行型，上图右 — “土豪并行”）：拿一排电阻分出所有电压台阶，配 2ⁿ - 1 个比较器（3 位要 7 个，4 位要 15 个）同一瞬间全比完再进优先编码器 → 速度最快，但位数一多电路爆炸！',
+              'SAR ADC（逐次逼近型 — “二分查找侦探”）：从最高位 MSB 往最低位猜大小（高于一半吗？高于 3/4 吗？），恰好 n 个时钟周期搞定 → 速度与成本最均衡！',
+              'Dual-Slope ADC（双积分型 — “沉稳会计”）：先用输入电压给电容充电积分，再用基准电压恒流放电数时钟 → 速度最慢，但能把噪声平均掉，精度与抗噪最高（数字万用表专用）！'
             ],
-            example: '【秒杀对比】最快 → Flash（2ⁿ-1 比较器）；均衡 → SAR（n 拍）；最抗噪最准 → Dual-Slope！'
+            example: '【考试秒选口诀】\n要最快 → Flash（2ⁿ - 1 比较器）；要均衡 → SAR（n 拍）；要最准最抗噪 → Dual-Slope！'
           }
         ]
       }
@@ -561,7 +1199,7 @@
           { en: 'Time from 50% rising to 50% falling', zh: '从 50% 上升到 50% 下降的时间' }
         ],
         answer: 2,
-        explain: 'Rise Time (tr) 是 10% → 90% 的时间；Fall Time (tf) 是 90% → 10% 的时间；Pulse Width (tW) 是在 50% 处测量的宽度！',
+        explain: 'Rise Time (tr) 是 10% → 90% 的时间；Fall Time (tf) 是 90% → 10% 的时间；Pulse Width (tW) 在 50% 处测！',
         trick: 'tr = 10%→90%；tf = 90%→10%；tW 在 50% 处测！'
       },
 
@@ -633,7 +1271,7 @@
           { en: '010010', zh: '010010' }
         ],
         answer: 1,
-        explain: 'Binary → Gray 口诀：MSB 照抄 (1)，后面相邻两位原 Binary 异或：1⊕0=1, 0⊕1=1, 1⊕1=0, 1⊕0=1, 0⊕1=1 ⇒ 111011！（110110 是 Gray → Binary 的方向，别反了！）',
+        explain: 'Binary → Gray：MSB 照抄 (1)，相邻原 Binary 异或：1⊕0=1, 0⊕1=1, 1⊕1=0, 1⊕0=1, 0⊕1=1 ⇒ 111011！',
         trick: 'Binary → Gray 看原二进制相邻异或；Gray → Binary 拿新算出的前一位链式异或！'
       },
 
@@ -785,7 +1423,7 @@
       {
         id: 'a29', modId: 'ch6', secIdx: 2, module: 'Ch.5-6 组合逻辑', moduleEn: 'Ch.5-6 Combinational Logic',
         en: 'How does a Demultiplexer (DEMUX, Ch.6.9) differ from a Multiplexer (MUX)?',
-        zh: 'Ch.6.9 数据分配器（DEMUX）和 数据选择器（MUX）的区别是什么？',
+        zh: 'Ch.6.9 数据分配器（DEMUX）和数据选择器（MUX）的区别是什么？',
         options: [
           { en: 'DEMUX routes 1 data input to 1 of 2^n outputs (1-to-many); MUX selects 1 of 2^n inputs to 1 output (many-to-1)', zh: 'DEMUX 是“一分多”（1 进 2^n 出）；MUX 是“多选一”（2^n 进 1 出）' },
           { en: 'DEMUX is sequential; MUX is combinational', zh: 'DEMUX 是时序电路，MUX 是组合电路' },
@@ -793,7 +1431,7 @@
           { en: 'They have identical input/output directions', zh: '两者输入输出方向相同' }
         ],
         answer: 0,
-        explain: 'MUX 是多选一（Many-to-1），DEMUX 是它的逆操作——一分多（1-to-Many），根据选择线地址把 1 路信号分配到指定那 1 路输出！',
+        explain: 'MUX 是多选一（Many-to-1），DEMUX 是它的逆操作——一分多（1-to-Many）！',
         trick: 'MUX = 多选一（Data Selector）；DEMUX = 一分多（Data Distributor）！'
       },
 
@@ -842,7 +1480,7 @@
       },
       {
         id: 'a30', modId: 'ch7', secIdx: 1, module: 'Ch.7 触发器/555', moduleEn: 'Ch.7 FFs & Timers',
-        en: 'For the 74LS122 Retriggerable One-Shot (学习通必考芯片) vs. 555 One-Shot, what are their pulse-width formulas tW?',
+        en: 'For the 74LS122 Retriggerable One-Shot vs. 555 One-Shot, what are their pulse-width formulas tW?',
         zh: '学习通芯片 74LS122（可重复触发单稳态）和 555 单稳态的脉宽公式 tW 分别是？',
         options: [
           { en: '74LS122: tW ≈ 0.7 · Rext · Cext  |  555 One-Shot: tW = 1.1 · R1 · C1', zh: '74LS122 是 0.7 Rext·Cext；555 单稳是 1.1 R1·C1' },
@@ -851,7 +1489,7 @@
           { en: '74LS122 cannot be retriggered while HIGH', zh: '74LS122 不能重复触发' }
         ],
         answer: 0,
-        explain: '74LS122 是可重复触发单稳态（输出未结束再来触发会重新计时），tW ≈ 0.7 Rext Cext；555 单稳态是 tW = 1.1 R1 C1！',
+        explain: '74LS122 是可重复触发单稳态，tW ≈ 0.7 Rext Cext；555 单稳态是 tW = 1.1 R1 C1！',
         trick: '74121/74LS122 用 0.7 RC；555 单稳用 1.1 RC！'
       },
       {
@@ -886,7 +1524,7 @@
       },
       {
         id: 'a31', modId: 'ch8', secIdx: 0, module: 'Ch.8 移位寄存器', moduleEn: 'Ch.8 Shift Registers',
-        en: 'On a 74HC194 4-bit Bidirectional Universal Shift Register (学习通必考芯片), what do mode select inputs S1S0 = 00, 01, 10, 11 do on ↑ CLK?',
+        en: 'On a 74HC194 4-bit Bidirectional Universal Shift Register, what do S1S0 = 00, 01, 10, 11 do on ↑ CLK?',
         zh: '学习通芯片 74HC194（4 位双向通用移位寄存器）的模式控制端 S1S0 = 00, 01, 10, 11 分别做什么？',
         options: [
           { en: '00 Load, 01 Left, 10 Right, 11 Hold', zh: '00 加载，01 左移，10 右移，11 保持' },
@@ -895,7 +1533,7 @@
           { en: '00 Hold (Inhibit), 01 Shift Right, 10 Shift Left, 11 Parallel Load', zh: '00 保持，01 右移，10 左移，11 并行加载' }
         ],
         answer: 3,
-        explain: '74HC194 是 4 位双向通用移位寄存器，CLR\'=0 异步清零；上升沿看 S1S0：00 保持、01 右移、10 左移、11 并行加载！',
+        explain: '74HC194 上升沿看 S1S0：00 保持、01 右移、10 左移、11 并行加载！',
         trick: '74HC194 口诀：00 停、01 右、10 左、11 装（加载）！'
       },
       {
@@ -939,7 +1577,7 @@
           { en: 'f_max = 1 / (2^n · tp)', zh: 'f_max = 1 / (2^n · tp)' }
         ],
         answer: 2,
-        explain: '异步计数器多米诺骨牌逐级累加延迟 n·tp，所以 f_max = 1/(n·tp)！译码毛刺靠 Strobing（选通）消除。',
+        explain: '异步计数器多米诺骨牌逐级累加延迟 n·tp，所以 f_max = 1/(n·tp)！译码毛刺靠 Strobing 消除。',
         trick: '异步总延迟 n·tp；译码毛刺用 Strobing 消除。'
       },
       {
@@ -953,7 +1591,7 @@
           { en: '74HC93: 4-bit Async Binary | 74HC163: 4-bit Sync Binary (sync CLR/LOAD) | 74HC190: 4-bit Sync BCD Up/Down', zh: '93 异步 4 位二进制 | 163 同步 4 位二进制（同步清零/置数）| 190 同步 BCD 可逆计数' }
         ],
         answer: 3,
-        explain: '74HC93 是 4 位异步二进制（÷2 + ÷8）；74HC163 是 4 位同步二进制（同步 CLR\'/LOAD\'）；74HC190 是 4 位同步十进制 BCD 加减可逆计数器！',
+        explain: '74HC93 异步二进制；74HC163 同步二进制（同步清零/置数）；74HC190 同步十进制 BCD 可逆计数！',
         trick: '93 异步二进制；163 同步二进制；190 同步 BCD 可逆！'
       },
 
@@ -1217,7 +1855,6 @@
         const d = JSON.parse(raw);
         if (d.answers && typeof d.answers === 'object') {
           if (migratedFromV2) {
-            // Keep answers whose question text/options did not change (exclude replaced a5)
             for (const [k, v] of Object.entries(d.answers)) {
               if (k !== 'a5') answers[k] = v;
             }
@@ -1258,7 +1895,7 @@
     function updateTabSubtitles() {
       const atomicDone = ATOMIC_QUESTIONS.filter(q => answers[q.id] !== undefined).length;
       const compDone = COMPREHENSIVE_QUESTIONS.filter(q => answers[q.id] !== undefined).length;
-      document.getElementById('tutorialTabSub').textContent = `Ch.1–9 & 12 · 已学 ${readModules.size}/${TUTORIAL_MODULES.length}`;
+      document.getElementById('tutorialTabSub').textContent = `9 章 SVG 图解 · 已学 ${readModules.size}/${TUTORIAL_MODULES.length}`;
       document.getElementById('atomicTabSub').textContent = `单点与芯片速记 · 已做 ${atomicDone}/${ATOMIC_QUESTIONS.length}`;
       document.getElementById('compTabSub').textContent = `试卷 A/B 大题 · 已做 ${compDone}/${COMPREHENSIVE_QUESTIONS.length}`;
     }
@@ -1273,17 +1910,24 @@
     }
 
     function renderSectionBlock(sec, isHighlighted) {
+      const diagramHtml = (sec.diagramKey && DIAGRAMS[sec.diagramKey])
+        ? `<div class="svg-box my-2 rounded-lg overflow-hidden">${DIAGRAMS[sec.diagramKey]}</div>`
+        : '';
       const stepsHtml = sec.steps.map((st, i) => `
         <div class="flex items-start gap-2">
           <span class="step-badge shrink-0 px-1.5 py-0.5 rounded font-mono text-xs font-bold">${i + 1}</span>
-          <span class="leading-relaxed text-[var(--foreground)]">${esc(st)}</span>
+          <span class="leading-relaxed text-[var(--foreground)] whitespace-pre-line">${esc(st)}</span>
         </div>`).join('');
       return `
-        <div class="p-4 rounded-lg bg-[var(--background)] border ${isHighlighted ? 'border-[var(--primary)]' : 'border-[var(--border)]'} space-y-2.5">
+        <div class="p-4 rounded-lg bg-[var(--background)] border ${isHighlighted ? 'border-[var(--primary)]' : 'border-[var(--border)]'} space-y-3">
           <div class="text-sm font-bold text-[var(--primary)]">${esc(sec.heading)}</div>
-          <div class="text-xs sm:text-sm text-[var(--muted-foreground)] leading-relaxed">${esc(sec.concept)}</div>
-          <div class="space-y-1.5 text-xs sm:text-sm pt-1">${stepsHtml}</div>
-          <div class="mt-2 p-3 rounded-md bg-[var(--card)] border border-[var(--border)] text-xs font-mono whitespace-pre-line leading-relaxed text-[var(--foreground)]">${esc(sec.example)}</div>
+          <div class="p-3 rounded-md bg-[var(--card)] border border-[var(--border)] text-xs sm:text-sm whitespace-pre-line leading-relaxed text-[var(--foreground)]">🗣️ ${esc(sec.story)}</div>
+          ${diagramHtml}
+          <div class="space-y-1.5 text-xs sm:text-sm pt-1">
+            <div class="text-xs font-bold text-[var(--muted-foreground)] uppercase tracking-wide">👣 一步步怎么操作</div>
+            ${stepsHtml}
+          </div>
+          <div class="p-3 rounded-md bg-[var(--card)] border border-[var(--border)] text-xs font-mono whitespace-pre-line leading-relaxed text-[var(--foreground)]">${esc(sec.example)}</div>
         </div>`;
     }
 
@@ -1319,7 +1963,7 @@
               <span class="text-xs px-2 py-1 rounded bg-[var(--background)] border border-[var(--border)] text-[var(--muted-foreground)]">微题 ${done}/${modQs.length}</span>
             </div>
           </div>
-          <div class="space-y-3">
+          <div class="space-y-4">
             ${mod.sections.map((s, sIdx) => `<div id="tut-sec-${sIdx}">${renderSectionBlock(s, highlightSecIdx === sIdx)}</div>`).join('')}
           </div>
           <div class="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-[var(--border)]">
@@ -1524,10 +2168,10 @@
         document.getElementById('guideTitle').textContent = sec.heading;
         document.getElementById('guideBody').innerHTML = renderSectionBlock(sec, false);
         panel.classList.remove('hidden');
-        btn.textContent = '📖 收起讲解';
+        btn.textContent = '🎨 收起图文讲解';
       } else {
         panel.classList.add('hidden');
-        btn.textContent = '📖 看本题知识点讲解';
+        btn.textContent = '🎨 看本题图文讲解';
       }
     }
 
@@ -1537,7 +2181,7 @@
       const map = getActiveAnswerMap();
 
       document.getElementById('studyGuidePanel').classList.add('hidden');
-      document.getElementById('studyGuideBtn').textContent = '📖 看本题知识点讲解';
+      document.getElementById('studyGuideBtn').textContent = '🎨 看本题图文讲解';
       document.getElementById('qBadge').textContent = showZh ? q.module : (q.moduleEn || q.module);
       document.getElementById('qModeTag').textContent = isRetryMode
         ? '错题强化 (Retry)'
