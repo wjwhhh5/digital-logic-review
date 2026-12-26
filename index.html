@@ -92,7 +92,7 @@
           <span class="text-[var(--muted-foreground)] font-normal text-sm">| 图文零基础互动教程</span>
         </h1>
         <p class="text-xs text-[var(--muted-foreground)] mt-0.5 flex flex-wrap items-center gap-2">
-          <span>学习通 Ch.1–9 &amp; 12 · 每章配 SVG 图解 + 大白话讲解 + 58 题实战</span>
+          <span>学习通 Ch.1–9 &amp; 12 · 每章配 SVG 图解 + 大白话讲解 + 68 题实战</span>
           <span id="saveStatusBadge" class="px-1.5 py-0.5 rounded border border-[var(--border)] bg-[var(--card)] text-[var(--muted-foreground)]">进度自动保存</span>
         </p>
       </div>
@@ -118,12 +118,12 @@
       <button id="modeAtomicBtn" type="button" data-mode="atomic"
         class="p-3 rounded-lg border text-left transition cursor-pointer">
         <div class="text-sm font-semibold">🧩 2. 最小单元 (48题)</div>
-        <div class="text-xs opacity-80 mt-0.5" id="atomicTabSub">单点与芯片速记 · 已做 0/32</div>
+        <div class="text-xs opacity-80 mt-0.5" id="atomicTabSub">单点与芯片速记 · 已做 0/48</div>
       </button>
       <button id="modeCompBtn" type="button" data-mode="comprehensive"
         class="p-3 rounded-lg border text-left transition cursor-pointer">
-        <div class="text-sm font-semibold">🎯 3. 真题综合 (10题)</div>
-        <div class="text-xs opacity-80 mt-0.5" id="compTabSub">试卷 A/B 大题 · 已做 0/10</div>
+        <div class="text-sm font-semibold">🎯 3. 真题综合 (20题)</div>
+        <div class="text-xs opacity-80 mt-0.5" id="compTabSub">试卷 A/B 全覆盖 · 已做 0/20</div>
       </button>
     </nav>
 
@@ -147,8 +147,8 @@
       <div class="bg-[var(--card)] border border-[var(--border)] rounded-lg p-3 space-y-2.5">
         <div class="flex flex-wrap items-center justify-between gap-2 text-xs">
           <div class="flex items-center gap-2">
-            <span id="progressText" class="font-semibold text-[var(--foreground)]">Question 1 / 32</span>
-            <span id="totalDoneBadge" class="px-1.5 py-0.5 rounded bg-[var(--background)] border border-[var(--border)] text-[var(--muted-foreground)]">总已做 0/42</span>
+            <span id="progressText" class="font-semibold text-[var(--foreground)]">Question 1 / 48</span>
+            <span id="totalDoneBadge" class="px-1.5 py-0.5 rounded bg-[var(--background)] border border-[var(--border)] text-[var(--muted-foreground)]">总已做 0/68</span>
           </div>
           <div class="flex items-center gap-3">
             <span class="text-[var(--success)] font-medium">✓ <span id="correctStat">0</span></span>
@@ -1805,6 +1805,146 @@
         answer: 2,
         explain: 'f_sample > 2 × 15 = 30 kHz；4 位 Flash ADC 需 2⁴ - 1 = 15 个比较器！',
         trick: '采样 > 2 f_max；Flash 比较器 = 2^n - 1！'
+      },
+      {
+        id: 'c11', modId: 'ch2', secIdx: 0, module: '真题实战 · Exam B Q1–Q3', moduleEn: 'Exam B Q1–Q3',
+        en: 'Exam B Conversions: (1) BCD 10010111 → Binary; (2) Octal 654₈ → Hexadecimal.',
+        zh: '试卷 B 原题：① BCD 码 10010111 转纯二进制；② 八进制 654 转十六进制。',
+        options: [
+          { en: '1100001₂   and   1AC₁₆', zh: '1100001₂ 与 1AC₁₆' },
+          { en: '10010111₂   and   1AC₁₆', zh: '10010111₂ 与 1AC₁₆' },
+          { en: '1100001₂   and   654₁₆', zh: '1100001₂ 与 654₁₆' },
+          { en: '1011001₂   and   1CA₁₆', zh: '1011001₂ 与 1CA₁₆' }
+        ],
+        answer: 0,
+        explain: '① BCD 1001 0111 = 97₁₀ = 64+32+1 = 1100001₂；② Octal 654 = 110 101 100 → 4 位切分 0001 1010 1100 = 1AC₁₆！',
+        trick: 'BCD→Binary 必须先转十进制；Octal↔Hex 用 Binary 做桥！'
+      },
+      {
+        id: 'c12', modId: 'ch2', secIdx: 1, module: '真题实战 · Exam B Q4–Q6', moduleEn: 'Exam B Q4–Q6',
+        en: 'Exam B Signed & BCD: (1) 8-bit 2\'s comp 11000010 → Decimal; (2) BCD 10000011 + 00100111.',
+        zh: '试卷 B 原题：① 8 位补码 11000010 读十进制；② BCD 加法 10000011 + 00100111 (83+27)。',
+        options: [
+          { en: '-66   and   0001 0001 0000', zh: '-66 与 0001 0001 0000' },
+          { en: '-62   and   0001 0001 0000', zh: '-62 与 0001 0001 0000' },
+          { en: '-62   and   1010 1010', zh: '-62 与 1010 1010' },
+          { en: '+194   and   0001 0001 0000', zh: '+194 与 0001 0001 0000' }
+        ],
+        answer: 1,
+        explain: '① -128 + 64 + 2 = -62；② 83 + 27 = 110 → BCD 个位 3+7=10(+6→0进1)，十位 8+2+1=11(+6→1进1) ⇒ 0001 0001 0000！',
+        trick: '8 位补码 MSB 算 -128；BCD 先心算十进制再核对！'
+      },
+      {
+        id: 'c13', modId: 'ch4', secIdx: 0, module: '真题实战 · Exam A & B II.1 (代数化简)', moduleEn: 'Exam A & B II.1 (Algebra)',
+        en: 'Simplify BOTH past exam expressions: (Exam A) BCD[BC + D\'(CD + BD)]   and   (Exam B) BD + (BCD)\' + B\'C.',
+        zh: 'A/B 卷化简第一题联考：① A 卷 BCD[BC + D\'(CD+BD)]；② B 卷 BD + (BCD)\' + B\'C。',
+        options: [
+          { en: 'Exam A: BC   |   Exam B: B\' + C\'', zh: 'A卷 BC | B卷 B\'+C\'' },
+          { en: 'Exam A: BCD   |   Exam B: 0', zh: 'A卷 BCD | B卷 0' },
+          { en: 'Exam A: BCD   |   Exam B: 1', zh: 'A卷 BCD | B卷 1' },
+          { en: 'Exam A: 1   |   Exam B: BD', zh: 'A卷 1 | B卷 BD' }
+        ],
+        answer: 2,
+        explain: '① A 卷展开后含 D·D\'=0，只剩 BCD·BC = BCD；② B 卷用德·摩根得 BD + B\' + C\' + D\' + B\'C = D + B\' + C\' + D\' = 1！',
+        trick: '看到 D·D\' 直接变 0；看到整体取反立刻断杠变号！'
+      },
+      {
+        id: 'c14', modId: 'ch4', secIdx: 1, module: '真题实战 · Exam B II.2 & II.4 (POS)', moduleEn: 'Exam B II.2 & II.4 (POS)',
+        en: 'Exam B II.4: Given POS F = A\'(B + C\')(A\' + C)(B\' + C)(A\' + B + C\'), what is its Minimum SOP via K-Map?',
+        zh: '试卷 B 压轴化简：给 POS 式子 A\'(B+C\')(A\'+C)(B\'+C)(A\'+B+C\')，用 K-Map 标 0 求 Minimum SOP！',
+        options: [
+          { en: 'A\'B\'C + A\'BC\'', zh: 'A\'B\'C + A\'BC\'' },
+          { en: 'A\'B\'', zh: 'A\'B\'' },
+          { en: 'ABC', zh: 'ABC' },
+          { en: 'A\'B\'C\' + A\'BC  (only cells 000 and 011 survive!)', zh: 'A\'B\'C\' + A\'BC（仅 000 与 011 存活！）' }
+        ],
+        answer: 3,
+        explain: 'A\'=0 杀掉 A=1 整行(100~111)；(B+C\')=0 杀 001；(B\'+C)=0 杀 010。最终仅 000 和 011 存活且不相邻 ⇒ A\'B\'C\' + A\'BC！',
+        trick: 'POS 标 0 留 1：千万别拆括号，标完 0 直接圈剩下的 1！'
+      },
+      {
+        id: 'c15', modId: 'ch6', secIdx: 2, module: '真题实战 · Exam A III.4 (PAL 阵列)', moduleEn: 'Exam A III.4 (PAL Array)',
+        en: 'Exam A III.4: To implement Y = AB C\' + A\'BC\' + AB\'C on a PAL-type array (3 AND gates), where do you mark X on AND1, AND2, AND3?',
+        zh: '试卷 A 原题：用 PAL 阵列实现 Y = ABC\' + A\'BC\' + AB\'C，3 个与门分别在哪几列打 X？',
+        options: [
+          { en: 'AND1: A, B, C\'  |  AND2: A\', B, C\'  |  AND3: A, B\', C', zh: 'AND1: A,B,C\' | AND2: A\',B,C\' | AND3: A,B\',C' },
+          { en: 'AND1: A, B\', C\'  |  AND2: A\', B, C\'  |  AND3: A, B\', C', zh: 'AND1: A,B\',C\' | AND2: A\',B,C\' | AND3: A,B\',C' },
+          { en: 'AND1: A\', B\', C  |  AND2: A, B\', C  |  AND3: A\', B, C\'', zh: '全取反打 X' },
+          { en: 'AND1: A, B, C  |  AND2: A\', B\', C\'  |  AND3: A, B, C', zh: 'AND1: A,B,C | AND2: A\',B\',C\'' }
+        ],
+        answer: 0,
+        explain: '逐项核对横线：第 1 项是 ABC\'（只有 C 上有横线！），第 2 项 A\'BC\'，第 3 项 AB\'C。对应列打 X 即可！',
+        trick: '看清每一项谁头上带横线，别把 ABC\' 看成 AB\'C\'！'
+      },
+      {
+        id: 'c16', modId: 'ch7', secIdx: 1, module: '真题实战 · Exam B III.1 (555 Design)', moduleEn: 'Exam B III.1 (555 Design)',
+        en: 'Exam B III.1: Design a 555 Astable Oscillator with f = 8 kHz and Duty Cycle D = 70%. Choosing R2 = 3 kΩ, what are R1 and C1?',
+        zh: '试卷 B 必考 5 分题：设计 555 多谐振荡器（f=8 kHz, D=70%），取 R2 = 3 kΩ，求 R1 和 C1？',
+        options: [
+          { en: 'R1 = 3 kΩ,  C1 = 0.018 μF', zh: 'R1 = 3 kΩ, C1 = 0.018 μF' },
+          { en: 'R1 = 4 kΩ,  C1 = 0.018 μF', zh: 'R1 = 4 kΩ, C1 = 0.018 μF' },
+          { en: 'R1 = 6 kΩ,  C1 = 0.012 μF', zh: 'R1 = 6 kΩ, C1 = 0.012 μF' },
+          { en: 'R1 = 4 kΩ,  C1 = 0.036 μF', zh: 'R1 = 4 kΩ, C1 = 0.036 μF' }
+        ],
+        answer: 1,
+        explain: '(R1+R2)/(R1+2R2)=0.7 ⇒ 0.3R1=0.4R2 ⇒ R1=(4/3)R2。取 R2=3 kΩ 得 R1=4 kΩ（R1+2R2 刚好=10 kΩ！），C1=1.44/(8000×10000)=0.018 μF！',
+        trick: '选 R2 让 R1+2R2 刚好凑成 10k 整数，算电容 C1 秒出！'
+      },
+      {
+        id: 'c17', modId: 'ch7', secIdx: 0, module: '真题实战 · Exam B IV.1 (分相时钟波形)', moduleEn: 'Exam B IV.1 (CLKA/CLKB)',
+        en: 'Exam B IV.1: A falling-edge (↓) D FF has D = Q\' (initial Q = 0). CLKA = CLK · Q and CLKB = CLK · Q\'. Which clock pulses appear at CLKA and CLKB?',
+        zh: '试卷 B 作图第 1 题：下降沿 D 触发器接成 D=Q\'（初始 Q=0），CLKA=CLK·Q，CLKB=CLK·Q\'，前 4 个脉冲分别从哪输出？',
+        options: [
+          { en: 'CLKA outputs pulses 1 & 3;  CLKB outputs pulses 2 & 4', zh: 'CLKA 出第 1,3 脉冲；CLKB 出第 2,4 脉冲' },
+          { en: 'Both output all 4 pulses', zh: '两个都输出全部 4 个脉冲' },
+          { en: 'CLKB outputs odd pulses (1, 3);  CLKA outputs even pulses (2, 4)', zh: 'CLKB 出奇数脉冲 (1, 3)；CLKA 出偶数脉冲 (2, 4)' },
+          { en: 'CLKA is always HIGH;  CLKB is always LOW', zh: 'CLKA 常高，CLKB 常低' }
+        ],
+        answer: 2,
+        explain: '因为是下降沿触发且初态 Q=0（Q\'=1），第 1 脉冲高电平期间 Q 还没翻，故 CLKB 先出第 1 脉冲；第 1 脉冲 ↓ 时 Q 翻为 1，第 2 脉冲由 CLKA 输出，交替进行！',
+        trick: '先看是上升沿还是下降沿！下降沿时，第 1 脉冲高电平期间 Q 仍保持初态 0！'
+      },
+      {
+        id: 'c18', modId: 'ch8', secIdx: 0, module: '真题实战 · Exam A IV.2 (74HC165)', moduleEn: 'Exam A IV.2 (74HC165)',
+        en: 'Exam A IV.2: On a 74HC165 (8-bit PISO, parallel inputs all 0), SER = 1 first enters Q0 at Clock 4, and CLK INH = 1 freezes Clock 8 & 9. At which clock rising edge does Q7 FIRST go HIGH?',
+        zh: '试卷 A 74HC165 波形原题：并行输入全 0，第 4 拍起第一个 1 进入 Q0，第 8、9 拍 CLK INH=1 时钟冻结。Q7 在第几拍上升沿首次变高？',
+        options: [
+          { en: 'Clock 11 (ignoring CLK INH)', zh: '第 11 拍（忘了冻结）' },
+          { en: 'Clock 8', zh: '第 8 拍' },
+          { en: 'Clock 4', zh: '第 4 拍' },
+          { en: 'Clock 13 (7 shifts from Q0→Q7 + 2 frozen clocks = 4 + 7 + 2)', zh: '第 13 拍（从 Q0 移 7 次到 Q7，加上被冻结的 2 拍：4+7+2=13）' }
+        ],
+        answer: 3,
+        explain: '第 4 拍进 Q0 → 移 7 次到 Q7 本来在第 11 拍，但第 8、9 拍 CLK INH=1 冻结了 2 拍没动，所以推迟到第 13 拍上升沿 Q7 才首次变 1！',
+        trick: '74HC165 必看 CLK INH=1 冻结陷阱，草稿纸逐拍写 8 位 Q7..Q0 绝不出错！'
+      },
+      {
+        id: 'c19', modId: 'ch8', secIdx: 0, module: '真题实战 · Exam B IV.2 & IV.3 (74HC164 & SRG12)', moduleEn: 'Exam B IV.2 & IV.3',
+        en: 'Exam B IV.3: A 12-bit right-shift register (SRG 12) starts in state 101001100011 (LSB on right). What are the first 6 bits appearing at Serial Data Out (initial + first 5 shifts)?',
+        zh: '试卷 B 原题：12 位右移寄存器初始状态 101001100011，出口（最右端）初始及前 5 拍依次输出什么序列？',
+        options: [
+          { en: '1, 1, 0, 0, 0, 1  (read initial state right-to-left!)', zh: '1, 1, 0, 0, 0, 1（把初始状态从右往左倒着读！）' },
+          { en: '1, 0, 1, 0, 0, 1  (read left-to-right)', zh: '1, 0, 1, 0, 0, 1（从左往右读）' },
+          { en: '0, 0, 0, 0, 0, 0', zh: '全 0' },
+          { en: '1, 1, 1, 1, 1, 1', zh: '全 1' }
+        ],
+        answer: 0,
+        explain: '右移寄存器最右边一位（LSB）已在出口！101001100011 从右往左读：1, 1, 0, 0, 0, 1, 1, 0, 0, 1, 0, 1！',
+        trick: 'SRG 右移输出序列 = 把初始二进制从右往左倒过来读！'
+      },
+      {
+        id: 'c20', modId: 'ch9', secIdx: 1, module: '真题实战 · Exam B Q10 & Exam A IV.3', moduleEn: 'Exam B Q10 & Exam A IV.3',
+        en: 'Exam B Q10: Three counters (MOD-8, MOD-12, MOD-12) are cascaded. What is the overall modulus? And on Exam A IV.3, what happens when async CLR\' drops LOW between pulses?',
+        zh: '真题联考：① 试卷 B Q10：MOD-8、MOD-12、MOD-12 三级级联总模数是多少？② 试卷 A IV.3：脉冲之间异步 CLR\' 变低时会怎样？',
+        options: [
+          { en: '32 (8+12+12);  clears on next rising clock edge', zh: '32；等下一个上升沿才清零' },
+          { en: '1152 (8 × 12 × 12);  all Q outputs clear to 0 IMMEDIATELY without waiting for CLK', zh: '1152 (8×12×12)；所有 Q 不等时钟立即归零' },
+          { en: '1152;  holds previous count until CTEN=1', zh: '1152；保持直到 CTEN=1' },
+          { en: '96;  toggles all outputs', zh: '96；全部翻转' }
+        ],
+        answer: 1,
+        explain: '① 级联总模数用乘法：8 × 12 × 12 = 1152；② 异步清零（Asynchronous Clear）最高优先级，拉低瞬间立刻归零不等 CLK！',
+        trick: '级联模数相乘；异步清零不等时钟当场归零！'
       }
     ];
 
@@ -2369,7 +2509,7 @@
         (wrongSet.size > 0 ? `错题本还有 ${wrongSet.size} 题，点“只重练错题”立刻清零！` : '错题本已全部清零，考场稳了！');
       document.getElementById('summaryRetryWrongBtn').classList.toggle('hidden', wrongSet.size === 0);
       document.getElementById('summarySwitchBtn').textContent =
-        currentMode === 'comprehensive' ? '去刷最小单元 (48题)' : '去刷真题综合 (10题)';
+        currentMode === 'comprehensive' ? '去刷最小单元 (48题)' : '去刷真题综合 (20题)';
     }
 
     document.addEventListener('click', (e) => {
