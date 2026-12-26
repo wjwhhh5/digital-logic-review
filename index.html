@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="zh-CN">
+<html lang="zh-CN" data-theme="dark">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -44,23 +44,6 @@ SOFTWARE.
       --error: #dc2626;
       --warning: #d97706;
     }
-    @media (prefers-color-scheme: dark) {
-      :root {
-        --background: #0f172a;
-        --card: #1e293b;
-        --border: #334155;
-        --foreground: #f1f5f9;
-        --muted-foreground: #94a3b8;
-        --primary: #3b82f6;
-        --primary-foreground: #ffffff;
-        --secondary: #334155;
-        --secondary-foreground: #e2e8f0;
-        --success: #22c55e;
-        --error: #ef4444;
-        --warning: #f59e0b;
-      }
-    }
-
   </style>
   <style>
     .tint-primary {
@@ -220,6 +203,47 @@ SOFTWARE.
     .lesson p{white-space:pre-line}
     .check .row{flex-wrap:nowrap}
   </style>
+<style>
+  html[data-theme=dark]{color-scheme:dark;--background:#10171b;--card:#182329;--foreground:#e1ece9;--muted-foreground:#aec2c1;--primary:#7cdebf;--primary-foreground:#102921;--mint:#1d3e38;--pop:#f9b480;--border:#31434a;--secondary:#273c43;--secondary-foreground:#d4e0dc;--success:#65deaa;--error:#ff9789}
+  [data-theme=dark] :is(#mast,.tools button,#backToQuizBtn,#courseActions button,.mild,.switches button,#categories button,#tutorialContent,.quizTop~div:not(#topicFilterBar),#quizCard,#summaryCard,#emptyStateCard,#basicJump,.bits button,.bits span,.figure output,.check input,#look,#lexicon,.dictTop,#quizSection .tools button,.kmap button,.scale span){background:var(--card);border-color:var(--border)}
+  [data-theme=dark] :is(#mast .tools button:last-child,#courseActions button:last-child,.check button,.bits [aria-pressed=true],.bits .high,.switches [aria-pressed=true],#categories [aria-pressed=true],.scale .hit){background:var(--primary);color:var(--primary-foreground)}
+  [data-theme=dark] :is(.check,.figure,.readingNote){background:#111e23;border-color:var(--border)}
+  [data-theme=dark] :is(.lessonId,.worked){background:#322b26}
+  [data-theme=dark] .worked b{color:var(--pop)}
+  [data-theme=dark] .sheet{background-image:radial-gradient(#618f873d 1px,transparent 1px)}
+  [data-theme=dark] .bits>*{box-shadow:0 3px 0 #243e3a}
+  [data-theme=dark] .kmap .mark{background:var(--mint);color:var(--primary)}
+  [data-theme=dark] .kmap span{color:var(--foreground)}
+  [data-theme=dark] #courseBar::-webkit-progress-bar{background:var(--border)}
+  [data-theme=dark] #stage svg text{fill:var(--foreground)}
+  [data-theme=dark] #stage svg rect[fill="#fff"]{fill:var(--card)}
+  [data-theme=dark] #stage svg path[stroke="#086452"]{stroke:var(--primary)}
+  [data-theme=dark] #stage svg path[stroke="#cf571f"]{stroke:var(--pop)}
+  [data-theme=dark] #stage svg path[stroke="currentColor"]{stroke:var(--muted-foreground)}
+  .lesson h1{margin-bottom:3px}.eng{color:var(--primary);font-weight:650}
+  .enNote{border-left:2px solid var(--primary);margin:14px 0;padding-left:14px;color:var(--muted-foreground)}
+  #qEn{color:var(--foreground);font-size:18px;font-weight:600}#qZh{color:var(--muted-foreground);font-size:15px;font-weight:400}
+  #device{margin:auto;width:min(700px,96vw);height:min(94dvh,920px);background:var(--card);color:var(--foreground);padding:0;border:1px solid var(--border);border-radius:18px;overflow:auto;overscroll-behavior:contain}
+  #device::backdrop{background:#031313bc}
+  #models{display:block;background:var(--background);color:var(--foreground);padding:10px;font-size:16px;border:1px solid var(--border);width:100%;border-radius:8px;margin-top:8px}
+  #board{padding:15px 22px;font-size:15px;overflow-wrap:anywhere}
+  #wiring{background:var(--background);border-radius:12px;margin:15px 0;padding:10px}
+  #wiring svg{width:100%;max-height:290px;display:block;fill:var(--foreground);font:13px monospace}
+  #signal{display:block;font:600 15px/1.6 monospace;color:var(--primary);margin:10px 0}
+  #history{white-space:pre-line;font:14px/1.6 monospace;margin:12px 0}
+  #simButtons,.thresh{display:flex;gap:6px;flex-wrap:wrap}
+  #simButtons button,.thresh span{background:var(--background);border:1px solid var(--border);padding:9px 12px;border-radius:9px;font-weight:600;font-size:14px}
+  #simButtons button[aria-pressed=true],.thresh span.active{color:var(--primary);background:var(--mint);border-color:var(--primary)}
+  #simButtons #clock{color:var(--primary-foreground);background:var(--primary)}
+  #simButtons label{width:100%;display:grid;align-items:center;gap:10px;grid-template-columns:90px minmax(0,1fr) 50px}
+  #simButtons input{width:100%;accent-color:var(--primary)}
+  .thresh span{flex:1;text-align:center;padding:8px 5px;white-space:nowrap}
+  .devices{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-top:15px}
+  #mast .tools{gap:6px}#mast .tools button{padding:9px}
+  @media(max-width:1050px){#mast nav{gap:12px}}
+  @media(max-width:850px){#mast nav{gap:3px}.tools button{font-size:12px}#board{padding:12px}.brand{font-size:16px}#mast .tools button{padding:7px}#mast nav button{font-size:14px}}
+  @media(max-width:480px){#mast .brand{gap:4px}#mast .tools{gap:3px}#mast .tools button{font-size:12px;padding:7px 5px}#mast .tools svg{display:none}#mast .frame{gap:6px}#mast .brand svg{width:24px}}
+</style>
 </head>
 <body>
   <header id="mast">
@@ -229,13 +253,22 @@ SOFTWARE.
         <button id="modeTutorialBtn" data-mode="tutorial">学理论</button>
         <button id="modeAtomicBtn" data-mode="atomic">分章练习</button>
         <button id="modeCompBtn" data-mode="comprehensive">真题训练</button>
+      <button data-device="AND">电路演示</button>
       </nav>
       <div class="tools">
-        <button data-dict="芯片">芯片速查</button>
+        <button id="theme">切换浅色</button><button id="language">中英对照</button><button data-dict="芯片">芯片速查</button>
         <button data-dict="全部"><svg width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 20 20"><circle cx="8" cy="8" r="6"/><path d="M13 13l5 5"/></svg>查术语</button>
       </div>
     </div>
   </header>
+  <dialog id="device" aria-label="电路演示">
+    <div class="dictTop"><div class="row"><strong>电路演示 · Circuits</strong><button aria-label="关闭电路" onclick="this.closest('dialog').close()">×</button></div>
+    <select id="models" aria-label="选择电路"></select></div>
+    <div id="board"><p id="spec"></p><div id="wiring"></div><output id="signal" aria-live="polite"></output>
+      <div id="simButtons"></div><div id="history"></div>
+      <small>点击输入改变信号，观察输出。带 ′ 的控制端通常在 0 时生效。图示为功能模型，省略供电、实际脚号和传播延迟。时钟按钮每次产生一个指定有效沿。</small>
+    </div>
+  </dialog>
   <dialog id="lexicon" aria-labelledby="dictTitle">
     <div class="dictTop"><div class="row"><strong id="dictTitle">术语、符号与芯片</strong><button aria-label="关闭查询" onclick="this.closest('dialog').close()">×</button></div>
     <input type="search" id="look" placeholder="查名称、符号或型号，如 异或、Σ、165" aria-label="搜索解释"/>
@@ -324,8 +357,8 @@ SOFTWARE.
         <!-- Prompt -->
         <div class="space-y-2">
           <div id="qTerms"></div>
-          <div id="qZh" class="text-sm text-[var(--muted-foreground)] leading-relaxed"></div>
           <div id="qEn" class="text-base font-semibold leading-relaxed text-[var(--foreground)]"></div>
+          <div id="qZh" class="text-sm text-[var(--muted-foreground)] leading-relaxed"></div>
           <pre id="qVisual" class="hidden mt-2 p-3 rounded-lg bg-[var(--background)] border border-[var(--border)] text-xs font-mono overflow-x-auto leading-relaxed text-[var(--foreground)]"></pre>
         </div>
 
@@ -2583,6 +2616,7 @@ SOFTWARE.
       try{localStorage.setItem('dl-page',lessonId);}catch{}
       const i=basics.indexOf(u), prev=basics[i-1], next=basics[i+1];
       const p=primers.get(lessonId);
+      const [term,explainEn,promptEn]=englishUnits[i];
       const review=highlightSecIdx!==null;
       chapterRail();
       el('backToQuizBtn').classList.toggle('hidden',!returnState);
@@ -2592,9 +2626,11 @@ SOFTWARE.
             <select id="basicJump" aria-label="课程目录"><option value="">目录 ${i+1}/58</option>
             ${TUTORIAL_MODULES.map(m=>`<optgroup label="第 ${m.id.slice(2)} 章　${chapterNames[m.id]}">${basics.filter(v=>v.chapter===m.id).map(v=>`<option value="${v.id}">${mastered.has(v.id)?'✓ ':''}${esc(v.title)}</option>`).join('')}</optgroup>`).join('')}</select>
           </div>
-          <h1>${esc(p.name)}</h1>
+          <h1>${esc(p.name)}</h1><strong class="eng" lang="en">${esc(term)}</strong>
           <p class="lead">${esc(p.intro)}</p>
           <p>${esc(p.reading)}</p>
+          <div class="enNote" lang="en">${esc(explainEn)}</div>
+          ${byLesson[u.id]?`<div class="devices"><button data-device="${byLesson[u.id]}" class="mild">打开电路 · ${byLesson[u.id]} ↗</button><button data-dict="芯片" class="textLink">查器件说明</button></div>`:''}
           ${demos.includes(u.id)?'<div id="stage" class="figure"></div>':''}
           <div class="theory">
             <div class="row"><h2>${esc(u.title.slice(u.id.length+1))}</h2><button class="textLink" data-dict="全部">查符号与术语 ↗</button></div>
@@ -2603,7 +2639,8 @@ SOFTWARE.
           <div class="worked"><b>例题推导</b><p>${esc(u.example)}</p></div>
           <form class="check">
             <h2>独立做一题</h2>
-            <label for="response">${esc(u.prompt)}</label>
+            <label for="response" lang="en">${esc(promptEn)}</label>
+            <details ${showZh?'open':''}><summary>中文题意</summary>${esc(u.prompt)}</details>
             <div class="row"><input id="response" placeholder="填写答案" required autocomplete="off" maxlength="60"><button type="submit">核对答案</button></div>
             <output aria-live="polite"></output>
             <details><summary>查看答案和推导</summary><p>${esc(u.answer)}　${esc(u.why)}</p></details>
@@ -2878,7 +2915,7 @@ SOFTWARE.
           else cls = 'border-[var(--border)] bg-[var(--background)] text-[var(--muted-foreground)] opacity-60';
         }
         const optText = (showZh && opt.zh && opt.zh !== opt.en)
-          ? `${esc(opt.zh)} <span class="text-xs text-[var(--muted-foreground)] block sm:inline sm:ml-1">/ ${esc(opt.en)}</span>`
+          ? `${esc(opt.en)} <span class="text-xs text-[var(--muted-foreground)] block sm:inline sm:ml-1">/ ${esc(opt.zh)}</span>`
           : esc(opt.en);
         return `<button type="button" data-opt-idx="${idx}" ${answered ? 'disabled' : ''}
           class="opt-btn w-full text-left p-3 rounded-lg border text-sm transition flex items-start gap-2.5 ${answered ? 'cursor-default' : 'cursor-pointer'} ${cls}">
@@ -3018,9 +3055,9 @@ SOFTWARE.
       if (!btn) return;
 
       if (btn.id === 'toggleLangBtn') {
-        showZh = !showZh;
-        btn.textContent = showZh ? '中英双语：开' : '纯英考场：开';
-        if (currentMode === 'tutorial') renderTutorial();
+        showZh = !showZh; el('language').textContent=showZh?'中英对照':'英文题面';
+        btn.textContent = showZh ? '中英对照' : '英文题面';
+        if (currentMode === 'tutorial') { document.querySelector('.check details').open=showZh; }
         else { renderTopicFilters(); renderQuestion(); }
         saveProgress();
         return;
@@ -3086,8 +3123,197 @@ SOFTWARE.
       }
     });
 
+    const englishUnits=[["Analog and digital quantities", "A bit is one binary digit. Each independent bit doubles the number of possible patterns.", "How many distinct states can three bits represent?"],
+      ["Logic levels and waveforms", "The period is the time between successive rising edges. Divide the high time by the period to get the duty cycle.", "The period is 8 ms and the pulse is high for 2 ms. Find the duty cycle as a percentage."],
+      ["Binary place values", "Moving one place to the left doubles the weight. The first fractional bit has weight one half.", "Convert 11.1₂ to decimal."],
+      ["Decimal-to-binary conversion", "Read the integer remainders in reverse order and the fractional digits in forward order.", "Express 5.25 in binary, including the binary point."],
+      ["Two’s complement", "Invert all bits and add one, keeping the specified word length.", "Find the four-bit two’s complement of 0100."],
+      ["Signed numbers and overflow", "In four-bit two’s complement, the most significant bit has weight −8.", "Interpret 1001 as a four-bit two’s complement number. Give its decimal value."],
+      ["Hexadecimal notation", "One hexadecimal digit corresponds to four binary digits. Group from the binary point outward.", "Convert 1010 1100₂ to two hexadecimal digits."],
+      ["Octal notation", "Each octal digit represents three bits. Pad the integer part with leading zeros if needed.", "Convert 11011₂ to octal."],
+      ["Binary-coded decimal", "Encode each decimal digit separately in four bits. Add six to correct an invalid decimal sum or carry.", "Write 23 in eight-bit 8421 BCD."],
+      ["Gray code", "Copy the most significant bit, then XOR adjacent bits of the original binary number.", "Convert binary 1100 to four-bit Gray code."],
+      ["Quick response codes", "Finder patterns establish position and orientation. Data are recovered after removing the mask.", "How many large finder patterns does a standard QR code have?"],
+      ["NOT gate", "An inverter complements each input level without reversing the time order.", "For input sequence 101, give the output sequence of an ideal inverter."],
+      ["AND gate", "The output is high only if all inputs are high.", "Find the output of a three-input AND gate for 110."],
+      ["OR gate", "At least one high input makes the output high. Logical OR produces no carry.", "Find A+B for A=1 and B=1 in Boolean algebra."],
+      ["NAND gate", "Invert the result of AND. Only the all-high input gives a low output.", "Write the NAND outputs for 00, 01, 10 and 11, in order."],
+      ["NOR gate", "The output is high if and only if all inputs are low.", "Write the NOR outputs for 00, 01, 10 and 11, in order."],
+      ["Exclusive OR and equivalence", "A two-input XOR detects unequal bits. Repeated XOR reports odd parity.", "Evaluate 1 XOR 1 XOR 1."],
+      ["Boolean expressions", "Apply inversion before AND, then apply OR. Parentheses override the usual order.", "Evaluate F=A′B+C for ABC=110."],
+      ["Absorption law", "A term containing extra conditions is redundant when the less restrictive term is already present.", "Simplify B+AB to a single variable."],
+      ["De Morgan’s theorems", "Complement each operand and interchange AND and OR when moving a complement through parentheses.", "Simplify (A+B′)′ into a product in AB order. Use an apostrophe for NOT."],
+      ["Circuit analysis", "Label intermediate signals and evaluate each gate in signal-flow order.", "X=(AB)′ and F=X+C. Find F for ABC=010."],
+      ["Algebraic simplification", "Factor the shared variable. A variable OR its complement always equals one.", "Reduce AB+A′B to one variable."],
+      ["Canonical sum of products", "A minterm is high on exactly one row. A complemented variable selects a zero in that row.", "What decimal row index corresponds to A′BC with A as the most significant bit?"],
+      ["Canonical product of sums", "A maxterm is zero on exactly one row. Set every literal in the sum to zero to find that row.", "On which row is (A+B′+C) zero? Use ABC order and start at zero."],
+      ["Karnaugh map coordinates", "Rows and columns follow Gray-code order. Combine the row and column labels to obtain the minterm index.", "Find the index at row AB=11 and column CD=01."],
+      ["Grouping ones", "Group adjacent ones in rectangles whose sizes are powers of two. Eliminate variables that change.", "Simplify Σm(4,5,6,7) in ABC order to one variable."],
+      ["Grouping zeros", "For a group of zeros, a fixed one gives a complemented literal in the sum term.", "Simplify ΠM(0,1,2,3) in ABC order to one variable."],
+      ["Combinational logic analysis", "For a combinational circuit the settled output depends only on the current inputs.", "A′B and AB′ feed a NOR gate. Write its outputs for 00, 01, 10 and 11."],
+      ["Half and full adders", "A full adder accepts two data bits and a carry-in. The low bit is the sum and the high bit is the carry-out.", "For 1+0+1, write the carry-out followed by the sum bit."],
+      ["Parallel binary addition", "Each stage receives the carry from the less significant stage. Keep the final carry when required.", "Add 101₂ and 110₂. Give four binary digits including the carry."],
+      ["Carry look-ahead", "A stage generates a carry when both bits are one. A propagate bit allows an incoming carry to pass.", "Given G₁=0, P₁=1, G₀=1 and C₀=0, find C₂."],
+      ["Magnitude comparator", "Compare unsigned numbers from the most significant end. The first mismatch determines the result.", "For A=0101 and B=0110, give the three output bits for greater than, equal to and less than, in that order."],
+      ["Decoder", "The address selects one output. An active-low selected output goes low while the others stay high.", "An enabled active-low two-to-four decoder has address 10. Give Y₃ through Y₀."],
+      ["Priority encoder", "Choose the highest-priority active input before encoding its index. Check the output polarity.", "Inputs 3 and 5 are active. Higher indices have priority. Give the active-high three-bit code."],
+      ["Seven-segment display", "With common-anode wiring, pulling a segment line low turns that segment on.", "Write the seven active-low segment levels for digit 8, excluding the decimal point."],
+      ["Multiplexer", "Select lines determine the channel. The value on that channel determines the output.", "A 4-to-1 MUX implements Σm(1,2,6,7) in ABC order. Find the output for AB=01 and C=0."],
+      ["Demultiplexer", "Route the data input to the selected output. All other active-high outputs remain low.", "For a 1-to-4 demultiplexer with address 01 and D=1, give Y₃ through Y₀."],
+      ["Parity checking", "Even parity requires an even total number of ones including the parity bit.", "Find the even parity bit for data 1100."],
+      ["Level-sensitive latch", "An active-high D latch follows D while enabled and retains its value when disabled.", "Initially Q=0. Apply (E,D)=11, 00, 01. Give the three settled values of Q."],
+      ["Edge-triggered flip-flop", "With both J and K high, the output toggles on each active clock edge unless an asynchronous input overrides it.", "Starting at Q=1 with J=K=1, write Q after each of three active edges."],
+      ["Setup and hold times", "Setup time is measured before the active edge and hold time after it.", "The active edge is at 25 ns and setup time is 4 ns. By what time in ns must the input be stable?"],
+      ["Frequency division", "One toggle per active edge produces one output cycle for every two input cycles.", "A 1 kHz clock passes through three divide-by-two stages. Find the output frequency in Hz."],
+      ["Retriggerable one-shot", "Each valid retrigger restarts the timing interval and extends the pulse.", "A 4 ms retriggerable one-shot is triggered at 1, 3 and 6 ms. At what time in ms does the pulse end?"],
+      ["Astable 555 timer", "In the standard circuit the capacitor charges through both resistors and discharges through the second one.", "For RA=2RB, find the high duty cycle as a percentage."],
+      ["Shift register", "All stages sample the previous values at the same edge. A right shift inserts the new bit on the left.", "Starting from 0111, shift right twice, inserting 1 then 0. Give the final four bits."],
+      ["Serial and parallel I/O", "Serial transfer handles one bit per clock. Parallel transfer moves a group of bits at once.", "How many shifts are required to replace all data in a four-bit serial-in parallel-out register?"],
+      ["Bidirectional shifting", "A left shift discards the leftmost bit and inserts a new bit at the right.", "Shift 1010 left once, inserting 1. Give the new four-bit state."],
+      ["Ring and Johnson counters", "A Johnson counter feeds back the complement of the outgoing bit. Its normal cycle has twice as many states as stages.", "A five-stage Johnson counter starts at zero. How many distinct states are in its normal cycle?"],
+      ["Finite state machines", "A Moore output depends on state alone. A Mealy output may also depend on current input.", "An overlapping detector outputs 1 for each consecutive pair of ones. Starting with no previous one, find the output for 1110."],
+      ["Ripple counter", "A change propagates from one stage to the next. Add the delays on the longest ripple path.", "Four cascaded stages each have a maximum delay of 8 ns. Find the worst-case ripple delay in ns."],
+      ["Synchronous counter", "All stages share the same clock. A higher bit toggles on an up-count if all lower bits are high.", "Advance a four-bit synchronous binary up-counter one count from 1011."],
+      ["Up/down counter", "A modulo-N down-counter wraps from zero to N minus one.", "A decade counter counts down five edges from 2. Give the final decimal count."],
+      ["Synchronous counter design", "Choose enough flip-flops to represent all required states. Check the behavior of unused states.", "How many flip-flops are needed at minimum for a modulo-6 counter?"],
+      ["Cascaded counters", "Multiply the stage moduli to obtain the total division ratio.", "A 1200 Hz input drives cascaded modulo-10 and modulo-6 counters. How many complete cycles occur per second?"],
+      ["Terminal count decoding", "Synchronous clear takes effect on the next active edge. Decode the last wanted count.", "For a modulo-10 up-counter starting at zero, at which decimal count should synchronous clear be requested?"],
+      ["Frequency measurement", "Divide the number of pulses by the gate interval in seconds.", "A counter records 60 pulses in 0.25 s. Estimate the frequency in Hz."],
+      ["Sampling and quantization", "An n-bit converter has two to the power n possible codes. Divide the input span by the number of equal bins.", "A four-bit ADC divides 0 to 8 V into equal bins. Find the bin width in volts."],
+      ["Analog-to-digital conversion", "A flash converter compares against all internal thresholds simultaneously. A successive approximation converter tests one bit at a time.", "How many threshold comparators does a four-bit flash ADC require?"]];
+    const byLesson={'3.1':'NOT','3.2':'AND','3.3':'OR','3.4':'NAND','3.5':'NOR','3.6':'XOR','4.1':'PAL','5.1':'XNOR','6.1':'FA','6.2':'FA','6.3':'FA','6.4':'CMP','6.5':'DEC','6.6':'147','6.7':'47','6.8':'151','6.9':'DEMUX','6.10':'XOR','7.1':'Latch','7.2':'112','7.3':'74','7.4':'T','7.5':'122','7.6':'555','8.1':'164','8.2':'165','8.3':'194','8.4':'Johnson','9.1':'FSM','9.2':'93','9.3':'163','9.4':'190','9.5':'163','9.6':'93','9.7':'163','9.8':'190','12.1':'ADC','12.2':'ADC'};
+    function theme(mode){
+      document.documentElement.dataset.theme=mode;
+      el('theme').textContent=mode==='dark'?'切换浅色':'切换深色';
+      try{localStorage.setItem('logic-theme',mode)}catch{}
+    }
+    let preferred='dark';
+    try{preferred=localStorage.getItem('logic-theme')||preferred}catch{}
+    theme(preferred);
+    el('theme').onclick=()=>theme(document.documentElement.dataset.theme==='dark'?'light':'dark');
+    const circuits=(()=>{
+      const models=new Map();
+      const gateDefs=[
+        ['NOT','非','A′',a=>1-a],['AND','与','A·B',(a,b)=>a&b],['OR','或','A+B',(a,b)=>a|b],
+        ['NAND','与非','(A·B)′',(a,b)=>1-(a&b)],['NOR','或非','(A+B)′',(a,b)=>1-(a|b)],
+        ['XOR','异或','A⊕B',(a,b)=>a^b],['XNOR','同或','(A⊕B)′',(a,b)=>1-(a^b)]
+      ];
+      const bin=(v,n)=>v.toString(2).padStart(n,'0');
+      const names=(prefix,n)=>Array.from({length:n},(_,i)=>prefix+(n-i-1)).join(' ');
+      function add(id,label,pins,init,help,read,edge='',advance=null,initial=0){
+        models.set(id,{id,label,pins:pins.split(' '),init,help,read,edge,advance,initial});
+      }
+      for(const [id,name,expr,fn] of gateDefs){
+        add(id,name+'门 · '+id+' gate',id==='NOT'?'A':'A B',id==='NOT'?'0':'01','输入 Input → 输出 Output。Y = '+expr+'. 改动输入，查看真值表中对应的一行。',v=>({Y:fn(...v)}));
+      }
+      add('FA','全加器 · Full adder','A B Cin','110','Cin 是低位送来的进位。Add all three bits. S 是和的低位，Cout 是进位。',([a,b,c])=>({S:a^b^c,Cout:(a+b+c)>>1}));
+      add('CMP','比较器 · Comparator','A1 A0 B1 B0','1001','比较两位无符号数 A 和 B。Only one comparison output is high. 编号 1 是高位。',([a,b,c,d])=>{const k=2*a+b-2*c-d;return {'A>B':+(k>0),'A=B':+(k===0),'A<B':+(k<0)}});
+      add('DEC','译码器 · 2-to-4 decoder','EN A1 A0','110','EN=1 时，编号对应的输出为低。Active-low outputs. 禁用时全部为 1。',([e,a,b])=>Object.fromEntries([3,2,1,0].map(i=>['Y'+i,+(e===0||i!==2*a+b)])));
+      add('DEMUX','数据分配 · Demultiplexer','S1 S0 D','011','Route D to one output. S1、S0 指定目的地，D 是要发送的值。',([a,b,d])=>Object.fromEntries([3,2,1,0].map(i=>['Y'+i,+(i===2*a+b&&d===1)])));
+      add('151','74HC151 · Multiplexer','EN′ C B A '+names('D',8),'001001101001','EN′=0 允许选择。CBA 是编号，D7 到 D0 是数据。Y follows the addressed input. Y′ 与 Y 相反。',([e,c,b,a,...d])=>{const i=4*c+2*b+a,y=e?0:d[7-i];return {Select:e?'—':'D'+i,Y:y,'Y′':1-y}});
+      add('147','74HC147 · Priority encoder','I9 I8 I7 I6 I5 I4 I3 I2 I1','111101111','输入 0 表示请求。Highest active number wins. 无请求编码为零，输出四位均按低有效读。',v=>{const i=v.indexOf(0),n=i<0?0:9-i;return {Winner:n,'DCBA':bin(15-n,4)}});
+      const digits=['1111110','0110000','1101101','1111001','0110011','1011011','1011111','1110000','1111111','1111011'];
+      add('47','74HC47 · Seven-segment display','D C B A','1000','按 8、4、2、1 加权。Low turns a segment on. 七段输出顺序为 abcdefg，控制脚设为正常显示，仅演示十进制 0–9。',v=>{const n=parseInt(v.join(''),2);return {BCD:n,abcdefg:n<10?[...digits[n]].map(x=>1-x).join(''):'无效 BCD'}});
+      add('PAL','可编程与或阵列 · PAL','A B C X1 X2 X3','101111','X1、X2、X3 控制三个乘积项是否接入。Enable product terms. 按顺序为 AB、A′C、BC′，末级做或。',([a,b,c,x,y,z])=>{const P=x&a&b,Q=y&(1-a)&c,R=z&b&(1-c);return {P,Q,R,Y:P|Q|R}});
+      const out=(v,q)=>({Q:q,'Q′':1-q});
+      add('Latch','D 锁存器 · D latch','E D','10','Enable high: Q follows D. E=0 后保存最后的 Q。',out,'',([e,d],q)=>e?d:q);
+      add('74','74HC74 · D flip-flop','D PRE′ CLR′','111','上升沿记录 D。Asynchronous preset and clear. PRE′ 或 CLR′ 拉低立即置一或清零，禁止同时拉低。',out,'↑',([d])=>d);
+      add('112','74HC112 · JK flip-flop','J K PRE′ CLR′','1111','下降沿读取 JK。00 hold 保持，01 reset 清零，10 set 置一，11 toggle 翻转。PRE′ 和 CLR′ 低有效，优先于时钟。',out,'↓',([j,k],q)=>j?(k?1-q:1):k?0:q);
+      add('T','二分频 · Toggle','T','1','T=1 时每个有效沿翻转一次，两个沿重复一轮。T=0 holds the current state.',out,'↑',([t],q)=>q^t);
+      const reg=n=>(v,q)=>({['Q'+(n-1)+'…0']:bin(q,n),['Q'+(n-1)]:q>>(n-1)});
+      add('164','74HC164 · Serial in, parallel out','A B CLR′','111','CLR′ 拉低立即清零。Shift in A AND B at Q0. 每拍旧 Q0 送 Q1，按 Q7 到 Q0 从右向左移。',reg(8),'↑',([a,b],q)=>(q*2+(a&b))&255);
+      add('165','74HC165 · Parallel in, serial out','LD′ INH SER '+names('D',8),'00010101001','LD′=0 立即装入 D7…D0。切到 1 后，INH=0 才移位，SER 送到 Q0。Read Q7 before the next shift.',reg(8),'↑',([l,h,d],q)=>h?q:(q*2+d)&255);
+      add('194','74HC194 · Bidirectional register','S1 S0 SR SL A B C D CLR′','011010101','按 QA 到 QD 排列。00 hold，01 右移从左送 SR，10 左移从右送 SL，11 load 装入 ABCD。CLR′ 为异步清零。',(v,q)=>({ABCD:bin(q,4)}),'↑',([s,t,r,l,...v],q)=>[q,(r<<3)|(q>>1),(q*2+l)&15,parseInt(v.slice(0,4).join(''),2)][2*s+t],5);
+      add('195','74HC195 · Parallel load','LD′ J K′ A B C D CLR′','11110101','按 QA 至 QD 排。LD′=0 在上升沿装入。移位时新 QA = J·QA′ + K′·QA。Shift toward QD. CLR′ 为异步清零。',(v,q)=>({ABCD:bin(q,4)}),'↑',([l,j,k,...v],q)=>l?((q>>1)|((q&8?k:j)<<3)):parseInt(v.slice(0,4).join(''),2));
+      for(const inv of [0,1])add(inv?'Johnson':'Ring',inv?'扭环 · Johnson counter':'环形 · Ring counter','Run','1',inv?'右端取反再送回左端。Inverted feedback gives eight states.':'右端直接送回左端。Direct feedback gives four one-hot states.',reg(4),'↑',([e],q)=>e?((q>>1)|(((q&1)^inv)<<3)):q,inv?0:8);
+      add('93','74HC93 · Ripple counter','R1 R2','00','按完整四位接法，首级输出接后三级时钟。Both resets high clear immediately. 仅显示传播完成后的状态。',reg(4),'↓',(v,q)=>(q+1)%16);
+      add('163','74HC163 · Synchronous counter','CLR′ LD′ ENP ENT D3 D2 D1 D0','11110101','在上升沿依次判断同步清零、装入、计数。Both enables must be high to count. RCO 表示终端进位。',(v,q)=>({...reg(4)(v,q),RCO:+(q===15&&v[3])}),'↑',([clr,l,p,t,...d],q)=>!clr?0:!l?parseInt(d.join(''),2):p&&t?(q+1)%16:q);
+      add('190','74HC190 · Decade counter','DOWN CTEN′','00','演示正常计数，装入端固定无效。DOWN=1 向下数，CTEN′=0 允许。Wrap between 9 and 0.',(v,q)=>({Count:q,BCD:bin(q,4)}),'↑',([d,e],q)=>e?q:(q+(d?9:1))%10);
+      add('FSM','连续 1 检测 · Mealy machine','X','1','Q 保存前一位，Y=Q·X 是当前输出。Read Y before advancing the clock. 更新后 Q 等于当前 X。',([x],q)=>({Q:q,Y:q&x}),'↑',([x])=>x);
+      for(const id of ['122','121']) add(id,id==='122'?'74LS122 · Retriggerable':'74121 · Non-retriggerable','Trigger','0','点触发产生一次有效脉冲，时间每步走 1 ms，设定脉宽 4 ms。'+(id==='122'?'再次触发重新计时。Retrigger extends the pulse.':'忙时忽略触发。Busy pulses cannot restart.'),(v,q)=>({Q:+(q>0),'ms left':q}),'1 ms',(v,q)=>Math.max(0,q-1));
+      add('555','555 · Astable timer','RA RB C','000','标准无稳态接法。调节电阻与电容，看输出周期、高电平时间和占空比。Change the timing components to adjust the waveform.',()=>({}));
+      add('ADC','三位并行转换 · Flash ADC','Vin','0','量程 0 到 8 V，7 个比较器分别检查是否达到 1 至 7 V。Each crossed threshold adds one to the code.',()=>({}));
+      let model,v,q,log,step;
+      const select=el('models'), panel=el('device'), area=el('board');
+      select.innerHTML=[...models].map(([id,m])=>`<option value="${id}">${m.label}</option>`).join('');
+      function reset(){
+        model=models.get(select.value);v=[...model.init].map(Number);q=model.initial;log=[];step=0;
+        el('spec').textContent=model.help;
+        const special=['555','ADC'].includes(model.id);
+        el('simButtons').innerHTML=(special?(model.id==='555'?[['RA / kΩ',1,50,10],['RB / kΩ',1,50,10],['C / μF',1,20,2]]:[['Vin / V',0,7.99,2.5]]).map(([l,min,max,x])=>`<label>${l}<input type="range" aria-label="${l}" min="${min}" max="${max}" value="${x}" step="${max===7.99?0.01:1}"><output></output></label>`).join(''):model.pins.map((p,i)=>`<button data-pin="${i}" type="button">${p}</button>`).join(''))+
+          (model.edge?`<button id="clock" type="button">${model.edge==='1 ms'?'前进 1 ms':'时钟 Clock '+model.edge}</button>`:'')+'<button id="simReset" type="button">复位 Reset</button>';
+      }
+      function draw(tick=false){
+        const {id,read,advance,pins}=model;
+        const svg=el('wiring'),caption=el('signal');
+        const sliders=[...area.querySelectorAll('input')].map(s=>{s.nextElementSibling.textContent=s.value;return +s.value});
+        if(id==='555'){
+          const [a,b,c]=sliders,H=.693*(a+b)*c,L=.693*b*c,t=H+L,w=144*H/t;
+          svg.innerHTML=`<svg viewBox="0 0 320 134"><text x="16" y="18">OUT · 两个周期 / Two cycles</text><path d="M16 98V40h${w}V98H160V40h${w}V98H304" stroke="var(--primary)" stroke-width="3" fill="none"/><text x="16" y="120">0</text><text x="160" y="120" text-anchor="middle">${t.toFixed(1)} ms</text><text x="304" y="120" text-anchor="end">${(2*t).toFixed(1)} ms</text></svg>`;
+          caption.textContent='高 '+H.toFixed(2)+' ms　低 '+L.toFixed(2)+' ms　频率 '+(1000/t).toFixed(2)+' Hz　占空比 '+(100*H/t).toFixed(1)+'%';return;
+        }
+        if(id==='ADC'){
+          const n=Math.floor(sliders[0]);
+          svg.innerHTML='<div class="thresh">'+Array.from({length:7},(_,i)=>`<span class="${i<n?'active':''}">${i+1}V<br>${+(i<n)}</span>`).join('')+'</div>';
+          caption.textContent='已达到 '+n+' 个阈值，输出 Output = '+bin(n,3);return;
+        }
+        const low=p=>pins.includes(p)&&v[pins.indexOf(p)]===0;
+        if(low('CLR′')&&low('PRE′')){caption.textContent='禁止同时置一与清零 · Invalid input. 请释放一个控制脚。';svg.innerHTML='';el('history').innerHTML='';return;}
+        if(low('CLR′')&&id!=='163'||id==='93'&&v[0]&&v[1])q=0;
+        else if(low('PRE′'))q=1;
+        else if(id==='165'&&!v[0])q=parseInt(v.slice(3).join(''),2);
+        else if(id==='Latch'||tick)q=advance(v,q);
+        if(tick)step++;
+        const outputs=read(v,q),entries=Object.entries(outputs);
+        const h=Math.max(142,26*Math.max(pins.length,entries.length)+24);
+        const y=(i,n)=>h*(i+1)/(n+1);
+        const lines=(list,left)=>list.map(([key,value],i)=>{
+          const cy=y(i,list.length),color=Number(value)===1?'var(--primary)':'var(--muted-foreground)';
+          return `<g transform="translate(0,${cy})"><text x="${left?74:249}" text-anchor="${left?'end':'start'}" y="4">${key} ${value}</text><path stroke="${color}" stroke-width="2.5" d="M${left?80:216} 0h28"/><circle cx="${left?108:216}" r="3" fill="${color}"/></g>`;
+        }).join('');
+        let center=`<text x="162" text-anchor="middle" y="${h/2-6}" style="font-weight:bold">${id}</text><text x="162" text-anchor="middle" y="${h/2+18}">${model.edge?'Step '+step:'IN → OUT'}</text>`;
+        if(id==='47')center=['M146 26h32','M182 31v36','M182 76v36','M146 117h32','M142 76v36','M142 31v36','M146 71h32'].map((d,i)=>`<path stroke-width="6" d="${d}" stroke="${outputs.BCD<10&&outputs.abcdefg[i]==='0'?'var(--primary)':'var(--border)'}"/>`).join('');
+        svg.innerHTML=`<svg viewBox="0 0 360 ${h}" aria-label="逻辑信号图"><rect x="108" y="6" width="108" height="${h-12}" rx="9" fill="var(--card)" stroke="var(--muted-foreground)"/>${lines(pins.map((p,i)=>[p,v[i]]),true)}${center}${lines(entries,false)}</svg>`;
+        caption.textContent=entries.map(([k,b])=>k+' = '+b).join('　');
+        if(model.edge){
+          if(tick||!log.length)log.push(''+step+'　'+caption.textContent); else log[log.length-1]=''+step+'　'+caption.textContent;
+          if(log.length>6)log.shift();
+          el('history').textContent='最近时刻记录 · Clock history\n'+log.join('\n');
+        } else if(gateDefs.some(row=>row[0]===id)){
+          el('history').innerHTML='<div class="thresh">'+Array.from({length:2**v.length},(_,i)=>{const k=bin(i,v.length);return `<span class="${k===v.join('')?'active':''}">${k} → ${read([...k].map(Number)).Y}</span>`}).join('')+'</div>';
+        }
+      }
+      function refresh(tick=false){
+        el('history').textContent='';
+        area.querySelectorAll('[data-pin]').forEach((b,i)=>{
+          b.textContent=['122','121'].includes(model.id)?'触发 Trigger':model.pins[i]+' = '+v[i];
+          b.setAttribute('aria-pressed',String(v[i]===1));
+        });
+        draw(tick);
+      }
+      const init=()=>{reset();refresh()};
+      select.onchange=init;
+      area.oninput=()=>refresh();
+      area.onclick=e=>{
+        const b=e.target.closest('button');if(!b)return;
+        if(b.id==='simReset')return init();
+        if(b.dataset.pin!==undefined){
+          if(['122','121'].includes(model.id)){if(model.id==='122'||!q)q=4;}
+          else v[b.dataset.pin]^=1;
+        }
+        refresh(b.id==='clock');
+      };
+      return id=>{select.value=models.has(id)?id:'AND';init();panel.showModal();panel.scrollTop=0;};
+    })();
+    document.addEventListener('click',e=>{
+      const b=e.target.closest('[data-device]');
+      if(b)circuits(b.dataset.device);
+    });
+
     const restored = loadProgress();
-    document.getElementById('toggleLangBtn').textContent = showZh ? '中英双语：开' : '纯英考场：开';
+    el('language').textContent=showZh?'中英对照':'英文题面';
+    el('language').onclick=()=>el('toggleLangBtn').click();
+    document.getElementById('toggleLangBtn').textContent = showZh ? '中英对照' : '英文题面';
     updateModeButtons();
     if (currentMode === 'tutorial') {
       document.getElementById('quizSection').classList.add('hidden');
