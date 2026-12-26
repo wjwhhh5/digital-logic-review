@@ -1,0 +1,1798 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>2026 Digital Logic Interactive Tutorial | 学习通目录对齐版</title>
+  <script src="https://www.gstatic.com/antigravity/web/dev/tailwindcss.min.js"></script>
+  <style>
+    :root {
+      --background: #f8fafc;
+      --card: #ffffff;
+      --border: #e2e8f0;
+      --foreground: #0f172a;
+      --muted-foreground: #64748b;
+      --primary: #2563eb;
+      --primary-foreground: #ffffff;
+      --secondary: #e2e8f0;
+      --secondary-foreground: #1e293b;
+      --success: #16a34a;
+      --error: #dc2626;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --background: #0f172a;
+        --card: #1e293b;
+        --border: #334155;
+        --foreground: #f1f5f9;
+        --muted-foreground: #94a3b8;
+        --primary: #3b82f6;
+        --primary-foreground: #ffffff;
+        --secondary: #334155;
+        --secondary-foreground: #e2e8f0;
+        --success: #22c55e;
+        --error: #ef4444;
+      }
+    }
+  </style>
+  <style>
+    .tint-primary {
+      background-color: color-mix(in srgb, var(--primary) 12%, transparent);
+      border-color: color-mix(in srgb, var(--primary) 45%, transparent);
+    }
+    .tint-primary:hover {
+      background-color: color-mix(in srgb, var(--primary) 20%, transparent);
+    }
+    .tint-success {
+      background-color: color-mix(in srgb, var(--success) 14%, transparent);
+      border-color: var(--success);
+    }
+    .tint-error {
+      background-color: color-mix(in srgb, var(--error) 14%, transparent);
+      border-color: var(--error);
+    }
+    .pill-correct {
+      background-color: color-mix(in srgb, var(--success) 20%, transparent);
+      border-color: var(--success);
+      color: var(--foreground);
+    }
+    .pill-wrong {
+      background-color: color-mix(in srgb, var(--error) 20%, transparent);
+      border-color: var(--error);
+      color: var(--foreground);
+    }
+    .pill-current {
+      outline: 2px solid var(--primary);
+      outline-offset: 1px;
+    }
+    .step-badge {
+      background-color: color-mix(in srgb, var(--primary) 15%, transparent);
+      color: var(--primary);
+    }
+  </style>
+</head>
+<body class="bg-[var(--background)] text-[var(--foreground)] antialiased m-0 p-0">
+  <div class="max-w-3xl mx-auto px-4 py-5 space-y-4">
+    <!-- Header -->
+    <header class="flex flex-wrap items-center justify-between gap-3 pb-3 border-b border-[var(--border)]">
+      <div>
+        <h1 class="text-lg font-bold tracking-tight text-[var(--foreground)]">
+          Digital Logic Interactive Tutorial
+          <span class="text-[var(--muted-foreground)] font-normal text-sm">| 学习通 Ch.1–9 &amp; 12 同步版</span>
+        </h1>
+        <p class="text-xs text-[var(--muted-foreground)] mt-0.5 flex flex-wrap items-center gap-2">
+          <span>Floyd 英文闭卷 · 9 章零基础教程 + 32 微题 + 10 真题综合 · 覆盖 11 颗常考芯片</span>
+          <span id="saveStatusBadge" class="px-1.5 py-0.5 rounded border border-[var(--border)] bg-[var(--card)] text-[var(--muted-foreground)]">进度自动保存</span>
+        </p>
+      </div>
+      <div class="flex items-center gap-2">
+        <button id="toggleLangBtn" type="button"
+          class="px-2.5 py-1.5 rounded-md text-xs font-medium border border-[var(--border)] bg-[var(--card)] text-[var(--foreground)] hover:opacity-80 transition cursor-pointer">
+          中英双语：开
+        </button>
+        <button id="retryWrongBtn" type="button"
+          class="hidden px-2.5 py-1.5 rounded-md text-xs font-medium bg-[var(--error)] text-white hover:opacity-90 transition cursor-pointer">
+          重练错题 (<span id="wrongCountBadge">0</span>)
+        </button>
+      </div>
+    </header>
+
+    <!-- 3-Tab Mode Switcher -->
+    <nav class="grid grid-cols-1 sm:grid-cols-3 gap-2">
+      <button id="modeTutorialBtn" type="button" data-mode="tutorial"
+        class="p-3 rounded-lg border text-left transition cursor-pointer">
+        <div class="text-sm font-semibold">📚 1. 学习通章节教程</div>
+        <div class="text-xs opacity-80 mt-0.5" id="tutorialTabSub">Ch.1–9 &amp; 12 · 已学 0/9</div>
+      </button>
+      <button id="modeAtomicBtn" type="button" data-mode="atomic"
+        class="p-3 rounded-lg border text-left transition cursor-pointer">
+        <div class="text-sm font-semibold">🧩 2. 最小单元 (32题)</div>
+        <div class="text-xs opacity-80 mt-0.5" id="atomicTabSub">单点与芯片速记 · 已做 0/32</div>
+      </button>
+      <button id="modeCompBtn" type="button" data-mode="comprehensive"
+        class="p-3 rounded-lg border text-left transition cursor-pointer">
+        <div class="text-sm font-semibold">🎯 3. 真题综合 (10题)</div>
+        <div class="text-xs opacity-80 mt-0.5" id="compTabSub">试卷 A/B 大题 · 已做 0/10</div>
+      </button>
+    </nav>
+
+    <!-- Built-in Tutorial View -->
+    <section id="tutorialView" class="space-y-4">
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <div id="tutorialNavBar" class="flex items-center gap-1.5 overflow-x-auto pb-1 text-xs"></div>
+        <button id="backToQuizBtn" type="button"
+          class="hidden px-3 py-1.5 rounded-md text-xs font-semibold bg-[var(--primary)] text-[var(--primary-foreground)] hover:opacity-90 transition cursor-pointer whitespace-nowrap">
+          ← 返回刚才那道题
+        </button>
+      </div>
+      <div id="tutorialContent" class="space-y-3"></div>
+    </section>
+
+    <!-- Quiz View -->
+    <div id="quizSection" class="hidden space-y-4">
+      <div id="topicFilterBar" class="flex items-center gap-1.5 overflow-x-auto pb-1 text-xs"></div>
+
+      <!-- Progress & Question Navigator -->
+      <div class="bg-[var(--card)] border border-[var(--border)] rounded-lg p-3 space-y-2.5">
+        <div class="flex flex-wrap items-center justify-between gap-2 text-xs">
+          <div class="flex items-center gap-2">
+            <span id="progressText" class="font-semibold text-[var(--foreground)]">Question 1 / 32</span>
+            <span id="totalDoneBadge" class="px-1.5 py-0.5 rounded bg-[var(--background)] border border-[var(--border)] text-[var(--muted-foreground)]">总已做 0/42</span>
+          </div>
+          <div class="flex items-center gap-3">
+            <span class="text-[var(--success)] font-medium">✓ <span id="correctStat">0</span></span>
+            <span class="text-[var(--error)] font-medium">✗ <span id="wrongStat">0</span></span>
+            <button id="resetDeckBtn" type="button" class="text-[var(--muted-foreground)] hover:text-[var(--foreground)] underline cursor-pointer">重做本组</button>
+            <button id="clearAllBtn" type="button" class="text-[var(--muted-foreground)] hover:text-[var(--error)] underline cursor-pointer">清空全部</button>
+          </div>
+        </div>
+        <div class="w-full h-1.5 rounded-full bg-[var(--border)] overflow-hidden">
+          <div id="progressBar" class="h-full bg-[var(--primary)] transition-all duration-300" style="width: 3%"></div>
+        </div>
+        <div id="questionNavPills" class="flex flex-wrap gap-1.5 pt-0.5"></div>
+      </div>
+
+      <!-- Empty Retry State -->
+      <section id="emptyStateCard" class="hidden bg-[var(--card)] border border-[var(--border)] rounded-xl p-6 text-center space-y-3">
+        <div class="text-xl font-bold text-[var(--success)]">🎉 错题本已全部清零！</div>
+        <p class="text-sm text-[var(--muted-foreground)]">所有曾经做错的题都已经攻克，可以继续刷其他章节或挑战真题综合实战。</p>
+        <div class="flex justify-center gap-2 pt-1">
+          <button type="button" data-mode="atomic" class="px-4 py-2 rounded-md text-xs font-semibold bg-[var(--primary)] text-[var(--primary-foreground)] hover:opacity-90 cursor-pointer">回最小单元</button>
+          <button type="button" data-mode="comprehensive" class="px-4 py-2 rounded-md text-xs font-medium border border-[var(--border)] text-[var(--foreground)] hover:opacity-80 cursor-pointer">刷真题综合</button>
+        </div>
+      </section>
+
+      <!-- Question Card -->
+      <main id="quizCard" class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-5 space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div class="flex items-center gap-2">
+            <span id="qBadge" class="inline-flex items-center px-2 py-0.5 rounded text-xs font-medium bg-[var(--secondary)] text-[var(--secondary-foreground)]">Chapter</span>
+            <span id="qModeTag" class="text-xs text-[var(--muted-foreground)]">Atomic Unit</span>
+          </div>
+          <div class="flex items-center gap-2">
+            <button id="redoSingleBtn" type="button" class="hidden px-2 py-1 rounded-md text-xs border border-[var(--border)] text-[var(--muted-foreground)] hover:text-[var(--foreground)] transition cursor-pointer">
+              ↻ 重做本题
+            </button>
+            <button id="studyGuideBtn" type="button"
+              class="inline-flex items-center gap-1 px-2.5 py-1 rounded-md text-xs font-medium border tint-primary text-[var(--primary)] transition cursor-pointer">
+              📖 看本题知识点讲解
+            </button>
+          </div>
+        </div>
+
+        <!-- Inline Targeted Knowledge Point Panel -->
+        <div id="studyGuidePanel" class="hidden rounded-lg p-4 bg-[var(--background)] border tint-primary space-y-2.5 text-xs">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <span id="guideTitle" class="font-bold text-sm text-[var(--foreground)]"></span>
+            <button id="jumpToTutorialBtn" type="button"
+              class="inline-flex items-center gap-1 text-[var(--primary)] hover:underline font-semibold whitespace-nowrap cursor-pointer">
+              📚 去本页精读整章 →
+            </button>
+          </div>
+          <div id="guideBody" class="space-y-2"></div>
+        </div>
+
+        <!-- Prompt -->
+        <div class="space-y-2">
+          <div id="qEn" class="text-base font-semibold leading-relaxed text-[var(--foreground)]"></div>
+          <div id="qZh" class="text-sm text-[var(--muted-foreground)] leading-relaxed"></div>
+          <pre id="qVisual" class="hidden mt-2 p-3 rounded-lg bg-[var(--background)] border border-[var(--border)] text-xs font-mono overflow-x-auto leading-relaxed text-[var(--foreground)]"></pre>
+        </div>
+
+        <!-- Options -->
+        <div id="optionsList" class="space-y-2 pt-1"></div>
+
+        <!-- Instant Feedback -->
+        <div id="feedbackBox" class="hidden rounded-lg p-4 border space-y-2 text-sm">
+          <div id="feedbackTitle" class="font-bold"></div>
+          <div id="feedbackExplain" class="leading-relaxed text-[var(--foreground)]"></div>
+          <div id="feedbackTrick" class="text-xs p-2.5 rounded bg-[var(--background)] border border-[var(--border)] text-[var(--foreground)]"></div>
+        </div>
+
+        <!-- Nav -->
+        <div class="flex items-center justify-between pt-2 border-t border-[var(--border)]">
+          <button id="prevBtn" type="button"
+            class="px-3 py-1.5 rounded-md text-xs font-medium border border-[var(--border)] text-[var(--foreground)] hover:opacity-80 disabled:opacity-40 cursor-pointer">
+            ← 上一题
+          </button>
+          <button id="nextBtn" type="button"
+            class="px-4 py-1.5 rounded-md text-xs font-semibold bg-[var(--primary)] text-[var(--primary-foreground)] hover:opacity-90 cursor-pointer">
+            下一题 →
+          </button>
+        </div>
+      </main>
+
+      <!-- Summary Card -->
+      <section id="summaryCard" class="hidden bg-[var(--card)] border border-[var(--border)] rounded-xl p-6 text-center space-y-4">
+        <div class="text-2xl font-bold text-[var(--foreground)]" id="summaryTitle">本轮完成！</div>
+        <p class="text-sm text-[var(--muted-foreground)]" id="summaryDesc"></p>
+        <div class="flex flex-wrap justify-center gap-2 pt-2">
+          <button id="summaryReviewBtn" type="button" class="px-4 py-2 rounded-md text-xs font-medium border border-[var(--border)] text-[var(--foreground)] hover:opacity-80 cursor-pointer">回看题目</button>
+          <button id="summaryResetBtn" type="button" class="px-4 py-2 rounded-md text-xs font-semibold bg-[var(--primary)] text-[var(--primary-foreground)] hover:opacity-90 cursor-pointer">重做本组</button>
+          <button id="summaryRetryWrongBtn" type="button" class="hidden px-4 py-2 rounded-md text-xs font-semibold bg-[var(--error)] text-white hover:opacity-90 cursor-pointer">只重练错题</button>
+          <button id="summarySwitchBtn" type="button" class="px-4 py-2 rounded-md text-xs font-medium border border-[var(--border)] text-[var(--foreground)] hover:opacity-80 cursor-pointer">切换另一种刷题模式</button>
+        </div>
+      </section>
+    </div>
+  </div>
+
+  <script>
+    function esc(s) {
+      return String(s == null ? '' : s)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
+    // 9 Chapters aligned 1-to-1 with Xuexitong directory (Ch.1–9 + Ch.12)
+    const TUTORIAL_MODULES = [
+      {
+        id: 'ch1',
+        shortTitle: 'Ch.1 绪论/波形',
+        shortEn: 'Ch.1 Intro & Waveforms',
+        title: 'Chapter 1: Introductory Concepts / 绪论 (1.1–1.2)',
+        sections: [
+          {
+            heading: '1.1–1.2 Digital vs. Analog & Digital Waveforms / 数字量、逻辑电平与波形参数',
+            concept: '自然界的温度、声音是连续变化的模拟量（Analog）；数字电路只认离散的 0（LOW）和 1（HIGH），抗干扰极强！数字脉冲波形有 4 个必考英文参数。',
+            steps: [
+              'Period (周期 T)：一个完整重复周期的时间；Frequency (频率 f) = 1 / T（单位 Hz）。',
+              'Pulse Width (脉宽 tW)：单个脉冲高电平持续的时间（50% 幅度处测量）。',
+              'Duty Cycle (占空比 D) = (tW / T) × 100%（高电平占整个周期的百分比！）。',
+              'Rise Time (上升时间 tr)：从幅度的 10% 上升到 90% 的时间；Fall Time (下降时间 tf)：从 90% 下降到 10% 的时间。'
+            ],
+            example: '【波形速算例】若脉冲周期 T = 10 ms，脉宽 tW = 2 ms：\n• Frequency f = 1 / (10 × 10⁻³ s) = 100 Hz；\n• Duty Cycle D = (2 ms / 10 ms) × 100% = 20%！'
+          }
+        ]
+      },
+      {
+        id: 'ch2',
+        shortTitle: 'Ch.2 数制与码制',
+        shortEn: 'Ch.2 Numbers & Codes',
+        title: 'Chapter 2: Number Systems, Operations, and Codes / 数制与码制 (2.1–2.8)',
+        sections: [
+          {
+            heading: '2.1–2.2 & 2.5–2.6 Base Conversions / 进制互转（整数 · 小数 · Hex ↔ Octal）',
+            concept: '二进制（Binary）每个位置都有固定身价（Positional Weight）：小数点左从右往左 128, 64, 32, 16, 8, 4, 2, 1；小数点右从左往右 0.5, 0.25, 0.125, 0.0625。',
+            steps: [
+              'Binary → Decimal：把所有为 1 的位置身价相加。',
+              'Decimal 整数 → Binary：反复除以 2 取余，商为 0 停，余数从下往上读。',
+              'Decimal 小数 → Binary：反复乘以 2，取走整数部分（0 或 1），从上往下读。',
+              'Hex ↔ Octal（永远用 Binary 做桥）：1 位 Hex = 4 位 Binary（8-4-2-1，A=10..F=15）；1 位 Octal = 3 位 Binary（4-2-1）。'
+            ],
+            example: '【真题 Exam A Q1】0.625₁₀ → Binary：\n0.625×2=1.25(取1) → 0.25×2=0.50(取0) → 0.50×2=1.00(取1) ⇒ 0.101₂。\n【真题 Exam A Q3】F5₁₆ → Octal：\nF(15)=1111, 5=0101 → 11110101 → 右起 3 位切开 011|110|101 ⇒ 365₈！'
+          },
+          {
+            heading: '2.3–2.4 1\'s & 2\'s Complement, Signed Subtraction & Overflow / 反码、补码与溢出',
+            concept: '计算机没有负号“-”，用 2\'s Complement（补码）统一表示负数，并把所有减法变成加法！',
+            steps: [
+              '求 2\'s 补码（笨办法绝不错）：① 所有位 0↔1 取反（1\'s 反码）；② 最右边 +1。',
+              '求 2\'s 补码（3 秒快招）：从最右往左找，碰到第一个“1”为止全部照抄，它左边全部取反！',
+              '一眼读出 8 位补码十进制：把最左边 MSB 的权重改成 -128，其余位按正权重相加（若考 1\'s 反码，算完再 +1）。',
+              '补码减法 A - B：先求 B 的 2\'s 补码，再算 A + (B 的补码)，扔掉最左多出的第 9 位进位！',
+              '溢出（Overflow）：8 位范围 -128 ~ +127。只有两个同号数相加（正+正变负，或负+负变正）才可能溢出！'
+            ],
+            example: '【高频判断】1111 的 2\'s 补码 = 0001（绝不是 0000！）。\n【Exam A Q4】10010011 (2\'s comp) = -128 + 16 + 2 + 1 = -109。\n【Exam A Q5】11100111 - 00010011 = 11100111 + 11101101 = (1)11010100 ⇒ 11010100。'
+          },
+          {
+            heading: '2.7–2.8 8421 BCD (+6 Correction), Gray Code & Parity / BCD、格雷码与校验',
+            concept: 'BCD 把十进制的每一位单独拆成 4 位二进制（0000~1001），1010~1111 是 6 个无效禁区。Gray Code 是相邻只翻 1 位的无权码。',
+            steps: [
+              'BCD 加法：按 4 位一组相加；只要某组和 > 9（1010~1111）或产生进位，就立刻给该组加 0110 (+6) 跳过禁区！',
+              'Binary → Gray：最高位 MSB 照抄，后面相邻两位原 Binary 两两异或（Gᵢ = Bᵢ₊₁ ⊕ Bᵢ）。',
+              'Gray → Binary：最高位 MSB 照抄，用刚算出的前一位新 Binary 异或当前 Gray（Bᵢ = Bᵢ₊₁ ⊕ Gᵢ）。',
+              'Even Parity（偶校验）：数 1 的个数，已有偶数个 1 填 0，奇数个 1 填 1。'
+            ],
+            example: '【Exam A Q6】0001 0110 + 1000 0111 (16+87)：\n• 个位 0110+0111=1101(13>9) → +0110 = 1 0011（留 0011 进 1）；\n• 十位 0001+1000+1=1010(10>9) → +0110 = 1 0000 ⇒ 0001 0000 0011 (103)！\n【学习通作业 1 复盘】Binary 101101 → Gray：1, 1⊕0=1, 0⊕1=1, 1⊕1=0, 1⊕0=1, 0⊕1=1 ⇒ 111011！'
+          }
+        ]
+      },
+      {
+        id: 'ch3',
+        shortTitle: 'Ch.3 逻辑门',
+        shortEn: 'Ch.3 Logic Gates',
+        title: 'Chapter 3: Logic Gates / 逻辑门 (3.1–3.6)',
+        sections: [
+          {
+            heading: '3.1–3.6 Seven Basic Gates & Universal Gates / 七大逻辑门与万能门',
+            concept: '所有数字电路都由 7 种基本逻辑门搭成。Floyd 英文试卷采用欧美特征符号（输出端多一个小圆圈 ○ 代表取反 Active-LOW）。',
+            steps: [
+              '基础三巨头：NOT (反相器, A\')；AND (字母 D, 全 1 才 1, A·B)；OR (火箭头, 有 1 就 1, A+B)。',
+              '万能门（Universal Gates）：NAND (D+○, 有 0 就 1) 和 NOR (火箭+○, 有 1 就 0) — 单用其中一种就能拼出其他所有逻辑门！',
+              '找不同双胞胎：XOR (双弧火箭头, ⊕, 不同为 1 — 不进位加法)；XNOR (双弧+○, ⊙, 相同为 1 — 1 位比较器判等)。'
+            ],
+            example: '【万能门变形】把 NAND 两输入短接在一起 = NOT 门！\n把 Y = AB + CD 加两次非并断内层杠：Y = ((AB)\' · (CD)\')\' → 仅用 3 个 2 输入 NAND 门即可实现！'
+          }
+        ]
+      },
+      {
+        id: 'ch4',
+        shortTitle: 'Ch.4 布尔与卡诺图',
+        shortEn: 'Ch.4 Boolean & K-Map',
+        title: 'Chapter 4: Boolean Algebra and Logic Simplification / 布尔代数与逻辑简化 (4.1–4.10)',
+        sections: [
+          {
+            heading: '4.1–4.5 Core Boolean Rules & DeMorgan / 4 条必会化简规则与德·摩根定律',
+            concept: '数电里字母只能取 0 或 1，掌握 4 条核心规则就能搞定 90% 的代数化简题。',
+            steps: [
+              '吸收律（Absorption）：A + AB = A。',
+              '消元律（Elimination, MVP）：A + A\'B = A + B（把 A=0 和 A=1 代入即证）。',
+              '反分配律（Distributive）：(A+B)(A+C) = A + BC。',
+              '德·摩根定律（DeMorgan — 断杠变号）：(X·Y)\' = X\' + Y\'；(X + Y)\' = X\' · Y\'。'
+            ],
+            example: '【Exam A II.1】化简 BCD[BC + D\'(CD + BD)]：\n展开 = BCD·BC + BCD·D\'(C + B) → 因 D·D\'=0 后半消失 → 重叠律得 BCD！'
+          },
+          {
+            heading: '4.6–4.8 SOP vs. POS, K-Map Order & Don\'t-Cares / 卡诺图与极性规则',
+            concept: '卡诺图按格雷码把只差 1 位的项摆成邻居，圈 2ᵏ 格自动消元。SOP 和 POS 极性完全相反！',
+            steps: [
+              '行列顺序永远按格雷码：00, 01, 11, 10（前两正常，后两对调）。上下、左右、四个角均可穿墙合并！',
+              '约束项（Don\'t-Care, X）：百搭牌——能拉大圈就圈，绝不为 X 多画一个圈。',
+              'SOP（Sum-of-Products，圈 1）：1 写原变量 (A)，0 写反变量 (A\')。',
+              'POS（Product-of-Sums，圈 0，极性相反！）：0 写原变量 (A)，1 写反变量 (A\')！'
+            ],
+            example: '【POS 极性例】真值表输出为 0 的一行 ABC = 010 ⇒ (A + B\' + C)！'
+          },
+          {
+            heading: '4.9–4.10 K-Map Minimization & Exam Twist (POS → Minimum SOP) / 卡诺图化简大招',
+            concept: '试卷压轴化简最爱考：给你一个 POS 表达式，让你用 K-Map 求 Minimum SOP。千万别硬拆括号！',
+            steps: [
+              'Step 1：画空的 K-Map（3 变量共 8 格）。',
+              'Step 2：把 POS 里每个括号当“0 杀手”——找出让它等于 0 的格子填 0（缺的变量 0 和 1 两边都填 0）。',
+              'Step 3：所有括号标完 0 后，剩下的空格全填 1！',
+              'Step 4：按 SOP 规则圈存活的 1，立刻得出 Minimum SOP！'
+            ],
+            example: '【Exam A II.4】F = A(B+C\')(A\'+C)(A+B\'+C)(A\'+B+C\')：\nA=0 杀 000~011；(B+C\')=0 杀 001,101；(A\'+C)=0 杀 100,110。\n8 格死 7 格，只剩 111 存活 ⇒ Minimum SOP = ABC！'
+          }
+        ]
+      },
+      {
+        id: 'ch6',
+        shortTitle: 'Ch.5-6 组合逻辑',
+        shortEn: 'Ch.5-6 Combinational Logic',
+        title: 'Chapter 5–6: Functions of Combinational Logic / 组合逻辑电路 (6.1–6.10)',
+        sections: [
+          {
+            heading: '6.1–6.3 Adders: HA, FA, Ripple-Carry & Look-Ahead Carry / 加法器全家族',
+            concept: '组合逻辑没有记忆，输出只由当前输入决定。用全加器串联做多位加法，用超前进位（CLA）消除进位等待。',
+            steps: [
+              'Half-Adder (HA)：加 2 位 A, B → Σ = A ⊕ B，Cout = A · B。',
+              'Full-Adder (FA)：加 3 位 A, B, Cin → 组装公式：1 FA = 2 HA + 1 OR gate。',
+              'Parallel Ripple-Carry Adder：多片 FA 串联（Cout → 下级 Cin），最低位 Cin 接 GND (0)。',
+              'Look-Ahead Carry (CLA)：Cg = A·B（产生），Cp = A + B（或 A⊕B，传递），Cout = Cg + Cp·Cin，层层代入可并行算出所有进位！'
+            ],
+            example: '【Exam A III.3】画 Full Adder：HA1 算 A+B，HA2 把 HA1 的和与 Cin 相加得最终 Σ，两进位进 1 个 OR 门得 Cout。'
+          },
+          {
+            heading: '6.4–6.7 Comparators, Decoders (74HC47), Encoders (74HC147) & Code Converters',
+            concept: '比较器比大小、译码器“少变多”、编码器“多变少”（带优先级防多键冲突）。',
+            steps: [
+              'Magnitude Comparator：从最高位 MSB 往 LSB 逐位比。⚠️ 必看引脚编号（试卷常把 0 画在顶、3 在底！）。',
+              '74HC47 BCD-to-7-Segment：外圈顺时针 a(顶)→b(右上)→c(右下)→d(底)→e(左下)→f(左上)，正中一横是 g（8 变 0 = 缺 g 段）。',
+              '74HC147 Priority Encoder（10-4 BCD 优先编码器）：输入和输出都是低电平有效（Active-LOW），同时按多个键时编号大的优先！'
+            ],
+            example: '【Exam A Q9】74HC47 输入 1000(8) 却显示 0 → 缺中间横杠 ⇒ g 段故障！\n【Exam A Q8】读取比较器务必按脚号 A3A2A1A0 = 0110(6) vs B3B2B1B0 = 0011(3) ⇒ A > B (100)。'
+          },
+          {
+            heading: '6.8–6.10 MUX (74HC151), DEMUX, PAL/PLD (ATF16V8B) & Parity Checker',
+            concept: 'MUX（数据选择器）是“多选一”，DEMUX（数据分配器）是“一分多”；PAL/PLD 是可编程与或阵列。',
+            steps: [
+              '74HC151 (8-to-1 MUX) 实现 Y(A,B,C)：① A,B,C 接 S2,S1,S0，EN\' 接 LOW；② 展开 3 变量最小项；③ 存在的最小项对应 Di 接 HIGH (+5V)，其余接 LOW (GND)！',
+              'DEMUX (Demultiplexer / 分配器)：把 1 路数据按选择线 S 的地址，送到 2ⁿ 路输出中的指定某 1 路（和 MUX 方向正好相反！）。',
+              'PAL / PLD (如学习通芯片 ATF16V8B)：可编程 AND 阵列 + 固定 OR 门，按 SOP 乘积项在交叉点打 X。',
+              'Parity Generator/Checker：由 XOR 门树构成——奇数个 1 输出 1，偶数个 1 输出 0。'
+            ],
+            example: '【Exam B III.2】74HC151 实现 Y = A\'C + BC\'：\n展开最小项 Σm(1, 2, 3, 6) ⇒ D1, D2, D3, D6 接 HIGH (+5V)，D0, D4, D5, D7 及 EN\' 接 LOW (GND)！'
+          }
+        ]
+      },
+      {
+        id: 'ch7',
+        shortTitle: 'Ch.7 触发器/555',
+        shortEn: 'Ch.7 FFs & Timers',
+        title: 'Chapter 7: Latches, Flip-Flops, and Timers / 锁存器、触发器与定时器 (7.1–7.6)',
+        sections: [
+          {
+            heading: '7.1–7.4 Latches, Edge-Triggered FFs (74HC74 / 74HC112) & Timing / 锁存、触发与时序',
+            concept: '两门交叉反馈锁住 1 bit 记忆。Latch 电平敏感（开窗透明），Flip-Flop 边沿触发（快门抓拍）。',
+            steps: [
+              '74HC74（上升沿 ↑ D FF）：Qₙ₊₁ = D；74HC112（学习通必考芯片：双下降沿 ↓ J-K FF）：00 保持、01 清 0、10 置 1、11 翻转。',
+              '异步优先端 PRE\' / CLR\'：低有效、最高优先级、无视 CLK（PRE\'=0 立刻 Q=1；CLR\'=0 立刻 Q=0）。',
+              '时序参数：Set-up time (ts) 时钟沿前提前稳住；Hold time (th) 沿后继续稳住；Propagation delay (tPLH / tPHL)。',
+              '分频应用（Frequency Division）：每个翻转 FF (J=K=HIGH) 实现 ÷2 分频，n 个串联实现 ÷2ⁿ 分频！'
+            ],
+            example: '【Exam B III.4】用下降沿 J-K FF (74HC112) 搭 Divide-by-8：\n2³ = 8 → 3 个 FF 全部 J=K=HIGH，前一级 Q 接下一级 ↓ CLK！'
+          },
+          {
+            heading: '7.5–7.6 One-Shots (74LS122 / 555) & 555 Astable Oscillator / 单稳态与 555 多谐',
+            concept: '单稳态（One-Shot）触发一次给一个固定宽度的脉冲；555 多谐（Astable）自己连续产生方波时钟！',
+            steps: [
+              '74LS122（学习通必考芯片：可重复触发单稳态 Retriggerable One-Shot）：脉宽 tW ≈ 0.7 Rext Cext（触发脉冲还在有效期内再来一次触发，会重新计时拉长脉冲！）。',
+              '555 Monostable（单稳态）：脉宽 tW = 1.1 R1 C1。',
+              '555 Astable（多谐振荡器，必考 5 分！）：充电经 R1+R2，放电只经 R2 → 标准占空比永远 > 50%！\n  f = 1.44 / ((R1 + 2R2)C1)，D = (R1 + R2) / (R1 + 2R2) × 100%。'
+            ],
+            example: '【Exam A III.1】设计 f = 5 kHz, D = 60% 的 555：\nStep 1：(R1+R2)/(R1+2R2)=0.6 ⇒ R1 = 0.5R2；\nStep 2：取 R2 = 10 kΩ ⇒ R1 = 5 kΩ；\nStep 3：C1 = 1.44 / (5000 × 25000) = 0.0115 μF！'
+          }
+        ]
+      },
+      {
+        id: 'ch8',
+        shortTitle: 'Ch.8 移位寄存器',
+        shortEn: 'Ch.8 Shift Registers',
+        title: 'Chapter 8: Shift Registers / 移位寄存器 (8.1–8.4)',
+        sections: [
+          {
+            heading: '8.1–8.3 Data I/Os & Core Chips (74HC164 / 165 / 194 / 195) / 移位模式与 4 颗芯片',
+            concept: '把 n 个 D 触发器串成传送带（前级 Q 接下级 D，共用 CLK）。学习通芯片清单里重点考 4 颗芯片！',
+            steps: [
+              '4 种模式：SISO（时间延迟 td = n·T）、SIPO（串转并）、PISO（并转串）、PIPO（并行暂存）。',
+              '74HC164（8-bit SIPO）：异步低有效 CLR\'，↑ 右移，串行入口是 A·B（两脚相与）！',
+              '74HC165（8-bit PISO，Exam A IV.2）：SH/LD\'=0 异步加载 D0–D7；SH/LD\'=1 且 CLK INH=0 时 ↑ 右移；CLK INH=1 时钟冻结！',
+              '74HC194（4-bit 双向通用移位寄存器）：异步 CLR\'=0；↑ 时看 S1S0：00 保持、01 右移、10 左移、11 并行加载！',
+              '74HC195（4-bit 通用移位寄存器）：SH/LD\'=0 同步并行加载，SH/LD\'=1 时右移（J, K\' 喂给 Q0）。'
+            ],
+            example: '【74HC194 模式口诀】S1S0：00 停、01 右、10 左、11 装（加载）！\n【74HC165 波形秘诀】每个时钟沿先在草稿纸写一行 8 位 Q7..Q0，再把最左的 Q7 抄成波形！'
+          },
+          {
+            heading: '8.4 Shift Register Counters (Ring & Johnson) / 环形与约翰逊计数器',
+            concept: '把移位寄存器的尾巴绕回头部，就能变成免逻辑门的移位计数器！',
+            steps: [
+              'Ring Counter（环形计数器）：最后一级 Q 直接接回 D0 → n 级有 n 个状态（Mod-n）。',
+              'Johnson Counter（约翰逊 / 扭环形计数器）：最后一级 Q\' 反着接回 D0 → n 级有 2n 个状态（Mod-2n，状态翻倍！）。'
+            ],
+            example: '【4 级对比】Ring：1000→0100→0010→0001（4 态 = n）。\nJohnson：0000→1000→1100→1110→1111→0111→0011→0001（8 态 = 2n）。'
+          }
+        ]
+      },
+      {
+        id: 'ch9',
+        shortTitle: 'Ch.9 计数器/FSM',
+        shortEn: 'Ch.9 Counters & FSM',
+        title: 'Chapter 9: Counters / 计数器 (9.1–9.8)',
+        sections: [
+          {
+            heading: '9.1 Finite State Machines (Moore vs. Mealy) / 有限状态机',
+            concept: '有限状态机（FSM）只有有限个状态，时钟沿根据现态和输入决定下一态。',
+            steps: [
+              'Moore Machine（摩尔型）：输出只取决于现态（Present State），状态图里写在圆圈内，抗毛刺强。',
+              'Mealy Machine（米利型）：输出取决于现态 + 当前输入（Present State + Input），写在转移箭头上，响应快、状态更少。'
+            ],
+            example: '【认图口诀】输出在圆圈里（S0/0）= Moore；输出在箭头上（1/0）= Mealy！'
+          },
+          {
+            heading: '9.2 & 9.6–9.7 Async Counters (74HC93), Mod-N & Cascaded Preset / 异步计数与级联',
+            concept: '异步（行波）计数器逐级传递时钟，延迟累加 tp(tot) = n·tp ⇒ f_max = 1/(n·tp)；译码瞬间会产生毛刺（Decoding Glitch），靠选通（Strobing）消除。',
+            steps: [
+              '74HC93（学习通芯片：4-bit 异步二进制计数器）：内部拆成 ÷2 和 ÷8 两段，把 Q0 接到 CLK1 就拼成 4 位 MOD-16；R0(1)·R0(2) 为 1 时异步清零！',
+              '异步清零做 Mod-N（Exam A III.2）：把 N 写成二进制，把所有为 1 的 Q 脚接进 NAND 门连到异步 CLR\'！',
+              '级联总模数 = N1 × N2 × ...（Exam B Q10：8×12×12 = 1152）。',
+              '级联预置分频（k 片 MOD-16 做 M 分频）：预置数 = 16ᵏ - M（转成 Hex，看清图纸 LSD/MSD！）。'
+            ],
+            example: '【Exam A III.2】Mod-13：13 = 1101₂ → Q3, Q2, Q0 进 NAND 门连异步 CLR\'！\n【Exam A Q10】3 片 MOD-16 做 3600 分频：4096 - 3600 = 496₁₀ = 1F0₁₆！'
+          },
+          {
+            heading: '9.3–9.5 Sync Chips (74HC163 / 74HC190) & 14-Pt 6-Step Design / 同步芯片与 14 分大题',
+            concept: '同步计数器所有触发器共用同一个主 CLK，所有位同时翻转、无累加延迟！',
+            steps: [
+              '74HC163（学习通芯片：4-bit 同步二进制计数器，MOD-16）：同步清零 CLR\'、同步预置 LOAD\'（必须等 ↑ 才生效！）。',
+              '74HC190（学习通芯片：4-bit 同步十进制 BCD 可逆计数器，0~9 Up/Down）：D/U\' 控制加减，异步 LOAD\'。',
+              '14 分压轴 6 步法：① State Diagram → ② Next-State Table → ③ Transition Table (JK: 0→0填0X, 0→1填1X, 1→0填X1, 1→1填X0；D 直接 D=Q*) → ④ K-Maps (未用填 X) → ⑤ Logic Expressions → ⑥ Implementation (全接同一 CLK！)。'
+            ],
+            example: '【JK 激励表口诀】0 出发看 J（0→0: 0X，0→1: 1X）；1 出发看 K 取反（1→0: X1，1→1: X0）！'
+          }
+        ]
+      },
+      {
+        id: 'ch12',
+        shortTitle: 'Ch.12 ADC 转换',
+        shortEn: 'Ch.12 A/D Conversion',
+        title: 'Chapter 12: Analog-to-Digital Conversion / 模数转换 (ADC)',
+        sections: [
+          {
+            heading: '12.1 Nyquist Sampling & Sample-and-Hold / 防混叠与采样保持',
+            concept: '模拟波转数字需经过 Filter → Sample → Hold（变成阶梯波）→ Quantize & Encode。',
+            steps: [
+              'Nyquist Sampling Theorem（防混叠 Aliasing）：采样频率必须严格大于模拟信号最高频率的 2 倍，即 f_sample > 2 · f_a(max)。',
+              'Sample-and-Hold：把瞬时采样冻结成阶梯波（stairstep waveform），方便后端稳定量化。'
+            ],
+            example: '【计算例】最高频率 15 kHz 的模拟信号 ⇒ 防混叠采样频率必须严格 > 30 kHz！'
+          },
+          {
+            heading: '12.2 Three Classic ADCs (Flash / SAR / Dual-Slope) / 三种经典 ADC 对比',
+            concept: 'Resolution（分辨率）取决于位数 n，位数越多越精确。考试必考三种 ADC 的性能对比。',
+            steps: [
+              'Flash (Simultaneous / 并行型)：需要 2ⁿ - 1 个比较器（3 位要 7 个，4 位要 15 个）→ 速度最快，硬件随位数翻倍。',
+              'SAR (Successive-Approximation / 逐次逼近型)：从 MSB 到 LSB 二分查找，恰好 n 个时钟周期 → 速度与成本最均衡。',
+              'Dual-Slope (双积分型)：先用 Vin 积分充电，再用 -VREF 恒流放电计数 → 最慢，但抗噪与精度最高（数字万用表核心）。'
+            ],
+            example: '【秒杀对比】最快 → Flash（2ⁿ-1 比较器）；均衡 → SAR（n 拍）；最抗噪最准 → Dual-Slope！'
+          }
+        ]
+      }
+    ];
+
+    // 32 Atomic Micro-Unit Questions across all 9 Xuexitong Chapters + 11 Core ICs (Balanced A/B/C/D)
+    const ATOMIC_QUESTIONS = [
+      // Ch.1 (2)
+      {
+        id: 'a25', modId: 'ch1', secIdx: 0, module: 'Ch.1 绪论/波形', moduleEn: 'Ch.1 Intro & Waveforms',
+        en: 'A periodic digital waveform has a period T = 10 ms and a pulse width tW = 2 ms. What are its frequency f and duty cycle D?',
+        zh: '一个周期性数字波形周期 T = 10 ms，脉宽 tW = 2 ms，它的频率 f 和占空比 D 是多少？',
+        options: [
+          { en: 'f = 50 Hz,  D = 50%', zh: 'f = 50 Hz，D = 50%' },
+          { en: 'f = 100 Hz,  D = 20%', zh: 'f = 100 Hz，D = 20%' },
+          { en: 'f = 200 Hz,  D = 20%', zh: 'f = 200 Hz，D = 20%' },
+          { en: 'f = 100 Hz,  D = 80%', zh: 'f = 100 Hz，D = 80%' }
+        ],
+        answer: 1,
+        explain: 'f = 1 / T = 1 / 0.01 s = 100 Hz；占空比 D = (tW / T) × 100% = (2 / 10) × 100% = 20%！',
+        trick: 'Ch.1.2 必背公式：f = 1/T；Duty Cycle D = (tW / T) × 100%！'
+      },
+      {
+        id: 'a26', modId: 'ch1', secIdx: 0, module: 'Ch.1 绪论/波形', moduleEn: 'Ch.1 Intro & Waveforms',
+        en: 'In a non-ideal digital pulse, how is Rise Time (tr) defined?',
+        zh: '在非理想数字脉冲波形中，上升时间（Rise Time, tr）是如何定义的？',
+        options: [
+          { en: 'Time from 0% to 100% of pulse amplitude', zh: '从 0% 上升到 100% 幅度的时间' },
+          { en: 'Time between two rising edges', zh: '两个上升沿之间的时间' },
+          { en: 'Time required for the pulse to go from 10% to 90% of its amplitude', zh: '从幅度的 10% 上升到 90% 所需的时间' },
+          { en: 'Time from 50% rising to 50% falling', zh: '从 50% 上升到 50% 下降的时间' }
+        ],
+        answer: 2,
+        explain: 'Rise Time (tr) 是 10% → 90% 的时间；Fall Time (tf) 是 90% → 10% 的时间；Pulse Width (tW) 是在 50% 处测量的宽度！',
+        trick: 'tr = 10%→90%；tf = 90%→10%；tW 在 50% 处测！'
+      },
+
+      // Ch.2 (5)
+      {
+        id: 'a1', modId: 'ch2', secIdx: 1, module: 'Ch.2 数制与码制', moduleEn: 'Ch.2 Numbers & Codes',
+        en: 'What is the 2\'s complement of the 4-bit binary number 1111?',
+        zh: '4 位二进制数 1111 的 2\'s 补码是多少？（高频判断题！）',
+        options: [
+          { en: '0000', zh: '0000' },
+          { en: '0001', zh: '0001' },
+          { en: '1110', zh: '1110' },
+          { en: '1000', zh: '1000' }
+        ],
+        answer: 1,
+        explain: '按位取反得 0000，再加 1 得 0001！（快招：从右找第一个 1 保留，左边全翻 → 0001）。',
+        trick: '1111 的 2\'s 补码是 0001，绝不是 0000！'
+      },
+      {
+        id: 'a2', modId: 'ch2', secIdx: 1, module: 'Ch.2 数制与码制', moduleEn: 'Ch.2 Numbers & Codes',
+        en: 'What is the decimal value of the 8-bit 2\'s complement number 10010011?',
+        zh: '8 位补码 10010011 对应的十进制数是多少？（试卷 A 原题）',
+        options: [
+          { en: '+147', zh: '+147' },
+          { en: '-19', zh: '-19' },
+          { en: '-109', zh: '-109' },
+          { en: '-108', zh: '-108' }
+        ],
+        answer: 2,
+        explain: '最高位 MSB 权值为 -128，其余位正常加权：-128 + 16 + 2 + 1 = -109！',
+        trick: '8 位补码 3 秒速算：MSB 算 -128，其余正常加！'
+      },
+      {
+        id: 'a3', modId: 'ch2', secIdx: 1, module: 'Ch.2 数制与码制', moduleEn: 'Ch.2 Numbers & Codes',
+        en: 'When can Overflow occur in signed 2\'s complement addition?',
+        zh: '有符号补码加法中，什么情况下可能发生溢出（Overflow）？',
+        options: [
+          { en: 'Only when adding a positive and a negative number', zh: '仅一正一负相加时' },
+          { en: 'Whenever there is a carry out of the MSB', zh: '只要最高位有进位就溢出' },
+          { en: 'Overflow never occurs in 2\'s complement', zh: '补码不会溢出' },
+          { en: 'Only when adding two numbers of the SAME sign', zh: '仅当两个同号数相加时' }
+        ],
+        answer: 3,
+        explain: '正+正变负，或负+负变正才叫溢出；一正一负相加永不溢出。',
+        trick: 'True/False：Overflow occurs ONLY when adding two numbers of the SAME sign!'
+      },
+      {
+        id: 'a4', modId: 'ch2', secIdx: 2, module: 'Ch.2 数制与码制', moduleEn: 'Ch.2 Numbers & Codes',
+        en: 'In 8421 BCD addition, when must you add 0110 (+6) to a 4-bit sum?',
+        zh: '在 8421 BCD 加法中，什么时候必须加 0110（+6）修正？',
+        options: [
+          { en: 'When the 4-bit sum is > 9 (1010–1111) OR produces a carry out', zh: '和大于 9 或产生进位时' },
+          { en: 'When the 4-bit sum is ≥ 8', zh: '和大于等于 8 时' },
+          { en: 'Only when the result is even', zh: '仅当结果为偶数时' },
+          { en: 'Never, BCD adds just like pure binary', zh: '不需要修正' }
+        ],
+        answer: 0,
+        explain: '1010–1111 是 6 个无效禁区，和 > 9 或进位时加 0110 (+6) 跳过禁区！',
+        trick: 'BCD 加法逢 >9 或进位就 +6（0110）！'
+      },
+      {
+        id: 'a5', modId: 'ch2', secIdx: 2, module: 'Ch.2 数制与码制', moduleEn: 'Ch.2 Numbers & Codes',
+        en: 'Convert the binary number 101101 to Gray code (Xuexitong Assignment 1 review).',
+        zh: '把二进制数 101101 转成格雷码 Gray Code（学习通作业 1 错题复盘！）。',
+        options: [
+          { en: '110110', zh: '110110' },
+          { en: '111011', zh: '111011' },
+          { en: '101101', zh: '101101' },
+          { en: '010010', zh: '010010' }
+        ],
+        answer: 1,
+        explain: 'Binary → Gray 口诀：MSB 照抄 (1)，后面相邻两位原 Binary 异或：1⊕0=1, 0⊕1=1, 1⊕1=0, 1⊕0=1, 0⊕1=1 ⇒ 111011！（110110 是 Gray → Binary 的方向，别反了！）',
+        trick: 'Binary → Gray 看原二进制相邻异或；Gray → Binary 拿新算出的前一位链式异或！'
+      },
+
+      // Ch.3 (2)
+      {
+        id: 'a27', modId: 'ch3', secIdx: 0, module: 'Ch.3 逻辑门', moduleEn: 'Ch.3 Logic Gates',
+        en: 'Which two logic gates are called "Universal Gates" because either alone can build any logic function?',
+        zh: '哪两个逻辑门被称为“万能门”（单用其中一种就能搭出任何逻辑函数）？',
+        options: [
+          { en: 'AND and OR', zh: '与门和或门' },
+          { en: 'XOR and XNOR', zh: '异或门和同或门' },
+          { en: 'NAND and NOR', zh: '与非门和或非门' },
+          { en: 'AND and NOT only', zh: '只有与门和非门' }
+        ],
+        answer: 2,
+        explain: 'NAND（与非门）和 NOR（或非门）各自都是完备集，芯片里最常用、最省成本。',
+        trick: '万能门 = NAND & NOR！把 NAND 两脚短接直接变 NOT 门。'
+      },
+      {
+        id: 'a28', modId: 'ch3', secIdx: 0, module: 'Ch.3 逻辑门', moduleEn: 'Ch.3 Logic Gates',
+        en: 'For a 2-input XOR gate vs. a 2-input XNOR gate, when does each output HIGH (1)?',
+        zh: '2 输入 XOR（异或门）和 XNOR（同或门）分别在什么时候输出 1？',
+        options: [
+          { en: 'XOR: both inputs 1;  XNOR: both inputs 0', zh: 'XOR 全 1 为 1；XNOR 全 0 为 1' },
+          { en: 'XOR: inputs are EQUAL;  XNOR: inputs are DIFFERENT', zh: 'XOR 相同为 1；XNOR 不同为 1' },
+          { en: 'Both output 1 whenever at least one input is 1', zh: '两者都是有 1 就 1' },
+          { en: 'XOR: inputs are DIFFERENT;  XNOR: inputs are EQUAL', zh: 'XOR 不同为 1；XNOR 相同为 1' }
+        ],
+        answer: 3,
+        explain: 'XOR（异或，⊕）= 不同为 1（加法器本位和）；XNOR（同或，⊙）= 相同为 1（比较器判等 A=B）。',
+        trick: '异或不同为 1，同或相同为 1！'
+      },
+
+      // Ch.4 (4)
+      {
+        id: 'a6', modId: 'ch4', secIdx: 0, module: 'Ch.4 布尔与卡诺图', moduleEn: 'Ch.4 Boolean & K-Map',
+        en: 'Which Boolean rule simplifies A + A\'B directly to A + B?',
+        zh: '把 A + A\'B 直接化简为 A + B 是哪条核心规则？',
+        options: [
+          { en: 'Elimination / Absorption rule (A + A\'B = A + B)', zh: '消元/吸收律' },
+          { en: 'DeMorgan\'s Theorem', zh: '德·摩根定律' },
+          { en: 'Commutative Law', zh: '交换律' },
+          { en: 'Associative Law', zh: '结合律' }
+        ],
+        answer: 0,
+        explain: '代入 A=0 和 A=1 均可证 A\' 多余，直接划掉得 A + B！',
+        trick: '4 条 MVP：A+AB=A、A+A\'B=A+B、(A+B)(A+C)=A+BC、断杠变号。'
+      },
+      {
+        id: 'a7', modId: 'ch4', secIdx: 1, module: 'Ch.4 布尔与卡诺图', moduleEn: 'Ch.4 Boolean & K-Map',
+        en: 'Why are K-Map rows/columns ordered 00, 01, 11, 10, and can the 4 corners be grouped together?',
+        zh: '卡诺图为何按 00, 01, 11, 10 排？四个角能否合圈？',
+        options: [
+          { en: 'For decimal sorting; NO, corners cannot be grouped', zh: '为了十进制排序；不能合圈' },
+          { en: 'Adjacent cells differ by only 1 bit (Gray code); YES, the 4 corners wrap around as a 4-cell group', zh: '相邻格只差 1 位（格雷码）；可以，四个角可穿墙合圈' },
+          { en: 'To avoid don\'t-cares; YES, only for POS', zh: '为了避开约束项；仅 POS 可以' },
+          { en: 'Arbitrary convention; NO, only top-bottom wraps', zh: '习惯写法；只有上下能穿墙' }
+        ],
+        answer: 1,
+        explain: '格雷码保证任意相邻两格（含上下、左右及四个角）都只差 1 位。',
+        trick: '前两正常后两对调（0,1,3,2）；上下左右四角都能穿墙！'
+      },
+      {
+        id: 'a8', modId: 'ch4', secIdx: 1, module: 'Ch.4 布尔与卡诺图', moduleEn: 'Ch.4 Boolean & K-Map',
+        en: 'In Standard POS (Product-of-Sums), how is a 0-row ABC = 010 written as a sum term?',
+        zh: '标准 POS 中，输出为 0 的行 ABC = 010 应该写成什么和项？',
+        options: [
+          { en: '(A\' + B + C\') — 1 is uncomplemented, 0 is complemented', zh: '(A\' + B + C\') — 和 SOP 一样' },
+          { en: 'A\' · B · C\'', zh: '乘积项 A\'·B·C\'' },
+          { en: '(A + B\' + C) — 0 is uncomplemented, 1 is complemented', zh: '(A + B\' + C) — 0 写原变量，1 写反变量' },
+          { en: 'A · B\' · C', zh: '乘积项 A·B\'·C' }
+        ],
+        answer: 2,
+        explain: 'POS 极性与 SOP 正好相反：0 写原变量(A, C)，1 写反变量(B\')！',
+        trick: 'In POS, 0 = uncomplemented, 1 = complemented (opposite of SOP)!'
+      },
+      {
+        id: 'a9', modId: 'ch4', secIdx: 1, module: 'Ch.4 布尔与卡诺图', moduleEn: 'Ch.4 Boolean & K-Map',
+        en: 'How should Don\'t-Care cells (X) be used in K-Map simplification?',
+        zh: '卡诺图化简时，约束项（Don\'t-Care, X）怎么用？',
+        options: [
+          { en: 'You must create groups to cover every X', zh: '必须把所有 X 都圈起来' },
+          { en: 'Always treat every X as 0', zh: '永远全当 0' },
+          { en: 'Always treat every X as 1', zh: '永远全当 1' },
+          { en: 'Include X only if it enlarges a group of 1s (or 0s); never add an extra group just for X', zh: '能把圈拉大就圈进去，绝不为 X 多画圈' }
+        ],
+        answer: 3,
+        explain: '约束项是现实中不会出现的输入，当百搭牌能拉大圈就用，帮不上忙就扔掉。',
+        trick: 'Don\'t-Care = 百搭牌，能拉大圈就用，帮不上忙就扔掉。'
+      },
+
+      // Ch.5-6 (5)
+      {
+        id: 'a10', modId: 'ch6', secIdx: 0, module: 'Ch.5-6 组合逻辑', moduleEn: 'Ch.5-6 Combinational Logic',
+        en: 'How do you build a 1-bit Full-Adder (FA) from Half-Adders (HA)?',
+        zh: '如何用半加器（HA）搭出一个 1 位全加器（FA）？（试卷 A III.3 原题）',
+        options: [
+          { en: '2 Half-Adders + 1 OR gate', zh: '2 个半加器 + 1 个或门' },
+          { en: '2 Half-Adders + 1 AND gate', zh: '2 个半加器 + 1 个与门' },
+          { en: '1 Half-Adder + 1 XOR gate', zh: '1 个半加器 + 1 个异或门' },
+          { en: '2 Half-Adders + 1 NAND gate', zh: '2 个半加器 + 1 个与非门' }
+        ],
+        answer: 0,
+        explain: 'HA1 算 A+B，HA2 再加 Cin，最后 1 个 OR 门合并两个进位！',
+        trick: '1 FA = 2 HA + 1 OR gate；串联加法器最低位 Cin 接 GND (0)。'
+      },
+      {
+        id: 'a11', modId: 'ch6', secIdx: 0, module: 'Ch.5-6 组合逻辑', moduleEn: 'Ch.5-6 Combinational Logic',
+        en: 'In Floyd\'s Look-Ahead Carry Adder, what are Carry Generation (Cg) and Carry Propagation (Cp)?',
+        zh: '在 Floyd 教材超前进位加法器中，Cg 和 Cp 分别是什么？',
+        options: [
+          { en: 'Cg = A + B,  Cp = A · B', zh: 'Cg = A + B，Cp = A · B' },
+          { en: 'Cg = A · B,  Cp = A + B  (Cout = Cg + Cp · Cin)', zh: 'Cg = A · B，Cp = A + B（Cout = Cg + Cp·Cin）' },
+          { en: 'Cg = A ⊕ B,  Cp = A ⊙ B', zh: 'Cg = A ⊕ B，Cp = A ⊙ B' },
+          { en: 'Cg = A\' · B\',  Cp = A + B', zh: 'Cg = A\'·B\'，Cp = A + B' }
+        ],
+        answer: 1,
+        explain: 'Cg = AB（自己生进位），Cp = A+B（或 A⊕B，传递低位进位），Cout = Cg + Cp·Cin。',
+        trick: 'Cg = AB（自己生），Cp = A+B（帮着传），Cout = Cg + Cp·Cin。'
+      },
+      {
+        id: 'a13', modId: 'ch6', secIdx: 1, module: 'Ch.5-6 组合逻辑', moduleEn: 'Ch.5-6 Combinational Logic',
+        en: 'For a 74HC47 BCD-to-7-Segment Decoder, if input is 1000 (8) but the display shows "0", which segment is faulty?',
+        zh: '74HC47 输入 1000（8）但数码管显示“0”，哪一段坏了？（试卷 A Q9 原题）',
+        options: [
+          { en: 'Segment a (top horizontal bar)', zh: '顶部横杠 a 段' },
+          { en: 'Segment b (upper-right bar)', zh: '右上竖杠 b 段' },
+          { en: 'Segment g (middle horizontal bar)', zh: '正中横杠 g 段' },
+          { en: 'Segment d (bottom horizontal bar)', zh: '底部横杠 d 段' }
+        ],
+        answer: 2,
+        explain: '外圈顺时针 a→b→c→d→e→f，正中一横是 g！8 变 0 少了正中一横，是 g 段故障。',
+        trick: '外圈顺时针 a→b→c→d→e→f，正中一横是 g！'
+      },
+      {
+        id: 'a12', modId: 'ch6', secIdx: 2, module: 'Ch.5-6 组合逻辑', moduleEn: 'Ch.5-6 Combinational Logic',
+        en: 'When using an 8-to-1 MUX (74HC151) as a logic function generator for Y(A,B,C), how do you wire D0–D7?',
+        zh: '用 74HC151（8 选 1 MUX）实现 Y(A,B,C) 时，D0–D7 怎么接？（试卷 B III.2 原题）',
+        options: [
+          { en: 'Tie all Di to HIGH and connect A,B,C to outputs', zh: '所有 Di 全接 HIGH' },
+          { en: 'Connect A,B,C to D0,D1,D2 and leave S2,S1,S0 open', zh: 'A,B,C 接 D0,D1,D2' },
+          { en: 'Tie present minterms\' Di to LOW and others to HIGH', zh: '存在的最小项接 LOW，其余接 HIGH' },
+          { en: 'Connect A,B,C to S2,S1,S0; tie present minterms\' Di to HIGH (+5V) and others (plus EN\') to LOW', zh: 'A,B,C 接 S2,S1,S0；存在的最小项 Di 接 HIGH，其余与 EN\' 接 LOW' }
+        ],
+        answer: 3,
+        explain: '把 A,B,C 接 S2,S1,S0 且 EN\' 接 LOW；展开标准最小项，出现的接 HIGH，没出现的接 LOW！',
+        trick: 'A,B,C 接 S2,S1,S0；有的最小项接 HIGH，没有的接 LOW，别忘 EN\'=0！'
+      },
+      {
+        id: 'a29', modId: 'ch6', secIdx: 2, module: 'Ch.5-6 组合逻辑', moduleEn: 'Ch.5-6 Combinational Logic',
+        en: 'How does a Demultiplexer (DEMUX, Ch.6.9) differ from a Multiplexer (MUX)?',
+        zh: 'Ch.6.9 数据分配器（DEMUX）和 数据选择器（MUX）的区别是什么？',
+        options: [
+          { en: 'DEMUX routes 1 data input to 1 of 2^n outputs (1-to-many); MUX selects 1 of 2^n inputs to 1 output (many-to-1)', zh: 'DEMUX 是“一分多”（1 进 2^n 出）；MUX 是“多选一”（2^n 进 1 出）' },
+          { en: 'DEMUX is sequential; MUX is combinational', zh: 'DEMUX 是时序电路，MUX 是组合电路' },
+          { en: 'DEMUX adds binary numbers; MUX subtracts them', zh: 'DEMUX 做加法，MUX 做减法' },
+          { en: 'They have identical input/output directions', zh: '两者输入输出方向相同' }
+        ],
+        answer: 0,
+        explain: 'MUX 是多选一（Many-to-1），DEMUX 是它的逆操作——一分多（1-to-Many），根据选择线地址把 1 路信号分配到指定那 1 路输出！',
+        trick: 'MUX = 多选一（Data Selector）；DEMUX = 一分多（Data Distributor）！'
+      },
+
+      // Ch.7 (5)
+      {
+        id: 'a14', modId: 'ch7', secIdx: 0, module: 'Ch.7 触发器/555', moduleEn: 'Ch.7 FFs & Timers',
+        en: 'What is the fundamental difference between a Latch and a Flip-Flop?',
+        zh: '锁存器（Latch）和触发器（Flip-Flop）的最根本区别是什么？',
+        options: [
+          { en: 'A Latch has 2 outputs; a Flip-Flop has 1 output', zh: '锁存器 2 个输出，触发器 1 个输出' },
+          { en: 'A Latch is level-sensitive; a Flip-Flop is edge-triggered (samples only at ↑ or ↓)', zh: '锁存器电平敏感，触发器边沿触发（仅在 ↑ 或 ↓ 采样）' },
+          { en: 'A Latch uses a clock; a Flip-Flop never uses a clock', zh: '锁存器有时钟，触发器没时钟' },
+          { en: 'A Latch can toggle; a Flip-Flop cannot', zh: '锁存器能翻转，触发器不能' }
+        ],
+        answer: 1,
+        explain: '锁存器像开着的窗户（电平敏感），触发器像相机快门（边沿触发，只认 ↑ 或 ↓ 一瞬间）。',
+        trick: 'Latch = level-sensitive; Flip-Flop = edge-triggered!'
+      },
+      {
+        id: 'a15', modId: 'ch7', secIdx: 0, module: 'Ch.7 触发器/555', moduleEn: 'Ch.7 FFs & Timers',
+        en: 'On a 74HC112 negative-edge J-K Flip-Flop, how do asynchronous active-LOW PRE\' and CLR\' behave?',
+        zh: '学习通芯片 74HC112（下降沿 JK 触发器）上的异步低有效 PRE\' 和 CLR\' 如何工作？',
+        options: [
+          { en: 'They only take effect on the next falling clock edge', zh: '必须等下一个下降沿才生效' },
+          { en: 'They require J = K = 1 to work', zh: '需要 J=K=1 才工作' },
+          { en: 'They override CLK immediately: PRE\' = 0 sets Q = 1, CLR\' = 0 resets Q = 0 regardless of CLK', zh: '最高优先级无视 CLK：PRE\'=0 立刻置 1，CLR\'=0 立刻清 0' },
+          { en: 'PRE\' = 1 sets Q = 1 immediately', zh: 'PRE\'=1 立刻把 Q 置 1' }
+        ],
+        answer: 2,
+        explain: '异步端拥有最高优先级，不等时钟！低有效：PRE\'=0 立刻 Q=1，CLR\'=0 立刻 Q=0。',
+        trick: 'PRE\'/CLR\' 异步最高权，拉低立刻生效，完全无视 CLK！'
+      },
+      {
+        id: 'a16', modId: 'ch7', secIdx: 0, module: 'Ch.7 触发器/555', moduleEn: 'Ch.7 FFs & Timers',
+        en: 'In Flip-Flop timing (Ch.7.3), what are Set-up time (ts) and Hold time (th)?',
+        zh: 'Ch.7.3 触发器特性中，建立时间（ts）和保持时间（th）分别指什么？',
+        options: [
+          { en: 'ts: delay from CLK to Q; th: maximum clock frequency', zh: 'ts 是传播延迟，th 是最高频率' },
+          { en: 'ts: HIGH pulse width; th: LOW pulse width', zh: 'ts 是高电平宽度，th 是低电平宽度' },
+          { en: 'ts: after clock edge; th: before clock edge', zh: 'ts 在沿后，th 在沿前' },
+          { en: 'ts: data must be stable BEFORE the clock edge; th: data must stay stable AFTER the clock edge', zh: 'ts：时钟沿前必须提前稳住；th：时钟沿后必须继续稳住' }
+        ],
+        answer: 3,
+        explain: '快门按下前提前站稳（Set-up time ts），按下后再稳住一小会儿（Hold time th）！',
+        trick: 'Set-up 在沿前（提前站好），Hold 在沿后（稳住别动）！'
+      },
+      {
+        id: 'a30', modId: 'ch7', secIdx: 1, module: 'Ch.7 触发器/555', moduleEn: 'Ch.7 FFs & Timers',
+        en: 'For the 74LS122 Retriggerable One-Shot (学习通必考芯片) vs. 555 One-Shot, what are their pulse-width formulas tW?',
+        zh: '学习通芯片 74LS122（可重复触发单稳态）和 555 单稳态的脉宽公式 tW 分别是？',
+        options: [
+          { en: '74LS122: tW ≈ 0.7 · Rext · Cext  |  555 One-Shot: tW = 1.1 · R1 · C1', zh: '74LS122 是 0.7 Rext·Cext；555 单稳是 1.1 R1·C1' },
+          { en: 'Both use tW = 1.44 · R · C', zh: '两者都是 1.44 RC' },
+          { en: '74LS122: tW = 1.1 · R · C  |  555 One-Shot: tW = 0.7 · R · C', zh: '74LS122 是 1.1 RC；555 是 0.7 RC' },
+          { en: '74LS122 cannot be retriggered while HIGH', zh: '74LS122 不能重复触发' }
+        ],
+        answer: 0,
+        explain: '74LS122 是可重复触发单稳态（输出未结束再来触发会重新计时），tW ≈ 0.7 Rext Cext；555 单稳态是 tW = 1.1 R1 C1！',
+        trick: '74121/74LS122 用 0.7 RC；555 单稳用 1.1 RC！'
+      },
+      {
+        id: 'a17', modId: 'ch7', secIdx: 1, module: 'Ch.7 触发器/555', moduleEn: 'Ch.7 FFs & Timers',
+        en: 'For a standard 555 Timer in Astable mode (no bypass diode), which statement is TRUE about its Duty Cycle D?',
+        zh: '标准 555 多谐振荡器（无旁路二极管）的占空比 D 哪项正确？',
+        options: [
+          { en: 'D is always < 50%', zh: '占空比永远小于 50%' },
+          { en: 'D = (R1 + R2) / (R1 + 2R2) is ALWAYS > 50% (charges via R1+R2, discharges via R2 only)', zh: 'D = (R1+R2)/(R1+2R2) 永远大于 50%（充电经 R1+R2，放电只经 R2）' },
+          { en: 'D is always fixed at exactly 50%', zh: '永远固定为 50%' },
+          { en: 'D = R1 / (R1 + R2)', zh: 'D = R1 / (R1 + R2)' }
+        ],
+        answer: 1,
+        explain: '充电经过 R1+R2，放电只经 R2，所以 tH 永远大于 tL，标准 555 占空比永远 > 50%！',
+        trick: 'f = 1.44/((R1+2R2)C1)，D = (R1+R2)/(R1+2R2) > 50%！'
+      },
+
+      // Ch.8 (3)
+      {
+        id: 'a18', modId: 'ch8', secIdx: 0, module: 'Ch.8 移位寄存器', moduleEn: 'Ch.8 Shift Registers',
+        en: 'For the 74HC164 (8-bit SIPO) and 74HC165 (8-bit PISO) shift registers, which statement is TRUE?',
+        zh: '关于考试常考芯片 74HC164 和 74HC165，哪项引脚特征正确？',
+        options: [
+          { en: '74HC164 is PISO; 74HC165 is SIPO', zh: '164 是并入串出，165 是串入并出' },
+          { en: '74HC165 loads parallel data only on the falling clock edge', zh: '165 只在下降沿并行加载' },
+          { en: '74HC164 serial entry is A · B; 74HC165 freezes the clock when CLK INH = 1', zh: '164 串行入口是 A·B；165 当 CLK INH=1 时钟冻结' },
+          { en: '74HC164 shifts left only', zh: '164 只能左移' }
+        ],
+        answer: 2,
+        explain: '74HC164（8 位 SIPO）串行入口是 A·B；74HC165（8 位 PISO）SH/LD\'=0 异步加载，CLK INH=1 时钟冻结！',
+        trick: '164 = SIPO (串入 A·B)；165 = PISO (SH/LD\'=0 加载，CLK INH=1 冻结)。'
+      },
+      {
+        id: 'a31', modId: 'ch8', secIdx: 0, module: 'Ch.8 移位寄存器', moduleEn: 'Ch.8 Shift Registers',
+        en: 'On a 74HC194 4-bit Bidirectional Universal Shift Register (学习通必考芯片), what do mode select inputs S1S0 = 00, 01, 10, 11 do on ↑ CLK?',
+        zh: '学习通芯片 74HC194（4 位双向通用移位寄存器）的模式控制端 S1S0 = 00, 01, 10, 11 分别做什么？',
+        options: [
+          { en: '00 Load, 01 Left, 10 Right, 11 Hold', zh: '00 加载，01 左移，10 右移，11 保持' },
+          { en: '00 Clear, 01 Hold, 10 Load, 11 Toggle', zh: '00 清零，01 保持，10 加载，11 翻转' },
+          { en: '00 Right, 01 Left, 10 Hold, 11 Clear', zh: '00 右移，01 左移，10 保持，11 清零' },
+          { en: '00 Hold (Inhibit), 01 Shift Right, 10 Shift Left, 11 Parallel Load', zh: '00 保持，01 右移，10 左移，11 并行加载' }
+        ],
+        answer: 3,
+        explain: '74HC194 是 4 位双向通用移位寄存器，CLR\'=0 异步清零；上升沿看 S1S0：00 保持、01 右移、10 左移、11 并行加载！',
+        trick: '74HC194 口诀：00 停、01 右、10 左、11 装（加载）！'
+      },
+      {
+        id: 'a19', modId: 'ch8', secIdx: 1, module: 'Ch.8 移位寄存器', moduleEn: 'Ch.8 Shift Registers',
+        en: 'How many states (modulus) do an n-stage Ring Counter and an n-stage Johnson Counter have?',
+        zh: 'n 级环形（Ring）和 n 级约翰逊（Johnson）计数器分别有多少个状态？',
+        options: [
+          { en: 'Ring = n states; Johnson = 2n states', zh: 'Ring = n 态，Johnson = 2n 态' },
+          { en: 'Ring = 2n states; Johnson = n states', zh: 'Ring = 2n 态，Johnson = n 态' },
+          { en: 'Both have 2^n states', zh: '都是 2^n 态' },
+          { en: 'Ring = n - 1 states; Johnson = 2n - 1 states', zh: 'Ring = n-1，Johnson = 2n-1' }
+        ],
+        answer: 0,
+        explain: 'Ring（Q 绕回 D0）有 n 个状态；Johnson（Q\' 扭环绕回 D0）有 2n 个状态！',
+        trick: 'n-stage Johnson = 2n states; n-stage Ring = n states!'
+      },
+
+      // Ch.9 (3)
+      {
+        id: 'a21', modId: 'ch9', secIdx: 0, module: 'Ch.9 计数器/FSM', moduleEn: 'Ch.9 Counters & FSM',
+        en: 'In a Finite State Machine (FSM, Ch.9.1), how do Moore and Mealy machines differ?',
+        zh: 'Ch.9.1 有限状态机（FSM）中，Moore 型和 Mealy 型的区别是什么？',
+        options: [
+          { en: 'Moore depends on inputs only; Mealy depends on clock only', zh: 'Moore 只看输入，Mealy 只看时钟' },
+          { en: 'Moore outputs depend ONLY on present state; Mealy outputs depend on present state AND inputs', zh: 'Moore 只看现态（圆圈内）；Mealy 看现态 + 输入（箭头上）' },
+          { en: 'Moore is always asynchronous; Mealy is synchronous', zh: 'Moore 是异步，Mealy 是同步' },
+          { en: 'They have identical output equations', zh: '两者完全一样' }
+        ],
+        answer: 1,
+        explain: 'Moore 输出只看现态（圆圈内，稳）；Mealy 输出看现态+输入（箭头上，快且状态少）。',
+        trick: 'Moore = present state only; Mealy = present state + inputs!'
+      },
+      {
+        id: 'a20', modId: 'ch9', secIdx: 1, module: 'Ch.9 计数器/FSM', moduleEn: 'Ch.9 Counters & FSM',
+        en: 'What is the maximum clock frequency f_max of an n-bit Asynchronous (Ripple) Counter (each FF delay = tp)?',
+        zh: '一个 n 位异步（行波）计数器（每级延迟 tp），其最高时钟频率 f_max 是多少？',
+        options: [
+          { en: 'f_max = 1 / tp — independent of n', zh: 'f_max = 1 / tp（与级数无关）' },
+          { en: 'f_max = n / tp', zh: 'f_max = n / tp' },
+          { en: 'f_max = 1 / (n · tp) — delays accumulate across all n stages', zh: 'f_max = 1 / (n · tp)（延迟逐级累加）' },
+          { en: 'f_max = 1 / (2^n · tp)', zh: 'f_max = 1 / (2^n · tp)' }
+        ],
+        answer: 2,
+        explain: '异步计数器多米诺骨牌逐级累加延迟 n·tp，所以 f_max = 1/(n·tp)！译码毛刺靠 Strobing（选通）消除。',
+        trick: '异步总延迟 n·tp；译码毛刺用 Strobing 消除。'
+      },
+      {
+        id: 'a32', modId: 'ch9', secIdx: 2, module: 'Ch.9 计数器/FSM', moduleEn: 'Ch.9 Counters & FSM',
+        en: 'Match the 3 Xuexitong counter ICs: 74HC93, 74HC163, and 74HC190.',
+        zh: '匹配学习通资料里的 3 颗计数器芯片：74HC93、74HC163、74HC190：',
+        options: [
+          { en: '74HC93: Sync BCD | 74HC163: Async Binary | 74HC190: Shift Register', zh: '93 同步十进制 | 163 异步二进制 | 190 移位寄存器' },
+          { en: 'All three are 8-bit shift registers', zh: '三颗都是 8 位移位寄存器' },
+          { en: '74HC93: Sync Up/Down | 74HC163: Async BCD | 74HC190: Async Binary', zh: '93 同步可逆 | 163 异步 BCD | 190 异步二进制' },
+          { en: '74HC93: 4-bit Async Binary | 74HC163: 4-bit Sync Binary (sync CLR/LOAD) | 74HC190: 4-bit Sync BCD Up/Down', zh: '93 异步 4 位二进制 | 163 同步 4 位二进制（同步清零/置数）| 190 同步 BCD 可逆计数' }
+        ],
+        answer: 3,
+        explain: '74HC93 是 4 位异步二进制（÷2 + ÷8）；74HC163 是 4 位同步二进制（同步 CLR\'/LOAD\'）；74HC190 是 4 位同步十进制 BCD 加减可逆计数器！',
+        trick: '93 异步二进制；163 同步二进制；190 同步 BCD 可逆！'
+      },
+
+      // Ch.12 (3)
+      {
+        id: 'a22', modId: 'ch12', secIdx: 0, module: 'Ch.12 ADC 转换', moduleEn: 'Ch.12 A/D Conversion',
+        en: 'According to the Nyquist Sampling Theorem, what condition prevents Aliasing?',
+        zh: '根据奈奎斯特采样定理，满足什么条件才能防止混叠（Aliasing）？',
+        options: [
+          { en: 'f_sample > 2 · f_a(max) (strictly greater than twice the highest frequency)', zh: 'f_sample > 2 · f_a(max)（严格大于最高频率 2 倍）' },
+          { en: 'f_sample = f_a(max)', zh: 'f_sample = f_a(max)' },
+          { en: 'f_sample < 2 · f_a(max)', zh: 'f_sample < 2 · f_a(max)' },
+          { en: 'f_sample > 0.5 · f_a(max)', zh: 'f_sample > 0.5 · f_a(max)' }
+        ],
+        answer: 0,
+        explain: '采样率必须严格大于信号最高频率的 2 倍，否则高频波会伪装成假慢波（混叠 Aliasing）！',
+        trick: 'f_sample > 2 f_a(max) 防 Aliasing！'
+      },
+      {
+        id: 'a23', modId: 'ch12', secIdx: 1, module: 'Ch.12 ADC 转换', moduleEn: 'Ch.12 A/D Conversion',
+        en: 'How many comparators does an n-bit Flash (Simultaneous) ADC require? (e.g., for n = 3)',
+        zh: '一个 n 位 Flash（并行）ADC 需要多少个比较器？（例如 3 位）',
+        options: [
+          { en: 'n comparators (3 for 3-bit)', zh: 'n 个比较器（3 位要 3 个）' },
+          { en: '2^n - 1 comparators (7 for 3-bit) — fastest possible ADC!', zh: '2^n - 1 个比较器（3 位要 7 个），速度最快！' },
+          { en: '2^n comparators (8 for 3-bit)', zh: '2^n 个比较器（3 位要 8 个）' },
+          { en: 'Only 1 comparator', zh: '只需 1 个比较器' }
+        ],
+        answer: 1,
+        explain: 'Flash ADC 同时比较所有电压台阶，需 2ⁿ - 1 个比较器，速度最快但最耗硬件！',
+        trick: 'Flash ADC = 2^n - 1 个比较器（3 位 7 个，4 位 15 个）！'
+      },
+      {
+        id: 'a24', modId: 'ch12', secIdx: 1, module: 'Ch.12 ADC 转换', moduleEn: 'Ch.12 A/D Conversion',
+        en: 'Match the three classic ADCs: Flash, SAR (Successive-Approximation), and Dual-Slope.',
+        zh: '把三种经典 ADC（Flash / SAR / Dual-Slope）和各自特点匹配起来：',
+        options: [
+          { en: 'Flash: slowest | SAR: 2^n-1 comparators | Dual-Slope: fastest', zh: 'Flash 最慢 | SAR 比较器最多 | Dual-Slope 最快' },
+          { en: 'Flash: n cycles | SAR: slowest | Dual-Slope: 2^n-1 comparators', zh: 'Flash 要 n 拍 | SAR 最慢 | Dual-Slope 比较器最多' },
+          { en: 'Flash: fastest (2^n-1 comparators) | SAR: binary search in n cycles (balanced) | Dual-Slope: slowest, highest noise immunity', zh: 'Flash 最快 | SAR 二分 n 拍最均衡 | Dual-Slope 最慢但最抗噪最准' },
+          { en: 'All three finish in 1 clock cycle', zh: '三者都只需 1 个时钟周期' }
+        ],
+        answer: 2,
+        explain: 'Flash（土豪并行最快）、SAR（二分查找 n 拍最均衡）、Dual-Slope（双积分最慢但抗噪精度最高）！',
+        trick: 'Flash 最快；SAR n 拍均衡；Dual-Slope 最抗噪！'
+      }
+    ];
+
+    const COMPREHENSIVE_QUESTIONS = [
+      {
+        id: 'c1', modId: 'ch2', secIdx: 0, module: '真题实战 · Exam A Q3 & Q5', moduleEn: 'Exam A Q3 & Q5',
+        en: 'Part 1: Convert Hex F5₁₆ to Octal.  Part 2: Compute 8-bit 2\'s complement subtraction 11100111 - 00010011.',
+        zh: '试卷 A 真题联考：① 十六进制 F5 转八进制；② 8 位补码减法 11100111 - 00010011。',
+        options: [
+          { en: '365₈   and   11111010', zh: '365₈ 与 11111010' },
+          { en: '365₈   and   11010100', zh: '365₈ 与 11010100' },
+          { en: '755₈   and   11010100', zh: '755₈ 与 11010100' },
+          { en: '356₈   and   01010100', zh: '356₈ 与 01010100' }
+        ],
+        answer: 1,
+        explain: '① F5 → 11110101 → 011 110 101 = 365₈；② 00010011 补码为 11101101，相加得 (1)11010100，丢弃最高位进位得 11010100！',
+        trick: 'Hex↔Oct 用 Binary 做桥；补码减法 = 加 B 的补码并丢弃进位！'
+      },
+      {
+        id: 'c2', modId: 'ch2', secIdx: 2, module: '真题实战 · Exam A Q6 (BCD)', moduleEn: 'Exam A Q6 (BCD)',
+        en: 'Perform 8421 BCD addition: 0001 0110 + 1000 0111  (16 + 87 = ?)',
+        zh: '试卷 A 原题：计算 8421 BCD 加法 0001 0110 + 1000 0111（注意 +6 修正！）。',
+        options: [
+          { en: '1001 1101 (invalid BCD)', zh: '1001 1101（无效）' },
+          { en: '0001 0001 0011 (113)', zh: '0001 0001 0011（113）' },
+          { en: '0001 0000 0011 (103)', zh: '0001 0000 0011（103）' },
+          { en: '1010 0011 (invalid BCD)', zh: '1010 0011（无效）' }
+        ],
+        answer: 2,
+        explain: '个位 1101(13>9)+0110 = 1 0011；十位 0001+1000+1 = 1010(10>9)+0110 = 1 0000 ⇒ 0001 0000 0011 (103)！',
+        trick: '先十进制心算 16+87=103，再按位转 BCD 核对！'
+      },
+      {
+        id: 'c3', modId: 'ch4', secIdx: 2, module: '真题实战 · Exam A II.4 (POS → SOP)', moduleEn: 'Exam A II.4 (POS → SOP)',
+        en: 'Given POS: F = A(B + C\')(A\' + C)(A + B\' + C)(A\' + B + C\'). Using the K-Map "0-killer" trick, what is its Minimum SOP?',
+        zh: '试卷 A 压轴化简：给 POS 式子，用 K-Map 标 0 求 Minimum SOP！',
+        options: [
+          { en: 'A\'B\'C\' + ABC', zh: 'A\'B\'C\' + ABC' },
+          { en: 'AB + BC', zh: 'AB + BC' },
+          { en: 'A + B + C', zh: 'A + B + C' },
+          { en: 'ABC (only cell 111 survives!)', zh: 'ABC（仅 111 一格存活！）' }
+        ],
+        answer: 3,
+        explain: 'A=0 杀掉 000~011；(B+C\')=0 杀掉 001,101；(A\'+C)=0 杀掉 100,110。8 格里仅 111 存活 ⇒ ABC！',
+        trick: '给 POS 求最小 SOP → 先标所有 0，剩下全是 1，圈 1 秒杀！'
+      },
+      {
+        id: 'c4', modId: 'ch6', secIdx: 2, module: '真题实战 · Exam B III.2 (74HC151)', moduleEn: 'Exam B III.2 (74HC151)',
+        en: 'To implement Y = A\'C + BC\' using 74HC151 (8-to-1 MUX) with A,B,C on S2,S1,S0, which Di inputs tie to HIGH (+5V)?',
+        zh: '试卷 B 原题：用 74HC151 实现 Y = A\'C + BC\'，哪些 Di 接 HIGH (+5V)？',
+        options: [
+          { en: 'D1, D2, D3, D6 (tie D0, D4, D5, D7, EN\' to LOW)', zh: 'D1, D2, D3, D6（其余及 EN\' 接 LOW）' },
+          { en: 'D0, D4, D5, D7', zh: 'D0, D4, D5, D7' },
+          { en: 'D1, D3, D5, D7', zh: 'D1, D3, D5, D7' },
+          { en: 'D2, D3, D6, D7', zh: 'D2, D3, D6, D7' }
+        ],
+        answer: 0,
+        explain: 'A\'C = m1+m3，BC\' = m2+m6 → Σm(1,2,3,6)，所以 D1,D2,D3,D6 接 HIGH，其余与 EN\' 接 LOW！',
+        trick: '展开 3 变量最小项 → 对应编号接 HIGH，其余与 EN\' 接 LOW！'
+      },
+      {
+        id: 'c5', modId: 'ch7', secIdx: 1, module: '真题实战 · Exam A III.1 (555 Design)', moduleEn: 'Exam A III.1 (555 Design)',
+        en: 'Design a 555 Astable Oscillator with f = 5 kHz and D = 60%. Choosing R2 = 10 kΩ, what are R1 and C1?',
+        zh: '试卷 A 必考 5 分题：设计 555 多谐振荡器（f=5 kHz, D=60%），取 R2=10 kΩ，求 R1 和 C1？',
+        options: [
+          { en: 'R1 = 10 kΩ,  C1 = 0.0115 μF', zh: 'R1 = 10 kΩ, C1 = 0.0115 μF' },
+          { en: 'R1 = 5 kΩ,  C1 = 0.0115 μF', zh: 'R1 = 5 kΩ, C1 = 0.0115 μF' },
+          { en: 'R1 = 5 kΩ,  C1 = 0.023 μF', zh: 'R1 = 5 kΩ, C1 = 0.023 μF' },
+          { en: 'R1 = 20 kΩ,  C1 = 0.0072 μF', zh: 'R1 = 20 kΩ, C1 = 0.0072 μF' }
+        ],
+        answer: 1,
+        explain: 'D=(R1+R2)/(R1+2R2)=0.6 ⇒ R1=0.5R2=5 kΩ；C1=1.44/(5000×25000)=0.0115 μF！',
+        trick: '先用 D 定 R1/R2 比例，再用 f = 1.44/((R1+2R2)C1) 算 C1！'
+      },
+      {
+        id: 'c6', modId: 'ch7', secIdx: 0, module: '真题实战 · Exam B III.4 (Divide-by-8)', moduleEn: 'Exam B III.4 (Divide-by-8)',
+        en: 'Build a Divide-by-8 frequency divider using Negative-Edge (↓) J-K Flip-Flops (74HC112). How many FFs and how are they wired?',
+        zh: '试卷 B 原题：用下降沿 JK 搭 8 分频电路，需几个 FF 及如何接线？',
+        options: [
+          { en: '8 FFs; tie all J = K = LOW', zh: '8 个 FF，全接 J=K=LOW' },
+          { en: '3 FFs; tie all J = 1, K = 0, share one CLK', zh: '3 个 FF，J=1, K=0，共用 CLK' },
+          { en: '3 FFs; tie all J = K = HIGH (toggle), feed CLK to FF0, connect Q to next CLK', zh: '3 个 FF，全接 J=K=HIGH 翻转，前级 Q 接下级 ↓ CLK' },
+          { en: '4 FFs; connect Q\' to D', zh: '4 个 FF，Q\' 接 D' }
+        ],
+        answer: 2,
+        explain: '2³=8 需 3 个 FF，全部 J=K=HIGH 翻转（每级 ÷2），前级 Q 接下级 ↓ CLK！',
+        trick: '分频 2^n → n 个翻转 FF 串联！'
+      },
+      {
+        id: 'c7', modId: 'ch9', secIdx: 1, module: '真题实战 · Exam A III.2 (Mod-13)', moduleEn: 'Exam A III.2 (Mod-13)',
+        en: 'To truncate a 4-bit Asynchronous Counter into MOD-13 (0000 to 1100), which Q outputs feed the NAND gate driving async CLR\'?',
+        zh: '试卷 A 原题：把 4 位异步计数器截断成 MOD-13，NAND 门接哪几个 Q？',
+        options: [
+          { en: 'Q3 and Q2 only (1100 = 12)', zh: '只接 Q3, Q2（1100 = 12）' },
+          { en: 'Q3, Q1, and Q0 (1011 = 11)', zh: '接 Q3, Q1, Q0（1011 = 11）' },
+          { en: 'Q3, Q2, Q1, Q0 (1111 = 15)', zh: '全接 Q3, Q2, Q1, Q0（15）' },
+          { en: 'Q3, Q2, and Q0 (1101 = 13)', zh: '接 Q3, Q2, Q0（1101 = 13）' }
+        ],
+        answer: 3,
+        explain: '异步清零看 N 本身！13 = 1101₂，把为 1 的脚 Q3, Q2, Q0 接进 NAND 门拉低 CLR\' 瞬间归零！',
+        trick: '异步清零把 N 写二进制，为 1 的脚全接进 NAND 门！'
+      },
+      {
+        id: 'c8', modId: 'ch9', secIdx: 1, module: '真题实战 · Exam A Q10 (Preset-to-Divide)', moduleEn: 'Exam A Q10 (Preset)',
+        en: 'Three cascaded MOD-16 counters (4096 states) are preset on overflow to divide by 3600. What Hex preset value is loaded?',
+        zh: '试卷 A Q10 陷阱题：3 片 MOD-16 级联预置实现 3600 分频，预置数（Hex）是多少？',
+        options: [
+          { en: '1F0₁₆  (4096 - 3600 = 496₁₀)', zh: '1F0₁₆（4096 - 3600 = 496₁₀）' },
+          { en: 'E10₁₆  (3600₁₀)', zh: 'E10₁₆（3600₁₀）' },
+          { en: 'F00₁₆  (3840₁₀)', zh: 'F00₁₆（3840₁₀）' },
+          { en: '100₁₆  (256₁₀)', zh: '100₁₆（256₁₀）' }
+        ],
+        answer: 0,
+        explain: '4096 - 3600 = 496₁₀；496 ÷ 16 依次得余数 0, F, 1 → 1F0₁₆！（填图时务必确认哪边是 LSD/MSD！）',
+        trick: '预置数 = 16^k - M！'
+      },
+      {
+        id: 'c9', modId: 'ch9', secIdx: 2, module: '真题实战 · 14分压轴 (JK Excitation)', moduleEn: '14-pt Capstone (JK Table)',
+        en: 'In Step 3 of the 6-Step Synchronous Counter Design with J-K FFs, what are (J, K) for 0→0, 0→1, 1→0, 1→1?',
+        zh: '14 分大题第 3 步：JK 激励表 4 种跳变 0→0, 0→1, 1→0, 1→1 分别填什么？',
+        options: [
+          { en: '0→0: X0 | 0→1: X1 | 1→0: 1X | 1→1: 0X', zh: '0→0: X0 | 0→1: X1 | 1→0: 1X | 1→1: 0X' },
+          { en: '0→0: 0X | 0→1: 1X | 1→0: X1 | 1→1: X0', zh: '0→0: 0X | 0→1: 1X | 1→0: X1 | 1→1: X0' },
+          { en: '0→0: 00 | 0→1: 10 | 1→0: 01 | 1→1: 11', zh: '0→0: 00 | 0→1: 10 | 1→0: 01 | 1→1: 11' },
+          { en: '0→0: 01 | 0→1: 10 | 1→0: 11 | 1→1: 00', zh: '0→0: 01 | 0→1: 10 | 1→0: 11 | 1→1: 00' }
+        ],
+        answer: 1,
+        explain: '从 0 出发看 J（0→0 填 0X，0→1 填 1X）；从 1 出发看 K 取反（1→0 填 X1，1→1 填 X0）！',
+        trick: '0 出发看 J（0X, 1X）；1 出发看 K 取反（X1, X0）！'
+      },
+      {
+        id: 'c10', modId: 'ch12', secIdx: 1, module: '真题实战 · Ch.12 ADC + Sampling', moduleEn: 'Ch.12 ADC + Sampling',
+        en: 'For a 15 kHz max analog signal, what is the min sampling rate to avoid Aliasing, and how many comparators for a 4-bit Flash ADC?',
+        zh: 'Ch.12 综合：15 kHz 信号防混叠最低采样率是多少？4 位 Flash ADC 需几个比较器？',
+        options: [
+          { en: '15 kHz;  4 comparators', zh: '15 kHz；4 个比较器' },
+          { en: 'Strictly > 30 kHz;  16 comparators', zh: '严格 > 30 kHz；16 个比较器' },
+          { en: 'Strictly > 30 kHz;  15 comparators (2^4 - 1)', zh: '严格 > 30 kHz；15 个比较器 (2⁴ - 1)' },
+          { en: '7.5 kHz;  4 comparators', zh: '7.5 kHz；4 个比较器' }
+        ],
+        answer: 2,
+        explain: 'f_sample > 2 × 15 = 30 kHz；4 位 Flash ADC 需 2⁴ - 1 = 15 个比较器！',
+        trick: '采样 > 2 f_max；Flash 比较器 = 2^n - 1！'
+      }
+    ];
+
+    const STORAGE_KEY = 'dl_tutor_2026_v3';
+    const PREV_STORAGE_KEY = 'dl_tutor_2026_v2';
+    const NAME_PREFIX = 'DL_TUTOR_V3:';
+
+    let currentMode = 'tutorial';
+    let activeTutorialId = 'ch1';
+    let highlightSecIdx = null;
+    let returnState = null;
+    let selectedModId = 'all';
+    let showZh = true;
+    let deck = [];
+    let currentIndex = 0;
+    let answers = {};
+    let retryAnswers = {};
+    let wrongSet = new Set();
+    let readModules = new Set();
+    let isRetryMode = false;
+    let clearArmed = false;
+    let clearTimer = null;
+    let storageMode = 'memory';
+
+    function saveProgress() {
+      const payload = JSON.stringify({
+        answers,
+        wrongIds: [...wrongSet],
+        readIds: [...readModules],
+        currentMode,
+        activeTutorialId,
+        selectedModId,
+        currentIndex,
+        showZh
+      });
+      try {
+        localStorage.setItem(STORAGE_KEY, payload);
+        storageMode = 'localStorage';
+      } catch (e) {
+        try {
+          window.name = NAME_PREFIX + payload;
+          storageMode = 'window.name';
+        } catch (e2) {
+          storageMode = 'memory';
+        }
+      }
+      updateSaveBadge();
+    }
+
+    function loadProgress() {
+      let raw = null;
+      let migratedFromV2 = false;
+      try {
+        raw = localStorage.getItem(STORAGE_KEY);
+        if (raw === null) {
+          const oldRaw = localStorage.getItem(PREV_STORAGE_KEY);
+          if (oldRaw) { raw = oldRaw; migratedFromV2 = true; }
+        }
+        localStorage.setItem(STORAGE_KEY + '_test', '1');
+        localStorage.removeItem(STORAGE_KEY + '_test');
+        storageMode = 'localStorage';
+      } catch (e) {
+        try {
+          if (window.name && window.name.startsWith(NAME_PREFIX)) {
+            raw = window.name.slice(NAME_PREFIX.length);
+            storageMode = 'window.name';
+          }
+        } catch (e2) {}
+      }
+      updateSaveBadge();
+      if (!raw) return false;
+      try {
+        const d = JSON.parse(raw);
+        if (d.answers && typeof d.answers === 'object') {
+          if (migratedFromV2) {
+            // Keep answers whose question text/options did not change (exclude replaced a5)
+            for (const [k, v] of Object.entries(d.answers)) {
+              if (k !== 'a5') answers[k] = v;
+            }
+          } else {
+            answers = d.answers;
+          }
+        }
+        if (Array.isArray(d.wrongIds)) {
+          wrongSet = new Set(d.wrongIds.filter(id => !(migratedFromV2 && id === 'a5')));
+        }
+        if (Array.isArray(d.readIds)) {
+          const validIds = new Set(TUTORIAL_MODULES.map(m => m.id));
+          readModules = new Set(d.readIds.filter(id => validIds.has(id)));
+        }
+        if (['tutorial', 'atomic', 'comprehensive'].includes(d.currentMode)) currentMode = d.currentMode;
+        if (TUTORIAL_MODULES.some(m => m.id === d.activeTutorialId)) activeTutorialId = d.activeTutorialId;
+        if (d.selectedModId === 'all' || TUTORIAL_MODULES.some(m => m.id === d.selectedModId)) selectedModId = d.selectedModId;
+        if (typeof d.currentIndex === 'number') currentIndex = d.currentIndex;
+        if (typeof d.showZh === 'boolean') showZh = d.showZh;
+        return !migratedFromV2;
+      } catch (e) {
+        return false;
+      }
+    }
+
+    function updateSaveBadge() {
+      const el = document.getElementById('saveStatusBadge');
+      if (!el) return;
+      if (storageMode === 'localStorage') el.textContent = '✓ 本地持久记忆';
+      else if (storageMode === 'window.name') el.textContent = '✓ 窗口记忆已开';
+      else el.textContent = '会话内记住进度';
+    }
+
+    function getActiveAnswerMap() {
+      return isRetryMode ? retryAnswers : answers;
+    }
+
+    function updateTabSubtitles() {
+      const atomicDone = ATOMIC_QUESTIONS.filter(q => answers[q.id] !== undefined).length;
+      const compDone = COMPREHENSIVE_QUESTIONS.filter(q => answers[q.id] !== undefined).length;
+      document.getElementById('tutorialTabSub').textContent = `Ch.1–9 & 12 · 已学 ${readModules.size}/${TUTORIAL_MODULES.length}`;
+      document.getElementById('atomicTabSub').textContent = `单点与芯片速记 · 已做 ${atomicDone}/${ATOMIC_QUESTIONS.length}`;
+      document.getElementById('compTabSub').textContent = `试卷 A/B 大题 · 已做 ${compDone}/${COMPREHENSIVE_QUESTIONS.length}`;
+    }
+
+    function updateModeButtons() {
+      const activeCls = 'bg-[var(--primary)] text-[var(--primary-foreground)] border-[var(--primary)]';
+      const idleCls = 'bg-[var(--card)] text-[var(--foreground)] border-[var(--border)] hover:opacity-85';
+      document.getElementById('modeTutorialBtn').className = `p-3 rounded-lg border text-left transition cursor-pointer ${currentMode === 'tutorial' ? activeCls : idleCls}`;
+      document.getElementById('modeAtomicBtn').className = `p-3 rounded-lg border text-left transition cursor-pointer ${currentMode === 'atomic' && !isRetryMode ? activeCls : idleCls}`;
+      document.getElementById('modeCompBtn').className = `p-3 rounded-lg border text-left transition cursor-pointer ${currentMode === 'comprehensive' && !isRetryMode ? activeCls : idleCls}`;
+      updateTabSubtitles();
+    }
+
+    function renderSectionBlock(sec, isHighlighted) {
+      const stepsHtml = sec.steps.map((st, i) => `
+        <div class="flex items-start gap-2">
+          <span class="step-badge shrink-0 px-1.5 py-0.5 rounded font-mono text-xs font-bold">${i + 1}</span>
+          <span class="leading-relaxed text-[var(--foreground)]">${esc(st)}</span>
+        </div>`).join('');
+      return `
+        <div class="p-4 rounded-lg bg-[var(--background)] border ${isHighlighted ? 'border-[var(--primary)]' : 'border-[var(--border)]'} space-y-2.5">
+          <div class="text-sm font-bold text-[var(--primary)]">${esc(sec.heading)}</div>
+          <div class="text-xs sm:text-sm text-[var(--muted-foreground)] leading-relaxed">${esc(sec.concept)}</div>
+          <div class="space-y-1.5 text-xs sm:text-sm pt-1">${stepsHtml}</div>
+          <div class="mt-2 p-3 rounded-md bg-[var(--card)] border border-[var(--border)] text-xs font-mono whitespace-pre-line leading-relaxed text-[var(--foreground)]">${esc(sec.example)}</div>
+        </div>`;
+    }
+
+    function renderTutorial() {
+      const nav = document.getElementById('tutorialNavBar');
+      nav.innerHTML = TUTORIAL_MODULES.map(m => {
+        const active = m.id === activeTutorialId;
+        const isRead = readModules.has(m.id);
+        return `<button type="button" data-tut-id="${m.id}" class="tut-nav-btn px-2.5 py-1 rounded-full border whitespace-nowrap transition cursor-pointer ${
+          active ? 'bg-[var(--primary)] text-[var(--primary-foreground)] border-[var(--primary)] font-semibold'
+                 : 'bg-[var(--card)] text-[var(--muted-foreground)] border-[var(--border)] hover:text-[var(--foreground)]'
+        }">${isRead ? '✓ ' : ''}${esc(showZh ? m.shortTitle : m.shortEn)}</button>`;
+      }).join('');
+
+      document.getElementById('backToQuizBtn').classList.toggle('hidden', !returnState);
+
+      const mod = TUTORIAL_MODULES.find(m => m.id === activeTutorialId) || TUTORIAL_MODULES[0];
+      const modQs = ATOMIC_QUESTIONS.filter(q => q.modId === mod.id);
+      const done = modQs.filter(q => answers[q.id] !== undefined).length;
+      const idx = TUTORIAL_MODULES.findIndex(m => m.id === mod.id);
+      const nextMod = TUTORIAL_MODULES[idx + 1];
+      const isRead = readModules.has(mod.id);
+
+      document.getElementById('tutorialContent').innerHTML = `
+        <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-5 space-y-4">
+          <div class="flex flex-wrap items-center justify-between gap-2 pb-2 border-b border-[var(--border)]">
+            <h2 class="text-base font-bold text-[var(--foreground)]">${esc(mod.title)}</h2>
+            <div class="flex items-center gap-2">
+              <button type="button" id="toggleReadModBtn" data-mod-id="${mod.id}"
+                class="px-2.5 py-1 rounded-md text-xs font-medium border transition cursor-pointer ${isRead ? 'tint-success text-[var(--success)]' : 'border-[var(--border)] text-[var(--muted-foreground)] hover:text-[var(--foreground)]'}">
+                ${isRead ? '✓ 已学完本章' : '标记已学'}
+              </button>
+              <span class="text-xs px-2 py-1 rounded bg-[var(--background)] border border-[var(--border)] text-[var(--muted-foreground)]">微题 ${done}/${modQs.length}</span>
+            </div>
+          </div>
+          <div class="space-y-3">
+            ${mod.sections.map((s, sIdx) => `<div id="tut-sec-${sIdx}">${renderSectionBlock(s, highlightSecIdx === sIdx)}</div>`).join('')}
+          </div>
+          <div class="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-[var(--border)]">
+            <button type="button" id="practiceThisModBtn" data-mod-id="${mod.id}"
+              class="px-4 py-2 rounded-md text-xs font-semibold bg-[var(--primary)] text-[var(--primary-foreground)] hover:opacity-90 transition cursor-pointer">
+              🧩 立刻刷本章微题 (${done}/${modQs.length}) →
+            </button>
+            ${nextMod
+              ? `<button type="button" data-tut-id="${nextMod.id}" class="tut-nav-btn px-3 py-2 rounded-md text-xs font-medium border border-[var(--border)] text-[var(--foreground)] hover:opacity-80 transition cursor-pointer">下一章：${esc(nextMod.shortTitle)} →</button>`
+              : `<button type="button" data-mode="comprehensive" class="px-3 py-2 rounded-md text-xs font-medium border border-[var(--border)] text-[var(--foreground)] hover:opacity-80 transition cursor-pointer">🎯 挑战真题综合实战 →</button>`}
+          </div>
+        </div>`;
+
+      if (highlightSecIdx !== null) {
+        const target = document.getElementById(`tut-sec-${highlightSecIdx}`);
+        if (target) setTimeout(() => target.scrollIntoView({ behavior: 'smooth', block: 'center' }), 50);
+      }
+      updateTabSubtitles();
+    }
+
+    function openTutorialModule(modId, secIdx = null) {
+      activeTutorialId = modId;
+      highlightSecIdx = secIdx;
+      renderTutorial();
+      saveProgress();
+    }
+
+    function switchMode(mode) {
+      currentMode = mode;
+      returnState = null;
+      isRetryMode = false;
+      highlightSecIdx = null;
+      if (mode !== 'tutorial') selectedModId = 'all';
+      updateModeButtons();
+      if (mode === 'tutorial') {
+        document.getElementById('quizSection').classList.add('hidden');
+        document.getElementById('tutorialView').classList.remove('hidden');
+        renderTutorial();
+        updateWrongBadge();
+        saveProgress();
+      } else {
+        document.getElementById('tutorialView').classList.add('hidden');
+        document.getElementById('quizSection').classList.remove('hidden');
+        buildDeck(false);
+      }
+    }
+
+    function practiceModuleFromTutorial(modId) {
+      returnState = null;
+      currentMode = 'atomic';
+      selectedModId = modId;
+      isRetryMode = false;
+      updateModeButtons();
+      document.getElementById('tutorialView').classList.add('hidden');
+      document.getElementById('quizSection').classList.remove('hidden');
+      buildDeck(false);
+    }
+
+    function jumpToTutorialFromQuestion() {
+      const q = deck[currentIndex];
+      if (!q) return;
+      returnState = { mode: currentMode, selectedModId, index: currentIndex, isRetryMode };
+      activeTutorialId = q.modId || 'ch1';
+      highlightSecIdx = typeof q.secIdx === 'number' ? q.secIdx : null;
+      currentMode = 'tutorial';
+      updateModeButtons();
+      document.getElementById('quizSection').classList.add('hidden');
+      document.getElementById('tutorialView').classList.remove('hidden');
+      renderTutorial();
+      saveProgress();
+    }
+
+    function returnToQuiz() {
+      if (!returnState) return;
+      const st = returnState;
+      returnState = null;
+      highlightSecIdx = null;
+      currentMode = st.mode;
+      selectedModId = st.selectedModId;
+      isRetryMode = st.isRetryMode;
+      currentIndex = st.index;
+      updateModeButtons();
+      document.getElementById('tutorialView').classList.add('hidden');
+      document.getElementById('quizSection').classList.remove('hidden');
+      buildDeck(true);
+    }
+
+    function renderTopicFilters() {
+      const bar = document.getElementById('topicFilterBar');
+      if (currentMode !== 'atomic' || isRetryMode) {
+        bar.classList.add('hidden');
+        return;
+      }
+      bar.classList.remove('hidden');
+      const items = [
+        { id: 'all', label: showZh ? '全部' : 'All', qs: ATOMIC_QUESTIONS },
+        ...TUTORIAL_MODULES.map(m => ({
+          id: m.id,
+          label: showZh ? m.shortTitle : m.shortEn,
+          qs: ATOMIC_QUESTIONS.filter(q => q.modId === m.id)
+        }))
+      ];
+      bar.innerHTML = items.map(it => {
+        const active = it.id === selectedModId;
+        const done = it.qs.filter(q => answers[q.id] !== undefined).length;
+        return `<button type="button" data-filter-id="${it.id}" class="topic-filter-btn px-2.5 py-1 rounded-full border whitespace-nowrap transition cursor-pointer ${
+          active ? 'bg-[var(--primary)] text-[var(--primary-foreground)] border-[var(--primary)] font-semibold'
+                 : 'bg-[var(--card)] text-[var(--muted-foreground)] border-[var(--border)] hover:text-[var(--foreground)]'
+        }">${esc(it.label)} (${done}/${it.qs.length})</button>`;
+      }).join('');
+    }
+
+    function buildDeck(keepSavedIndex = false) {
+      if (isRetryMode) {
+        deck = [...ATOMIC_QUESTIONS, ...COMPREHENSIVE_QUESTIONS].filter(q => wrongSet.has(q.id));
+      } else if (currentMode === 'atomic') {
+        deck = selectedModId === 'all'
+          ? [...ATOMIC_QUESTIONS]
+          : ATOMIC_QUESTIONS.filter(q => q.modId === selectedModId);
+      } else {
+        deck = [...COMPREHENSIVE_QUESTIONS];
+      }
+
+      document.getElementById('summaryCard').classList.add('hidden');
+
+      if (!deck.length) {
+        document.getElementById('quizCard').classList.add('hidden');
+        document.getElementById('emptyStateCard').classList.remove('hidden');
+        renderTopicFilters();
+        updateStats();
+        saveProgress();
+        return;
+      }
+
+      document.getElementById('emptyStateCard').classList.add('hidden');
+      document.getElementById('quizCard').classList.remove('hidden');
+
+      const map = getActiveAnswerMap();
+      if (!keepSavedIndex) {
+        const firstUnanswered = deck.findIndex(q => map[q.id] === undefined);
+        currentIndex = firstUnanswered >= 0 ? firstUnanswered : 0;
+      } else {
+        currentIndex = Math.max(0, Math.min(currentIndex, deck.length - 1));
+      }
+
+      renderTopicFilters();
+      renderQuestion();
+      updateStats();
+      saveProgress();
+    }
+
+    function renderQuestionNavPills() {
+      const container = document.getElementById('questionNavPills');
+      const map = getActiveAnswerMap();
+      container.innerHTML = deck.map((q, idx) => {
+        const ans = map[q.id];
+        let cls = 'border-[var(--border)] bg-[var(--background)] text-[var(--muted-foreground)] hover:text-[var(--foreground)]';
+        if (ans !== undefined) {
+          cls = ans === q.answer ? 'pill-correct font-semibold' : 'pill-wrong font-semibold';
+        }
+        if (idx === currentIndex) cls += ' pill-current';
+        return `<button type="button" data-q-idx="${idx}"
+          class="q-pill-btn w-7 h-7 rounded-md border text-xs font-mono transition cursor-pointer ${cls}">${idx + 1}</button>`;
+      }).join('');
+    }
+
+    function updateWrongBadge() {
+      document.getElementById('wrongCountBadge').textContent = wrongSet.size;
+      document.getElementById('retryWrongBtn').classList.toggle('hidden', wrongSet.size === 0);
+    }
+
+    function updateStats() {
+      const map = getActiveAnswerMap();
+      let correct = 0, wrong = 0;
+      deck.forEach(q => {
+        if (map[q.id] !== undefined) {
+          if (map[q.id] === q.answer) correct++;
+          else wrong++;
+        }
+      });
+      const totalQ = ATOMIC_QUESTIONS.length + COMPREHENSIVE_QUESTIONS.length;
+      document.getElementById('totalDoneBadge').textContent = `总已做 ${Object.keys(answers).length}/${totalQ}`;
+      document.getElementById('correctStat').textContent = correct;
+      document.getElementById('wrongStat').textContent = wrong;
+      document.getElementById('progressText').textContent = deck.length
+        ? `${isRetryMode ? '错题专练 · ' : ''}Question ${currentIndex + 1} / ${deck.length}`
+        : '错题专练 · 0 / 0';
+      document.getElementById('progressBar').style.width = `${deck.length ? ((currentIndex + 1) / deck.length) * 100 : 0}%`;
+      renderQuestionNavPills();
+      updateWrongBadge();
+      updateTabSubtitles();
+    }
+
+    function toggleStudyGuide() {
+      const panel = document.getElementById('studyGuidePanel');
+      const btn = document.getElementById('studyGuideBtn');
+      const q = deck[currentIndex];
+      if (!q) return;
+      if (panel.classList.contains('hidden')) {
+        const mod = TUTORIAL_MODULES.find(m => m.id === q.modId) || TUTORIAL_MODULES[0];
+        const sec = mod.sections[q.secIdx] || mod.sections[0];
+        document.getElementById('guideTitle').textContent = sec.heading;
+        document.getElementById('guideBody').innerHTML = renderSectionBlock(sec, false);
+        panel.classList.remove('hidden');
+        btn.textContent = '📖 收起讲解';
+      } else {
+        panel.classList.add('hidden');
+        btn.textContent = '📖 看本题知识点讲解';
+      }
+    }
+
+    function renderQuestion() {
+      if (!deck.length) return;
+      const q = deck[currentIndex];
+      const map = getActiveAnswerMap();
+
+      document.getElementById('studyGuidePanel').classList.add('hidden');
+      document.getElementById('studyGuideBtn').textContent = '📖 看本题知识点讲解';
+      document.getElementById('qBadge').textContent = showZh ? q.module : (q.moduleEn || q.module);
+      document.getElementById('qModeTag').textContent = isRetryMode
+        ? '错题强化 (Retry)'
+        : (currentMode === 'atomic' ? '最小知识单元 (Atomic)' : '真题综合实战 (Exam A/B)');
+      document.getElementById('qEn').textContent = q.en;
+
+      const zhEl = document.getElementById('qZh');
+      zhEl.textContent = q.zh;
+      zhEl.classList.toggle('hidden', !showZh);
+
+      const visEl = document.getElementById('qVisual');
+      if (q.visual) {
+        visEl.textContent = q.visual;
+        visEl.classList.remove('hidden');
+      } else {
+        visEl.classList.add('hidden');
+      }
+
+      const chosen = map[q.id];
+      const answered = chosen !== undefined;
+      document.getElementById('redoSingleBtn').classList.toggle('hidden', !answered);
+
+      const labels = ['A', 'B', 'C', 'D'];
+      document.getElementById('optionsList').innerHTML = q.options.map((opt, idx) => {
+        let cls = 'border-[var(--border)] bg-[var(--background)] text-[var(--foreground)] hover:border-[var(--primary)]';
+        if (answered) {
+          if (idx === q.answer) cls = 'tint-success text-[var(--foreground)] font-semibold';
+          else if (idx === chosen && chosen !== q.answer) cls = 'tint-error text-[var(--foreground)]';
+          else cls = 'border-[var(--border)] bg-[var(--background)] text-[var(--muted-foreground)] opacity-60';
+        }
+        const optText = (showZh && opt.zh && opt.zh !== opt.en)
+          ? `${esc(opt.en)} <span class="text-xs text-[var(--muted-foreground)] block sm:inline sm:ml-1">/ ${esc(opt.zh)}</span>`
+          : esc(opt.en);
+        return `<button type="button" data-opt-idx="${idx}" ${answered ? 'disabled' : ''}
+          class="opt-btn w-full text-left p-3 rounded-lg border text-sm transition flex items-start gap-2.5 ${answered ? 'cursor-default' : 'cursor-pointer'} ${cls}">
+          <span class="font-mono font-bold text-xs mt-0.5 px-1.5 py-0.5 rounded bg-[var(--card)] border border-[var(--border)] shrink-0">${labels[idx]}</span>
+          <span class="leading-snug">${optText}</span>
+        </button>`;
+      }).join('');
+
+      const fb = document.getElementById('feedbackBox');
+      if (answered) {
+        const ok = chosen === q.answer;
+        fb.classList.remove('hidden');
+        fb.className = `rounded-lg p-4 border space-y-2 text-sm ${ok ? 'tint-success' : 'tint-error'}`;
+        document.getElementById('feedbackTitle').innerHTML = ok
+          ? '<span class="text-[var(--success)]">✓ 回答正确！Correct!</span>'
+          : '<span class="text-[var(--error)]">✗ 再看一眼解析！Not quite:</span>';
+        document.getElementById('feedbackExplain').textContent = q.explain;
+        document.getElementById('feedbackTrick').textContent = '💡 ' + q.trick;
+      } else {
+        fb.classList.add('hidden');
+      }
+
+      document.getElementById('prevBtn').disabled = currentIndex === 0;
+      document.getElementById('nextBtn').textContent = currentIndex === deck.length - 1 ? '查看本轮成绩 →' : '下一题 →';
+      updateStats();
+    }
+
+    function chooseOption(idx) {
+      const q = deck[currentIndex];
+      if (!q) return;
+      const map = getActiveAnswerMap();
+      if (map[q.id] !== undefined) return;
+
+      map[q.id] = idx;
+      if (isRetryMode) {
+        if (idx === q.answer) {
+          answers[q.id] = idx;
+          wrongSet.delete(q.id);
+        }
+      } else {
+        if (idx === q.answer) wrongSet.delete(q.id);
+        else wrongSet.add(q.id);
+      }
+      renderTopicFilters();
+      renderQuestion();
+      saveProgress();
+    }
+
+    function redoSingleQuestion() {
+      const q = deck[currentIndex];
+      if (!q) return;
+      const map = getActiveAnswerMap();
+      delete map[q.id];
+      renderTopicFilters();
+      renderQuestion();
+      saveProgress();
+    }
+
+    function resetCurrentDeck() {
+      const map = getActiveAnswerMap();
+      deck.forEach(q => { delete map[q.id]; });
+      currentIndex = 0;
+      document.getElementById('summaryCard').classList.add('hidden');
+      document.getElementById('quizCard').classList.remove('hidden');
+      renderTopicFilters();
+      renderQuestion();
+      updateStats();
+      saveProgress();
+    }
+
+    function handleClearAllClick() {
+      const btn = document.getElementById('clearAllBtn');
+      if (!clearArmed) {
+        clearArmed = true;
+        btn.textContent = '确认清空？(再点一次)';
+        btn.className = 'text-[var(--error)] font-bold underline cursor-pointer';
+        clearTimeout(clearTimer);
+        clearTimer = setTimeout(() => {
+          clearArmed = false;
+          btn.textContent = '清空全部';
+          btn.className = 'text-[var(--muted-foreground)] hover:text-[var(--error)] underline cursor-pointer';
+        }, 3500);
+        return;
+      }
+      clearTimeout(clearTimer);
+      clearArmed = false;
+      btn.textContent = '清空全部';
+      btn.className = 'text-[var(--muted-foreground)] hover:text-[var(--error)] underline cursor-pointer';
+      answers = {};
+      retryAnswers = {};
+      wrongSet = new Set();
+      readModules = new Set();
+      isRetryMode = false;
+      currentIndex = 0;
+      try { localStorage.removeItem(STORAGE_KEY); } catch (e) {}
+      try { window.name = ''; } catch (e) {}
+      updateModeButtons();
+      if (currentMode === 'tutorial') {
+        renderTutorial();
+        updateWrongBadge();
+      } else {
+        buildDeck(false);
+      }
+    }
+
+    function startWrongRetry() {
+      if (wrongSet.size === 0) return;
+      returnState = null;
+      currentMode = 'atomic';
+      isRetryMode = true;
+      retryAnswers = {};
+      updateModeButtons();
+      document.getElementById('tutorialView').classList.add('hidden');
+      document.getElementById('quizSection').classList.remove('hidden');
+      buildDeck(false);
+    }
+
+    function showSummary() {
+      const map = getActiveAnswerMap();
+      let correct = 0;
+      deck.forEach(q => { if (map[q.id] === q.answer) correct++; });
+      const rate = deck.length ? Math.round((correct / deck.length) * 100) : 100;
+      document.getElementById('quizCard').classList.add('hidden');
+      document.getElementById('summaryCard').classList.remove('hidden');
+      document.getElementById('summaryTitle').textContent = rate >= 85 ? `太稳了！正确率 ${rate}%` : `本轮完成 · 正确率 ${rate}%`;
+      document.getElementById('summaryDesc').textContent =
+        `本组共 ${deck.length} 题，答对 ${correct} 题，答错 ${deck.length - correct} 题。` +
+        (wrongSet.size > 0 ? `错题本还有 ${wrongSet.size} 题，点“只重练错题”立刻清零！` : '错题本已全部清零，考场稳了！');
+      document.getElementById('summaryRetryWrongBtn').classList.toggle('hidden', wrongSet.size === 0);
+      document.getElementById('summarySwitchBtn').textContent =
+        currentMode === 'comprehensive' ? '去刷最小单元 (32题)' : '去刷真题综合 (10题)';
+    }
+
+    document.addEventListener('click', (e) => {
+      const btn = e.target.closest('button');
+      if (!btn) return;
+
+      if (btn.id === 'toggleLangBtn') {
+        showZh = !showZh;
+        btn.textContent = showZh ? '中英双语：开' : '纯英考场：开';
+        if (currentMode === 'tutorial') renderTutorial();
+        else { renderTopicFilters(); renderQuestion(); }
+        saveProgress();
+        return;
+      }
+      if (btn.id === 'retryWrongBtn' || btn.id === 'summaryRetryWrongBtn') { startWrongRetry(); return; }
+      if (btn.id === 'backToQuizBtn') { returnToQuiz(); return; }
+      if (btn.id === 'studyGuideBtn') { toggleStudyGuide(); return; }
+      if (btn.id === 'jumpToTutorialBtn') { jumpToTutorialFromQuestion(); return; }
+      if (btn.id === 'redoSingleBtn') { redoSingleQuestion(); return; }
+      if (btn.id === 'resetDeckBtn' || btn.id === 'summaryResetBtn') { resetCurrentDeck(); return; }
+      if (btn.id === 'clearAllBtn') { handleClearAllClick(); return; }
+      if (btn.id === 'prevBtn') {
+        if (currentIndex > 0) { currentIndex--; renderQuestion(); saveProgress(); }
+        return;
+      }
+      if (btn.id === 'nextBtn') {
+        if (currentIndex < deck.length - 1) { currentIndex++; renderQuestion(); saveProgress(); }
+        else showSummary();
+        return;
+      }
+      if (btn.id === 'summaryReviewBtn') {
+        document.getElementById('summaryCard').classList.add('hidden');
+        document.getElementById('quizCard').classList.remove('hidden');
+        renderQuestion();
+        return;
+      }
+      if (btn.id === 'summarySwitchBtn') {
+        switchMode(currentMode === 'comprehensive' ? 'atomic' : 'comprehensive');
+        return;
+      }
+      if (btn.id === 'toggleReadModBtn') {
+        const mid = btn.dataset.modId;
+        if (readModules.has(mid)) readModules.delete(mid); else readModules.add(mid);
+        renderTutorial();
+        saveProgress();
+        return;
+      }
+      if (btn.id === 'practiceThisModBtn') {
+        practiceModuleFromTutorial(btn.dataset.modId);
+        return;
+      }
+      if (btn.dataset.mode) {
+        switchMode(btn.dataset.mode);
+        return;
+      }
+      if (btn.classList.contains('tut-nav-btn') && btn.dataset.tutId) {
+        openTutorialModule(btn.dataset.tutId, null);
+        return;
+      }
+      if (btn.classList.contains('topic-filter-btn') && btn.dataset.filterId) {
+        selectedModId = btn.dataset.filterId;
+        isRetryMode = false;
+        buildDeck(false);
+        return;
+      }
+      if (btn.classList.contains('q-pill-btn') && btn.dataset.qIdx !== undefined) {
+        currentIndex = Number(btn.dataset.qIdx);
+        document.getElementById('summaryCard').classList.add('hidden');
+        document.getElementById('quizCard').classList.remove('hidden');
+        renderQuestion();
+        saveProgress();
+        return;
+      }
+      if (btn.classList.contains('opt-btn') && btn.dataset.optIdx !== undefined) {
+        chooseOption(Number(btn.dataset.optIdx));
+        return;
+      }
+    });
+
+    const restored = loadProgress();
+    document.getElementById('toggleLangBtn').textContent = showZh ? '中英双语：开' : '纯英考场：开';
+    updateModeButtons();
+    if (currentMode === 'tutorial') {
+      document.getElementById('quizSection').classList.add('hidden');
+      document.getElementById('tutorialView').classList.remove('hidden');
+      renderTutorial();
+      updateWrongBadge();
+    } else {
+      document.getElementById('tutorialView').classList.add('hidden');
+      document.getElementById('quizSection').classList.remove('hidden');
+      buildDeck(restored);
+    }
+  </script>
+</body>
+</html>
